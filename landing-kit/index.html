@@ -12,10 +12,10 @@
   <script>
     window.SITE = {
       tema: 'launch',
-      whatsapp: '', // [PREENCHER] número oficial da Launch (ex.: 5534999999999)
+      whatsapp: '553497179799', // +55 34 9717-9799
       mensagemWhatsApp: 'Olá! Vim pelo site da Launch e quero conversar sobre um projeto.',
-      instagram: '', // [PREENCHER] perfil oficial (https://www.instagram.com/...)
-      linkedin: ''   // [PREENCHER] página oficial (https://www.linkedin.com/company/...)
+      instagram: 'https://www.instagram.com/launch_ofc/',
+      linkedin: 'https://www.linkedin.com/in/launch-labs/'
     };
     document.documentElement.setAttribute('data-theme', window.SITE.tema);
     document.documentElement.classList.add('js-anim');
@@ -167,7 +167,7 @@
       <div class="container-site grid items-center gap-12 pb-20 pt-28 md:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pb-28">
         <div>
           <h1 id="hero-titulo" data-hero class="titulo-display text-[2.75rem] sm:text-6xl lg:text-[4.5rem]">
-            Software sob medida para sua empresa.
+            Toda ideia precisa de um Launch
           </h1>
 
           <p data-hero class="mt-6 max-w-xl text-lg text-base-content/75 sm:text-xl">
@@ -472,60 +472,49 @@
       </div>
     </section>
 
-    <!-- ===================== QUEM SOMOS (seção clara, no estilo dos sites do kit) ===================== -->
-    <section id="sobre" data-theme="launch-claro" class="sobre-secao overflow-hidden bg-base-200 py-24 md:py-32" aria-labelledby="sobre-titulo">
-      <div class="container-site grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <!-- ===================== QUEM SOMOS: "o lançamento" =====================
+         O título começa como rascunho (caracteres de código) e se "compila" no texto final
+         conforme a rolagem, enquanto o símbolo da Launch sai da esquerda embaixo, faz um S no
+         espaço livre ao lado do texto e termina na direita no alto, apontando para cima,
+         crescendo conforme sobe.
+         Sem JS ou com movimento reduzido: tudo pronto. -->
+    <section id="sobre" class="lancamento relative isolate overflow-hidden" aria-labelledby="sobre-titulo" data-lancamento>
+      <div class="lancamento-palco relative flex min-h-[100svh] items-center pb-12 pt-28 lg:py-24" data-lancamento-palco>
+        <div class="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_88%_12%,rgb(210_0_28/0.24),transparent_70%),radial-gradient(45%_50%_at_6%_96%,rgb(120_0_16/0.3),transparent_70%)]" aria-hidden="true"></div>
 
-        <!-- Imagem em forma de folha + selo girando com o símbolo da Launch -->
-        <div data-reveal class="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] lg:mx-0 lg:max-w-none">
-          <img src="img/servicos/personalizado.webp" width="1400" height="596" loading="lazy" decoding="async"
-               alt="Notebook com um sistema de gestão de projetos aberto, numa mesa de trabalho"
-               class="forma-folha aspect-[4/5] w-full object-cover object-[36%_50%] shadow-suave sm:aspect-square lg:aspect-[4/5]">
+        <svg class="lancamento-trajeto pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="trajeto-rascunho" d="M 40 860 C 520 885, 860 830, 1060 620 S 1290 260, 1385 165"/>
+          <path class="trajeto-voo" d="M 40 860 C 520 885, 860 830, 1060 620 S 1290 260, 1385 165" data-trajeto/>
+        </svg>
+        <!-- Posição dos rótulos: ao lado do começo e do fim do S (main.js) -->
+        <span class="lancamento-rotulo hidden lg:block" data-rotulo-inicio aria-hidden="true">rascunho</span>
+        <span class="lancamento-rotulo hidden lg:block" data-rotulo-fim aria-hidden="true">lançamento</span>
 
-          <div class="absolute -right-3 -top-10 size-32 sm:-right-10 sm:size-40" aria-hidden="true">
-            <svg viewBox="0 0 200 200" class="size-full drop-shadow-[0_12px_24px_rgb(11_11_12/0.22)]" focusable="false">
-              <circle cx="100" cy="100" r="98" fill="#ffffff"/>
-              <circle cx="100" cy="100" r="90" fill="none" stroke="#d2001c" stroke-width="1"/>
-              <g class="selo-giro">
-                <path id="selo-circulo" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" fill="none"/>
-                <text font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="500" fill="#0b0b0c" letter-spacing="0.5">
-                  <textPath href="#selo-circulo" textLength="425" lengthAdjust="spacing">software sob medida · do rascunho ao próximo passo ·</textPath>
-                </text>
-              </g>
-              <svg x="80" y="72" width="40" height="56" viewBox="0 0 1024 1536" fill="#d2001c"><use href="#marca" width="1024" height="1536"/></svg>
-            </svg>
+        <div class="lancamento-foguete" data-foguete aria-hidden="true">
+          <span class="lancamento-rastro"></span>
+          <svg viewBox="0 0 1024 1536" class="relative size-full fill-current text-[#ff2436]" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
+        </div>
+
+        <!-- Texto à esquerda; o voo em S acontece no espaço livre à direita (desktop)
+             ou na faixa abaixo do botão (celular e tablet). -->
+        <div class="container-site relative">
+          <div class="lg:max-w-[34rem]" data-lancamento-texto>
+            <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.5rem] sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]" data-escrita>Do rascunho ao lançamento.</h2>
+
+            <p class="mt-8 max-w-xl text-lg text-base-content/80 lg:mt-10" data-lanca>A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
+
+            <div class="mt-9 flex flex-col gap-7 border-t border-white/10 pt-8" data-lanca>
+              <ul class="grid gap-3 text-[0.95rem] text-base-content/85 sm:flex sm:flex-wrap sm:gap-x-7 lg:grid">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Conversa direta com quem constrói.</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Decisões técnicas explicadas com clareza.</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Suporte para o produto continuar evoluindo.</li>
+              </ul>
+              <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent h-12 shrink-0 self-start rounded-full px-5 text-[0.8125rem] sm:px-7 sm:text-sm">Conhecer nosso jeito de trabalhar</a>
+            </div>
           </div>
+
+          <div class="h-56 lg:hidden" data-lancamento-voo aria-hidden="true"></div>
         </div>
-
-        <div data-reveal>
-          <h2 id="sobre-titulo" class="titulo-display max-w-xl text-[2.4rem] sm:text-5xl lg:text-[3.4rem]">Software sob medida, com clareza do primeiro rascunho ao próximo passo.</h2>
-          <p class="mt-6 max-w-xl text-lg text-base-content/80 sm:text-xl sm:leading-relaxed">A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
-          <p class="mt-4 max-w-xl text-base-content/70">Entendemos o contexto, desenhamos o caminho e construímos perto de quem vai usar.</p>
-
-          <blockquote class="mt-8 max-w-xl border-l-2 border-accent pl-6">
-            <p class="font-display text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl">Sem camadas desnecessárias e sem entregar um sistema para desaparecer depois.</p>
-          </blockquote>
-
-          <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent mt-10 h-12 rounded-full px-7">Conhecer nosso jeito de trabalhar</a>
-        </div>
-      </div>
-
-      <!-- Faixa de compromissos (como a faixa de confiança dos sites do kit) -->
-      <div class="container-site">
-        <ul data-reveal class="mt-20 grid gap-7 border-t border-base-300 pt-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-accent/30">
-          <li class="flex items-center gap-4 md:px-8 md:first:pl-0 md:last:pr-0">
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-base-100 text-primary shadow-suave"><i data-lucide="messages-square" class="size-5"></i></span>
-            <p class="font-display text-lg font-semibold leading-snug">Conversa direta com quem constrói.</p>
-          </li>
-          <li class="flex items-center gap-4 md:px-8 md:first:pl-0 md:last:pr-0">
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-base-100 text-primary shadow-suave"><i data-lucide="lightbulb" class="size-5"></i></span>
-            <p class="font-display text-lg font-semibold leading-snug">Decisões técnicas explicadas com clareza.</p>
-          </li>
-          <li class="flex items-center gap-4 md:px-8 md:first:pl-0 md:last:pr-0">
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-base-100 text-primary shadow-suave"><i data-lucide="life-buoy" class="size-5"></i></span>
-            <p class="font-display text-lg font-semibold leading-snug">Suporte para o produto continuar evoluindo.</p>
-          </li>
-        </ul>
       </div>
     </section>
 

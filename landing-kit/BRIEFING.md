@@ -19,11 +19,15 @@ sem nota do Google, sem números de clientes.
 - **Identidade:** preto, branco e o vermelho Launch `#D2001C`. Símbolo em SVG (`favicon.svg`)
   e wordmark `img/logo-escrita.webp`. Fontes da marca: Space Grotesk e Inter.
 
+### Contatos
+
+- WhatsApp: +55 34 9717-9799
+- Instagram: https://www.instagram.com/launch_ofc/
+- LinkedIn: https://www.linkedin.com/in/launch-labs/
+
 ### Falta (o build avisa)
 
-- [PREENCHER] número de WhatsApp (`window.SITE.whatsapp`). Enquanto estiver vazio, os botões de WhatsApp ficam ocultos.
 - [PREENCHER] domínio definitivo (canonical, Open Graph, JSON-LD): hoje é `seudominio.com.br`.
-- [PREENCHER] perfis oficiais de Instagram e LinkedIn (`window.SITE.instagram` e `window.SITE.linkedin`). Sem link, a bolha do menu social aparece apagada com "link pendente", como no site React.
 - [PREENCHER] variáveis do e-mail na hospedagem: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
 
 ## 2. Consulta à skill ui-ux-pro-max
@@ -64,14 +68,16 @@ O banner usa os componentes dos sites do kit; o resto segue a versão escura apr
 
 ```
 [header fixo preto: símbolo · Serviços Processo Quem somos Contato · (Vamos conversar) · sino]
-[BANNER ........ manchas vermelhas + partículas · título · 2 botões em pílula · 3 selos com ícone
-                 | símbolo 3D que segue o mouse + card flutuante "Primeira conversa"]
+[BANNER ........ manchas vermelhas + partículas · slogan "Toda ideia precisa de um Launch" ·
+                 2 botões em pílula · 3 selos com ícone | símbolo 3D que segue o mouse]
 [SERVIÇOS ...... lista de 6 (abas) | painel: imagem, texto, CTA]
-[PROCESSO claro  6 cards brancos com o número no círculo vermelho, em serpentina com setas;
+[PROCESSO claro  6 cards brancos flutuando, ícone no círculo vermelho, em serpentina com setas;
                  "Ver detalhes" abre o diálogo · card "Tudo começa com uma conversa."]
 [RESULTADOS .... texto + CTA | comparador antes/depois]
-[QUEM SOMOS claro  imagem em forma de folha + selo girando com o símbolo | título, texto,
-                 citação com barra vermelha, CTA em pílula · faixa dos 3 compromissos embaixo]
+[QUEM SOMOS ..... "o lançamento": o título "Do rascunho ao lançamento." se compila de caracteres
+                 de código; o símbolo da Launch sai da esquerda embaixo, faz um S ao lado do texto
+                 e termina no alto à direita apontando para cima, crescendo conforme sobe;
+                 tudo pela rolagem (no desktop a seção fica fixa durante o voo)]
 [FAQ claro ..... título fixo | 9 perguntas, uma aberta por vez]
 [CONTATO ....... promessa + 3 princípios | formulário]
 [rodapé]                                  [menu social flutuante: + que abre WhatsApp, Instagram e LinkedIn]

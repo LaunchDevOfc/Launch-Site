@@ -3,15 +3,15 @@
 export const socialLinks = Object.freeze({
   whatsapp: {
     label: 'WhatsApp',
-    url: '',
-    message: ''
+    url: 'https://wa.me/553497179799',
+    message: 'Olá! Vim pelo site da Launch e quero conversar sobre um projeto.'
   },
   instagram: {
     label: 'Instagram',
-    url: ''
+    url: 'https://www.instagram.com/launch_ofc/'
   },
   linkedin: {
     label: 'LinkedIn',
-    url: ''
+    url: 'https://www.linkedin.com/in/launch-labs/'
   }
 });

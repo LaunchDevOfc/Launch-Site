@@ -138,11 +138,6 @@
   font-size: clamp(2rem, 1.35rem + 2.6vw, 3rem);
 }
 
-/* Recorte orgânico das imagens, como nos sites do kit (cantos alternados). */
-@utility forma-folha {
-  border-radius: 2rem 9rem 2rem 9rem;
-}
-
 @layer base {
   html {
     scroll-padding-top: 5.5rem;
@@ -672,18 +667,83 @@
     border-bottom: 1px solid currentColor;
   }
 
-  /* ---------- Quem somos: selo com texto girando devagar em volta do símbolo ---------- */
-  .selo-giro {
-    transform-box: view-box;
-    transform-origin: center;
+  /* ---------- Quem somos: "o lançamento" ---------- */
+  .lancamento {
+    background-color: var(--color-base-100);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .selo-giro {
-      animation: selo-gira 40s linear infinite;
-    }
-    .sobre-secao.is-parado .selo-giro {
-      animation-play-state: paused;
-    }
+  .trajeto-rascunho,
+  .trajeto-voo {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .trajeto-rascunho {
+    stroke: rgb(250 250 250 / 0.2);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 9;
+  }
+  .trajeto-voo {
+    stroke: #d2001c;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 6px rgb(255 36 54 / 0.65));
+  }
+  .lancamento-rotulo {
+    position: absolute;
+    z-index: -1;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: rgb(250 250 250 / 0.45);
+  }
+  /* O símbolo que voa pela trajetória: posição, giro e tamanho vêm do main.js.
+     Desenhado no tamanho máximo (fim do voo) e reduzido por scale, para não perder nitidez ao crescer. */
+  .lancamento-foguete {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    width: 3.75rem;
+    height: 5.625rem;
+    margin: -2.8125rem 0 0 -1.875rem;
+    filter: drop-shadow(0 0 18px rgb(255 36 54 / 0.7));
+    will-change: transform;
+  }
+  .lancamento-rastro {
+    position: absolute;
+    left: 50%;
+    top: 78%;
+    width: 1.5rem;
+    height: 5.3rem;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, rgb(255 120 130 / 0.95), rgb(210 0 28 / 0.6) 45%, transparent);
+    filter: blur(8px);
+    transform: translateX(-50%);
+  }
+  /* Escrita "compilando": cada letra mostra um caractere de código até se resolver.
+     A letra real fica sempre no lugar (transparente), então o texto não pula de largura. */
+  .lancamento-titulo .palavra {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .lancamento-titulo .letra {
+    position: relative;
+    color: transparent;
+  }
+  .lancamento-titulo .letra::before {
+    content: attr(data-g);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgb(250 250 250 / 0.16);
+  }
+  .lancamento-titulo .letra.ativa::before {
+    color: #ff2436;
+  }
+  .lancamento-titulo .letra.pronta {
+    color: inherit;
+  }
+  .lancamento-titulo .letra.pronta::before {
+    content: none;
   }
 
   /* ---------- FAQ: uma pergunta aberta por vez ---------- */
@@ -717,10 +777,6 @@
   0%, 100% { translate: 0 0; }
   30% { translate: var(--flutua-x, 1px) -2.5px; }
   64% { translate: var(--flutua-volta, -0.65px) -1px; }
-}
-
-@keyframes selo-gira {
-  to { transform: rotate(360deg); }
 }
 
 @keyframes sino-toca {

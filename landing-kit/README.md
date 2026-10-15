@@ -32,5 +32,4 @@ Em hospedagem só estática a página funciona, mas o formulário não envia.
 
 ## Antes de publicar
 
-- `window.SITE` no topo do `index.html`: número de WhatsApp, Instagram e LinkedIn oficiais.
 - Trocar `seudominio.com.br` pelo domínio definitivo (canonical, Open Graph e JSON-LD).

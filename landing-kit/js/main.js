@@ -414,14 +414,6 @@
     if (ponta) window.gsap.fromTo(ponta, { opacity: 0 }, { opacity: 1, duration: 0.14, delay: 0.25, ease: 'power1.out' });
   }
 
-  // O selo do "Quem somos" gira devagar (CSS); fora da tela fica parado.
-  var secaoSobre = document.querySelector('.sobre-secao');
-  if (secaoSobre && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entradas) {
-      secaoSobre.classList.toggle('is-parado', !entradas[0].isIntersecting);
-    }, { rootMargin: '100px' }).observe(secaoSobre);
-  }
-
   // Os cards flutuam devagar (CSS); fora da tela a animação fica parada para não gastar GPU.
   if (fluxo && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entradas) {
@@ -616,6 +608,215 @@
           form.removeAttribute('aria-busy');
         });
     });
+  })();
+
+  /* ---------- Quem somos: "o lançamento" ----------
+     Rolagem controla tudo: o título se "compila" de caracteres de código para o texto,
+     o símbolo da Launch voa pela trajetória deixando o rastro vermelho (e cresce conforme sobe)
+     e, no fim, entram o texto, os compromissos e o botão. */
+  (function () {
+    var secao = document.querySelector('[data-lancamento]');
+    if (!secao) return;
+    var palco = secao.querySelector('[data-lancamento-palco]');
+    var titulo = secao.querySelector('[data-escrita]');
+    var trajeto = secao.querySelector('[data-trajeto]');
+    // O pontilhado é a trajetória "oficial"; o rastro vermelho é redesenhado sobre ela.
+    var guia = secao.querySelector('.trajeto-rascunho');
+    var svg = trajeto.ownerSVGElement;
+    var foguete = secao.querySelector('[data-foguete]');
+    var blocos = secao.querySelectorAll('[data-lanca]');
+    var colunaTexto = secao.querySelector('[data-lancamento-texto]');
+    var zonaVoo = secao.querySelector('[data-lancamento-voo]');
+    var comprimento = 0;
+    var inicioY = 0;
+    var fimY = 0;
+    var escalaMin = 0.45;
+    var escalaMax = 1;
+
+    // Posição de um elemento dentro do palco, sem contar transformações (as entradas com GSAP
+    // deslocam os blocos enquanto estão escondidos).
+    function caixaNoPalco(el) {
+      var x = 0, y = 0, e = el;
+      while (e && e !== palco) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+      return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
+    }
+
+    var rotuloInicio = secao.querySelector('[data-rotulo-inicio]');
+    var rotuloFim = secao.querySelector('[data-rotulo-fim]');
+
+    // Rota completa: sai da esquerda embaixo (sx, sy), corre até o meio, faz o S
+    // (centrado em cx, meia largura "a", de y0 até y1) e termina à direita no alto (ex, ey)
+    // apontando para cima.
+    // O S, de baixo para cima: curva à direita, cruza o meio subindo, curva à esquerda e sai pela direita.
+    function caminho(sx, sy, cx, a, y0, y1, ex, ey) {
+      var r = function (n) { return Math.round(n); };
+      var q = (y0 - y1) / 4;
+      var k = 0.5523; // curva de um quarto de elipse
+      var ini = cx - a;
+      return 'M ' + r(sx) + ' ' + r(sy) +
+        ' C ' + r(sx + (ini - sx) * 0.5) + ' ' + r(sy) + ', ' + r(ini - (ini - sx) * 0.3) + ' ' + r(y0) + ', ' + r(ini) + ' ' + r(y0) +
+        ' C ' + r(cx - a + 2 * k * a) + ' ' + r(y0) + ', ' + r(cx + a) + ' ' + r(y0 - q + k * q) + ', ' + r(cx + a) + ' ' + r(y0 - q) +
+        ' C ' + r(cx + a) + ' ' + r(y0 - 1.75 * q) + ', ' + r(cx - a) + ' ' + r(y1 + 1.75 * q) + ', ' + r(cx - a) + ' ' + r(y1 + q) +
+        ' C ' + r(cx - a) + ' ' + r(y1 + q - k * q) + ', ' + r(cx + a - 2 * k * a) + ' ' + r(y1) + ', ' + r(cx + a) + ' ' + r(y1) +
+        ' C ' + r(cx + a + k * (ex - cx - a)) + ' ' + r(y1) + ', ' + r(ex) + ' ' + r(ey + k * (y1 - ey)) + ', ' + r(ex) + ' ' + r(ey);
+    }
+
+    // A rota é desenhada em px a partir do layout, para nunca passar por trás do texto.
+    // Desktop: o S fica no espaço livre à direita do texto e a subida final no canto direito.
+    // Celular e tablet: o S fica na faixa abaixo do botão, e a subida final à direita do botão.
+    function tracarRota() {
+      var w = palco.clientWidth;
+      var h = palco.clientHeight;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      var t = caixaNoPalco(colunaTexto);
+      var sx, sy, cx, a, y0, y1, ex, ey;
+      if (!zonaVoo.offsetHeight) {
+        sx = w * 0.028; sy = h * 0.955;
+        y0 = h * 0.935;
+        ex = w - Math.max(60, w * 0.05);
+        ey = Math.max(145, h * 0.17);
+        y1 = ey + Math.max(90, h * 0.14);
+        var livreIni = t.x + t.w + 50;
+        var livreFim = ex - 120;
+        cx = (livreIni + livreFim) / 2;
+        a = Math.max(40, Math.min(150, (livreFim - livreIni) / 2));
+        escalaMin = 0.45; escalaMax = 1;
+        rotuloInicio.style.left = Math.round(sx) + 'px';
+        rotuloInicio.style.top = Math.round(sy - 44) + 'px';
+        rotuloFim.style.left = Math.round(ex - 48 - rotuloFim.offsetWidth) + 'px';
+        rotuloFim.style.top = Math.round(ey - rotuloFim.offsetHeight / 2) + 'px';
+      } else {
+        var fimTexto = t.y + t.h;
+        var z = caixaNoPalco(zonaVoo);
+        sx = w * 0.05; sy = y0 = z.y + z.h - 20;
+        cx = w / 2;
+        a = Math.min(64, w * 0.17);
+        y1 = z.y + 56;
+        ex = w - 34;
+        ey = fimTexto - 24;
+        escalaMin = 0.38; escalaMax = 0.66;
+      }
+      guia.setAttribute('d', caminho(sx, sy, cx, a, y0, y1, ex, ey));
+      inicioY = sy; fimY = ey;
+      comprimento = guia.getTotalLength();
+    }
+    tracarRota();
+
+    var fracaoAtual = 0;
+    // Leva o foguete ao ponto "fracao" da trajetória, girado na direção do voo e maior quanto mais alto.
+    function posicionarFoguete(fracao) {
+      fracaoAtual = fracao;
+      var d = Math.max(0.5, Math.min(comprimento - 0.5, comprimento * fracao));
+      var a = guia.getPointAtLength(d - 0.5);
+      var b = guia.getPointAtLength(d + 0.5);
+      var x = (a.x + b.x) / 2;
+      var y = (a.y + b.y) / 2;
+      var angulo = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+      var subida = Math.max(0, Math.min(1, (inicioY - y) / ((inicioY - fimY) || 1)));
+      var escala = escalaMin + (escalaMax - escalaMin) * subida;
+      foguete.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angulo + 'deg) scale(' + escala.toFixed(3) + ')';
+
+      // O rastro termina na cauda do foguete (o símbolo tem vãos; uma linha por baixo dele
+      // apareceria por eles). É redesenhado como linha até ali.
+      var folga = foguete.offsetHeight * escala / 2 + 10;
+      var visivel = Math.max(0, comprimento * fracao - folga);
+      var pontos = [];
+      var passos = Math.max(1, Math.ceil(visivel / 10));
+      for (var i = 0; i <= passos && visivel > 0; i++) {
+        var q = guia.getPointAtLength(visivel * i / passos);
+        pontos.push((i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1));
+      }
+      trajeto.setAttribute('d', pontos.join(' '));
+    }
+
+    function estadoFinal() {
+      posicionarFoguete(1);
+    }
+
+    if (!window.gsap || !window.ScrollTrigger || reduzMovimento) {
+      estadoFinal();
+      window.addEventListener('resize', function () { tracarRota(); posicionarFoguete(1); });
+      if (document.fonts) document.fonts.ready.then(function () { tracarRota(); posicionarFoguete(1); });
+      return;
+    }
+
+    // Quebra o título em palavras > letras (o h2 mantém o texto inteiro para leitores de tela).
+    var texto = titulo.textContent.trim();
+    titulo.setAttribute('aria-label', texto);
+    titulo.textContent = '';
+    var glifos = '<>/{}[]#01_=+*;:';
+    var sorteio = function () { return glifos.charAt(Math.floor(Math.random() * glifos.length)); };
+    var letras = [];
+    texto.split(' ').forEach(function (palavra, i) {
+      if (i) titulo.appendChild(document.createTextNode(' '));
+      var embrulho = document.createElement('span');
+      embrulho.className = 'palavra';
+      embrulho.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(palavra, function (ch) {
+        var letra = document.createElement('span');
+        letra.className = 'letra';
+        letra.textContent = ch;
+        letra.setAttribute('data-g', sorteio());
+        embrulho.appendChild(letra);
+        letras.push(letra);
+      });
+      titulo.appendChild(embrulho);
+    });
+
+    // Progresso 0→1: a "onda" vermelha passa pelas letras e deixa o texto resolvido para trás.
+    var ultimoProgresso = -1;
+    function compilar(progresso) {
+      if (Math.abs(progresso - ultimoProgresso) < 0.002) return;
+      ultimoProgresso = progresso;
+      var frente = progresso * (letras.length + 8);
+      letras.forEach(function (letra, i) {
+        var pronta = i < frente - 8;
+        var ativa = !pronta && i < frente;
+        letra.classList.toggle('pronta', pronta);
+        letra.classList.toggle('ativa', ativa);
+        if (ativa) letra.setAttribute('data-g', sorteio());
+      });
+    }
+
+    var gsap = window.gsap;
+    gsap.set(blocos, { opacity: 0, y: 26 });
+    compilar(0);
+    posicionarFoguete(0);
+
+    function montar(fixar) {
+      var linha = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: fixar ? palco : secao,
+          start: fixar ? 'top top' : 'top 75%',
+          end: fixar ? '+=160%' : 'bottom 65%',
+          pin: fixar,
+          scrub: 0.6,
+          onUpdate: function (st) {
+            var p = st.progress;
+            compilar(Math.min(1, p / 0.6));
+            posicionarFoguete(Math.min(1, p / 0.85));
+          }
+        }
+      });
+      linha.to(blocos[0], { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.52)
+        .to(blocos[1], { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.7)
+        .to({}, { duration: 0.09 }, 0.91);
+      return function () {
+        linha.scrollTrigger && linha.scrollTrigger.kill();
+        linha.kill();
+      };
+    }
+
+    // Desktop: a seção fica fixa durante o voo. Celular: a animação acompanha a passagem da seção.
+    gsap.matchMedia().add({ fixar: '(min-width: 1024px)', solto: '(max-width: 1023px)' }, function (ctx) {
+      return montar(ctx.conditions.fixar);
+    });
+    // Mudou o layout (janela, fontes carregadas): a rota é redesenhada e o foguete reposicionado.
+    function refazerRota() { tracarRota(); posicionarFoguete(fracaoAtual); }
+    window.addEventListener('resize', function () { ultimoProgresso = -1; refazerRota(); });
+    window.addEventListener('load', refazerRota);
+    if (document.fonts) document.fonts.ready.then(refazerRota);
   })();
 
   /* ---------- Animações de entrada (GSAP + ScrollTrigger) ----------
