@@ -917,33 +917,41 @@ gsap.registerPlugin(ScrollTrigger);
     raiz.classList.remove('js-anim');
   }
 
-  /* ---------- Partículas no fundo do hero (tsParticles) ----------
+  /* ---------- Partículas no fundo (tsParticles): hero e, bem mais suaves, resultados ----------
      Carregadas só depois da página pronta, para não atrasar o primeiro carregamento
-     (o import dinâmico vira um arquivo separado no build). */
+     (o import dinâmico vira um arquivo separado no build). Fora da tela, cada fundo pausa sozinho. */
   function iniciarParticulas() {
-    if (reduzMovimento || !document.getElementById('hero-particulas')) return;
+    if (reduzMovimento) return;
     var celular = window.innerWidth < 768;
+    var fundos = [
+      { id: 'hero-particulas', quantidade: celular ? 24 : 55, opacidade: { min: 0.12, max: 0.5 }, tamanho: { min: 1, max: 3 }, velocidade: 0.45 },
+      { id: 'resultados-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 }
+    ].filter(function (f) { return document.getElementById(f.id); });
+    if (!fundos.length) return;
     Promise.all([import('@tsparticles/engine'), import('@tsparticles/slim')]).then(function (modulos) {
       var tsParticles = modulos[0].tsParticles;
       return modulos[1].loadSlim(tsParticles).then(function () {
-        return tsParticles.load({
-          id: 'hero-particulas',
-          options: {
-            fullScreen: { enable: false },
-            fpsLimit: 60,
-            detectRetina: true,
-            background: { color: 'transparent' },
-            particles: {
-              number: { value: celular ? 24 : 55 },
-              color: { value: ['#ff2436', '#fafafa'] },
-              shape: { type: 'circle' },
-              opacity: { value: { min: 0.12, max: 0.5 } },
-              size: { value: { min: 1, max: 3 } },
-              move: { enable: true, speed: 0.45, direction: 'top', random: true, straight: false, outModes: { default: 'out' } }
-            },
-            interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } }
-          }
-        });
+        return Promise.all(fundos.map(function (f) {
+          return tsParticles.load({
+            id: f.id,
+            options: {
+              fullScreen: { enable: false },
+              fpsLimit: 60,
+              detectRetina: true,
+              pauseOnOutsideViewport: true,
+              background: { color: 'transparent' },
+              particles: {
+                number: { value: f.quantidade },
+                color: { value: ['#ff2436', '#fafafa'] },
+                shape: { type: 'circle' },
+                opacity: { value: f.opacidade },
+                size: { value: f.tamanho },
+                move: { enable: true, speed: f.velocidade, direction: 'top', random: true, straight: false, outModes: { default: 'out' } }
+              },
+              interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } }
+            }
+          });
+        }));
       });
     }).catch(function (erro) { console.warn('Partículas não iniciadas:', erro); });
   }

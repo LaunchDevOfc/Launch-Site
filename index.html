@@ -512,8 +512,10 @@
          no depois, eles se encaixam numa grade e cada um vira a sua versão resolvida, com o
          termo antigo riscado em cima. A troca acontece sozinha uma vez quando o palco aparece
          e pode ser refeita pelo seletor (style.css e main.js, "Resultados"). Sem JS, fica o depois.
+         No fundo, manchas e partículas como as do hero, bem mais suaves.
          --x, --y e --r: para onde cada papel escorrega e quanto entorta no antes (desktop). -->
-    <section id="transformacao" class="py-20 md:py-28" aria-labelledby="resultados-titulo">
+    <section id="transformacao" class="resultados-fundo relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="resultados-titulo">
+      <div id="resultados-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
       <div class="container-site">
         <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end lg:gap-16">
           <h2 id="resultados-titulo" class="titulo-secao max-w-xl">Menos trabalho manual. Mais controle da operação.</h2>
