@@ -702,21 +702,21 @@
     left: 0;
     top: 0;
     z-index: -1;
-    width: 3.75rem;
-    height: 5.625rem;
-    margin: -2.8125rem 0 0 -1.875rem;
-    filter: drop-shadow(0 0 18px rgb(255 36 54 / 0.7));
+    width: 4.5rem;
+    height: 6.75rem;
+    margin: -3.375rem 0 0 -2.25rem;
+    filter: drop-shadow(0 0 22px rgb(255 36 54 / 0.7));
     will-change: transform;
   }
   .lancamento-rastro {
     position: absolute;
     left: 50%;
     top: 78%;
-    width: 1.5rem;
-    height: 5.3rem;
+    width: 1.8rem;
+    height: 6.4rem;
     border-radius: 999px;
     background: linear-gradient(to bottom, rgb(255 120 130 / 0.95), rgb(210 0 28 / 0.6) 45%, transparent);
-    filter: blur(8px);
+    filter: blur(9px);
     transform: translateX(-50%);
   }
   /* Escrita "compilando": cada letra mostra um caractere de código até se resolver.

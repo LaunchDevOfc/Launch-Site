@@ -27,7 +27,7 @@ sem nota do Google, sem números de clientes.
 
 ### Falta (o build avisa)
 
-- [PREENCHER] domínio definitivo (canonical, Open Graph, JSON-LD): hoje é `seudominio.com.br`.
+- Domínio definitivo: `https://launch.net.br/` (canonical, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml`).
 - [PREENCHER] variáveis do e-mail na hospedagem: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
 
 ## 2. Consulta à skill ui-ux-pro-max

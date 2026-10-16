@@ -612,8 +612,8 @@
 
   /* ---------- Quem somos: "o lançamento" ----------
      Rolagem controla tudo: o título se "compila" de caracteres de código para o texto,
-     o símbolo da Launch voa pela trajetória deixando o rastro vermelho (e cresce conforme sobe)
-     e, no fim, entram o texto, os compromissos e o botão. */
+     o símbolo da Launch voa pela trajetória deixando o rastro vermelho e, no fim,
+     entram o texto, a frase-chave, os compromissos e o botão. */
   (function () {
     var secao = document.querySelector('[data-lancamento]');
     if (!secao) return;
@@ -625,100 +625,61 @@
     var svg = trajeto.ownerSVGElement;
     var foguete = secao.querySelector('[data-foguete]');
     var blocos = secao.querySelectorAll('[data-lanca]');
-    var colunaTexto = secao.querySelector('[data-lancamento-texto]');
-    var zonaVoo = secao.querySelector('[data-lancamento-voo]');
     var comprimento = 0;
-    var inicioY = 0;
-    var fimY = 0;
-    var escalaMin = 0.45;
+
+    // O foguete cresce conforme sobe: começa com metade do tamanho máximo (definido no CSS)
+    // e chega ao máximo no fim da rota (no celular, um pouco menor para caber na tela).
+    var ROTA_LARGA = 'M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210';
+    // No celular a pista sobe colada à direita, ao lado da coluna de texto (que ocupa 78% da largura).
+    var ROTA_ESTREITA = 'M 40 860 C 520 895, 1150 880, 1230 700 S 1250 330, 1250 235';
+    var INICIO_Y = 860;
+    var fimY = 210;
+    var escalaMin = 0.5;
     var escalaMax = 1;
-
-    // Posição de um elemento dentro do palco, sem contar transformações (as entradas com GSAP
-    // deslocam os blocos enquanto estão escondidos).
-    function caixaNoPalco(el) {
-      var x = 0, y = 0, e = el;
-      while (e && e !== palco) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
-      return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
-    }
-
-    var rotuloInicio = secao.querySelector('[data-rotulo-inicio]');
-    var rotuloFim = secao.querySelector('[data-rotulo-fim]');
-
-    // Rota completa: sai da esquerda embaixo (sx, sy), corre até o meio, faz o S
-    // (centrado em cx, meia largura "a", de y0 até y1) e termina à direita no alto (ex, ey)
-    // apontando para cima.
-    // O S, de baixo para cima: curva à direita, cruza o meio subindo, curva à esquerda e sai pela direita.
-    function caminho(sx, sy, cx, a, y0, y1, ex, ey) {
-      var r = function (n) { return Math.round(n); };
-      var q = (y0 - y1) / 4;
-      var k = 0.5523; // curva de um quarto de elipse
-      var ini = cx - a;
-      return 'M ' + r(sx) + ' ' + r(sy) +
-        ' C ' + r(sx + (ini - sx) * 0.5) + ' ' + r(sy) + ', ' + r(ini - (ini - sx) * 0.3) + ' ' + r(y0) + ', ' + r(ini) + ' ' + r(y0) +
-        ' C ' + r(cx - a + 2 * k * a) + ' ' + r(y0) + ', ' + r(cx + a) + ' ' + r(y0 - q + k * q) + ', ' + r(cx + a) + ' ' + r(y0 - q) +
-        ' C ' + r(cx + a) + ' ' + r(y0 - 1.75 * q) + ', ' + r(cx - a) + ' ' + r(y1 + 1.75 * q) + ', ' + r(cx - a) + ' ' + r(y1 + q) +
-        ' C ' + r(cx - a) + ' ' + r(y1 + q - k * q) + ', ' + r(cx + a - 2 * k * a) + ' ' + r(y1) + ', ' + r(cx + a) + ' ' + r(y1) +
-        ' C ' + r(cx + a + k * (ex - cx - a)) + ' ' + r(y1) + ', ' + r(ex) + ' ' + r(ey + k * (y1 - ey)) + ', ' + r(ex) + ' ' + r(ey);
-    }
-
-    // A rota é desenhada em px a partir do layout, para nunca passar por trás do texto.
-    // Desktop: o S fica no espaço livre à direita do texto e a subida final no canto direito.
-    // Celular e tablet: o S fica na faixa abaixo do botão, e a subida final à direita do botão.
-    function tracarRota() {
-      var w = palco.clientWidth;
-      var h = palco.clientHeight;
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      var t = caixaNoPalco(colunaTexto);
-      var sx, sy, cx, a, y0, y1, ex, ey;
-      if (!zonaVoo.offsetHeight) {
-        sx = w * 0.028; sy = h * 0.955;
-        y0 = h * 0.935;
-        ex = w - Math.max(60, w * 0.05);
-        ey = Math.max(145, h * 0.17);
-        y1 = ey + Math.max(90, h * 0.14);
-        var livreIni = t.x + t.w + 50;
-        var livreFim = ex - 120;
-        cx = (livreIni + livreFim) / 2;
-        a = Math.max(40, Math.min(150, (livreFim - livreIni) / 2));
-        escalaMin = 0.45; escalaMax = 1;
-        rotuloInicio.style.left = Math.round(sx) + 'px';
-        rotuloInicio.style.top = Math.round(sy - 44) + 'px';
-        rotuloFim.style.left = Math.round(ex - 48 - rotuloFim.offsetWidth) + 'px';
-        rotuloFim.style.top = Math.round(ey - rotuloFim.offsetHeight / 2) + 'px';
-      } else {
-        var fimTexto = t.y + t.h;
-        var z = caixaNoPalco(zonaVoo);
-        sx = w * 0.05; sy = y0 = z.y + z.h - 20;
-        cx = w / 2;
-        a = Math.min(64, w * 0.17);
-        y1 = z.y + 56;
-        ex = w - 34;
-        ey = fimTexto - 24;
-        escalaMin = 0.38; escalaMax = 0.66;
-      }
-      guia.setAttribute('d', caminho(sx, sy, cx, a, y0, y1, ex, ey));
-      inicioY = sy; fimY = ey;
+    function prepararRota() {
+      var estreita = window.innerWidth < 640;
+      guia.setAttribute('d', estreita ? ROTA_ESTREITA : ROTA_LARGA);
       comprimento = guia.getTotalLength();
+      fimY = guia.getPointAtLength(comprimento).y;
+      // Tamanho máximo que ainda cabe na tela no ponto final, girado na direção do voo.
+      var caixa = svg.getBoundingClientRect();
+      var escalaX = caixa.width / 1440;
+      var escalaY = caixa.height / 900;
+      var a = guia.getPointAtLength(comprimento - 1);
+      var b = guia.getPointAtLength(comprimento);
+      var giro = Math.atan2((b.x - a.x) * escalaX, -(b.y - a.y) * escalaY);
+      var meiaL = foguete.offsetWidth / 2, meiaA = foguete.offsetHeight / 2;
+      var ocupaX = meiaL * Math.abs(Math.cos(giro)) + meiaA * Math.abs(Math.sin(giro));
+      var ocupaY = meiaL * Math.abs(Math.sin(giro)) + meiaA * Math.abs(Math.cos(giro));
+      var folgaX = caixa.width - b.x * escalaX - 6;
+      var folgaY = b.y * escalaY - 6;
+      escalaMax = Math.max(escalaMin, Math.min(estreita ? 0.75 : 1, folgaX / ocupaX, folgaY / ocupaY));
     }
-    tracarRota();
+    prepararRota();
 
     var fracaoAtual = 0;
     // Leva o foguete ao ponto "fracao" da trajetória, girado na direção do voo e maior quanto mais alto.
     function posicionarFoguete(fracao) {
       fracaoAtual = fracao;
+      var caixa = svg.getBoundingClientRect();
+      var base = palco.getBoundingClientRect();
+      var escalaX = caixa.width / 1440;
+      var escalaY = caixa.height / 900;
       var d = Math.max(0.5, Math.min(comprimento - 0.5, comprimento * fracao));
       var a = guia.getPointAtLength(d - 0.5);
       var b = guia.getPointAtLength(d + 0.5);
-      var x = (a.x + b.x) / 2;
-      var y = (a.y + b.y) / 2;
-      var angulo = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
-      var subida = Math.max(0, Math.min(1, (inicioY - y) / ((inicioY - fimY) || 1)));
+      var x = (caixa.left - base.left) + ((a.x + b.x) / 2) * escalaX;
+      var y = (caixa.top - base.top) + ((a.y + b.y) / 2) * escalaY;
+      var angulo = Math.atan2((b.y - a.y) * escalaY, (b.x - a.x) * escalaX) * 180 / Math.PI + 90;
+      var subida = Math.max(0, Math.min(1, (INICIO_Y - (a.y + b.y) / 2) / (INICIO_Y - fimY)));
       var escala = escalaMin + (escalaMax - escalaMin) * subida;
       foguete.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angulo + 'deg) scale(' + escala.toFixed(3) + ')';
 
       // O rastro termina na cauda do foguete (o símbolo tem vãos; uma linha por baixo dele
-      // apareceria por eles). É redesenhado como linha até ali.
-      var folga = foguete.offsetHeight * escala / 2 + 10;
+      // apareceria por eles). É redesenhado como linha até ali, sem tracejado: o tracejado
+      // se distorce quando o desenho estica diferente na largura e na altura.
+      var pxPorUnidade = Math.hypot((b.x - a.x) * escalaX, (b.y - a.y) * escalaY) / Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      var folga = (foguete.offsetHeight * escala / 2 + 10) / pxPorUnidade;
       var visivel = Math.max(0, comprimento * fracao - folga);
       var pontos = [];
       var passos = Math.max(1, Math.ceil(visivel / 10));
@@ -735,8 +696,7 @@
 
     if (!window.gsap || !window.ScrollTrigger || reduzMovimento) {
       estadoFinal();
-      window.addEventListener('resize', function () { tracarRota(); posicionarFoguete(1); });
-      if (document.fonts) document.fonts.ready.then(function () { tracarRota(); posicionarFoguete(1); });
+      window.addEventListener('resize', function () { prepararRota(); posicionarFoguete(1); });
       return;
     }
 
@@ -812,11 +772,8 @@
     gsap.matchMedia().add({ fixar: '(min-width: 1024px)', solto: '(max-width: 1023px)' }, function (ctx) {
       return montar(ctx.conditions.fixar);
     });
-    // Mudou o layout (janela, fontes carregadas): a rota é redesenhada e o foguete reposicionado.
-    function refazerRota() { tracarRota(); posicionarFoguete(fracaoAtual); }
-    window.addEventListener('resize', function () { ultimoProgresso = -1; refazerRota(); });
-    window.addEventListener('load', refazerRota);
-    if (document.fonts) document.fonts.ready.then(refazerRota);
+    // Mudou o tamanho da janela: o desenho da trajetória muda junto, então o foguete é reposicionado.
+    window.addEventListener('resize', function () { ultimoProgresso = -1; prepararRota(); posicionarFoguete(fracaoAtual); });
   })();
 
   /* ---------- Animações de entrada (GSAP + ScrollTrigger) ----------

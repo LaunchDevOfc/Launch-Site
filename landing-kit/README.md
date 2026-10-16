@@ -30,6 +30,8 @@ O formulário envia e-mail pela função `api/contact.js`, então a hospedagem p
 **Vercel**, com `RESEND_API_KEY`, `CONTACT_TO_EMAIL` e `CONTACT_FROM_EMAIL` configuradas.
 Em hospedagem só estática a página funciona, mas o formulário não envia.
 
-## Antes de publicar
+## SEO
 
-- Trocar `seudominio.com.br` pelo domínio definitivo (canonical, Open Graph e JSON-LD).
+- Domínio definitivo `https://launch.net.br/` no canonical, Open Graph e JSON-LD.
+- `robots.txt` e `sitemap.xml` ficam na raiz (mesma pasta do `index.html`) e são servidos em
+  `/robots.txt` e `/sitemap.xml`. Ao mudar o conteúdo da página, atualize o `<lastmod>` do sitemap.

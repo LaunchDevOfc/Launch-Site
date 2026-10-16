@@ -25,8 +25,8 @@
   <!-- EDITAR: SEO. Título com até ~60 caracteres e descrição com até ~155. -->
   <title>Launch | Desenvolvimento de Software Sob Medida</title>
   <meta name="description" content="A Launch desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.">
-  <!-- [PREENCHER] domínio definitivo nas URLs abaixo (canonical, Open Graph e JSON-LD) -->
-  <link rel="canonical" href="https://www.seudominio.com.br/">
+  <!-- Domínio definitivo: o mesmo do robots.txt e do sitemap.xml -->
+  <link rel="canonical" href="https://launch.net.br/">
   <meta name="theme-color" content="#09090b">
 
   <meta property="og:type" content="website">
@@ -34,8 +34,8 @@
   <meta property="og:site_name" content="Launch">
   <meta property="og:title" content="Launch | Desenvolvimento de Software Sob Medida">
   <meta property="og:description" content="Sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais para a sua empresa.">
-  <meta property="og:url" content="https://www.seudominio.com.br/">
-  <meta property="og:image" content="https://www.seudominio.com.br/img/og-image.jpg">
+  <meta property="og:url" content="https://launch.net.br/">
+  <meta property="og:image" content="https://launch.net.br/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logotipo da Launch em branco e vermelho sobre fundo preto">
@@ -56,26 +56,26 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://www.seudominio.com.br/#organization",
+        "@id": "https://launch.net.br/#organization",
         "name": "Launch",
         "description": "A Launch desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.",
-        "url": "https://www.seudominio.com.br/",
-        "logo": "https://www.seudominio.com.br/favicon.svg"
+        "url": "https://launch.net.br/",
+        "logo": "https://launch.net.br/favicon.svg"
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.seudominio.com.br/#website",
+        "@id": "https://launch.net.br/#website",
         "name": "Launch",
         "inLanguage": "pt-BR",
-        "url": "https://www.seudominio.com.br/",
-        "publisher": { "@id": "https://www.seudominio.com.br/#organization" }
+        "url": "https://launch.net.br/",
+        "publisher": { "@id": "https://launch.net.br/#organization" }
       },
-      { "@type": "Service", "name": "Landing Pages", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato." },
-      { "@type": "Service", "name": "Sistemas Personalizados", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas." },
-      { "@type": "Service", "name": "Automação Inteligente", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Automação de triagem, preenchimento de dados, documentos e encaminhamentos, com IA quando ela traz ganho prático." },
-      { "@type": "Service", "name": "Dashboards e Gestão", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Painéis personalizados que reúnem indicadores, controles administrativos e relatórios da operação." },
-      { "@type": "Service", "name": "Atendimento com IA", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Chatbots e assistentes para site e WhatsApp que respondem, qualificam e encaminham conversas." },
-      { "@type": "Service", "name": "Orçamentos Digitais Personalizados", "provider": { "@id": "https://www.seudominio.com.br/#organization" }, "description": "Propostas digitais com a identidade da empresa, valores e condições organizados para compartilhar." }
+      { "@type": "Service", "name": "Landing Pages", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato." },
+      { "@type": "Service", "name": "Sistemas Personalizados", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas." },
+      { "@type": "Service", "name": "Automação Inteligente", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Automação de triagem, preenchimento de dados, documentos e encaminhamentos, com IA quando ela traz ganho prático." },
+      { "@type": "Service", "name": "Dashboards e Gestão", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Painéis personalizados que reúnem indicadores, controles administrativos e relatórios da operação." },
+      { "@type": "Service", "name": "Atendimento com IA", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Chatbots e assistentes para site e WhatsApp que respondem, qualificam e encaminham conversas." },
+      { "@type": "Service", "name": "Orçamentos Digitais Personalizados", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Propostas digitais com a identidade da empresa, valores e condições organizados para compartilhar." }
     ]
   }
   </script>
@@ -474,46 +474,40 @@
 
     <!-- ===================== QUEM SOMOS: "o lançamento" =====================
          O título começa como rascunho (caracteres de código) e se "compila" no texto final
-         conforme a rolagem, enquanto o símbolo da Launch sai da esquerda embaixo, faz um S no
-         espaço livre ao lado do texto e termina na direita no alto, apontando para cima,
-         crescendo conforme sobe.
-         Sem JS ou com movimento reduzido: tudo pronto. -->
+         conforme a rolagem, enquanto o símbolo da Launch decola pela trajetória do canto
+         "rascunho" ao canto "lançamento". Sem JS ou com movimento reduzido: tudo pronto. -->
     <section id="sobre" class="lancamento relative isolate overflow-hidden" aria-labelledby="sobre-titulo" data-lancamento>
-      <div class="lancamento-palco relative flex min-h-[100svh] items-center pb-12 pt-28 lg:py-24" data-lancamento-palco>
+      <div class="lancamento-palco relative flex min-h-[100svh] items-center py-28 lg:py-24" data-lancamento-palco>
         <div class="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_88%_12%,rgb(210_0_28/0.24),transparent_70%),radial-gradient(45%_50%_at_6%_96%,rgb(120_0_16/0.3),transparent_70%)]" aria-hidden="true"></div>
 
         <svg class="lancamento-trajeto pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="trajeto-rascunho" d="M 40 860 C 520 885, 860 830, 1060 620 S 1290 260, 1385 165"/>
-          <path class="trajeto-voo" d="M 40 860 C 520 885, 860 830, 1060 620 S 1290 260, 1385 165" data-trajeto/>
+          <path class="trajeto-rascunho" d="M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210"/>
+          <path class="trajeto-voo" d="M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210" data-trajeto/>
         </svg>
-        <!-- Posição dos rótulos: ao lado do começo e do fim do S (main.js) -->
-        <span class="lancamento-rotulo hidden lg:block" data-rotulo-inicio aria-hidden="true">rascunho</span>
-        <span class="lancamento-rotulo hidden lg:block" data-rotulo-fim aria-hidden="true">lançamento</span>
+        <span class="lancamento-rotulo hidden sm:block bottom-[5%] left-[3%]" aria-hidden="true">rascunho</span>
+        <span class="lancamento-rotulo hidden sm:block right-[3%] top-[12%]" aria-hidden="true">lançamento</span>
 
         <div class="lancamento-foguete" data-foguete aria-hidden="true">
           <span class="lancamento-rastro"></span>
           <svg viewBox="0 0 1024 1536" class="relative size-full fill-current text-[#ff2436]" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
         </div>
 
-        <!-- Texto à esquerda; o voo em S acontece no espaço livre à direita (desktop)
-             ou na faixa abaixo do botão (celular e tablet). -->
+        <!-- O texto fica numa coluna à esquerda; a direita é a pista do foguete. -->
         <div class="container-site relative">
-          <div class="lg:max-w-[34rem]" data-lancamento-texto>
-            <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.5rem] sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]" data-escrita>Do rascunho ao lançamento.</h2>
+          <div class="max-w-[78%] sm:max-w-md lg:max-w-[34rem]">
+            <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.1rem] sm:text-5xl lg:text-[3.5rem]" data-escrita>Do rascunho ao lançamento.</h2>
 
-            <p class="mt-8 max-w-xl text-lg text-base-content/80 lg:mt-10" data-lanca>A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
+            <p class="mt-6 text-base text-base-content/80 sm:text-[1.0625rem]" data-lanca>A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
 
-            <div class="mt-9 flex flex-col gap-7 border-t border-white/10 pt-8" data-lanca>
-              <ul class="grid gap-3 text-[0.95rem] text-base-content/85 sm:flex sm:flex-wrap sm:gap-x-7 lg:grid">
-                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Conversa direta com quem constrói.</li>
-                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Decisões técnicas explicadas com clareza.</li>
-                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 text-primary"></i>Suporte para o produto continuar evoluindo.</li>
+            <div class="mt-7 flex flex-col gap-6 border-t border-white/10 pt-6" data-lanca>
+              <ul class="grid gap-2.5 text-sm text-base-content/85">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 shrink-0 text-primary"></i>Conversa direta com quem constrói.</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 shrink-0 text-primary"></i>Decisões técnicas explicadas com clareza.</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="size-4 shrink-0 text-primary"></i>Suporte para o produto continuar evoluindo.</li>
               </ul>
-              <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent h-12 shrink-0 self-start rounded-full px-5 text-[0.8125rem] sm:px-7 sm:text-sm">Conhecer nosso jeito de trabalhar</a>
+              <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent h-11 self-start rounded-full px-6 text-[0.8125rem]">Conhecer nosso jeito de trabalhar</a>
             </div>
           </div>
-
-          <div class="h-56 lg:hidden" data-lancamento-voo aria-hidden="true"></div>
         </div>
       </div>
     </section>
