@@ -653,10 +653,11 @@
               <small id="contato-mensagem-erro" class="text-xs text-error" data-erro hidden></small>
             </div>
 
-            <!-- Armadilha para robôs: pessoas não veem este campo. -->
-            <div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
-              <label for="contato-site">Website</label>
-              <input id="contato-site" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+            <!-- Armadilha para robôs: se vier preenchida, o Netlify descarta o envio sem avisar.
+                 Fica com display: none (hidden) para o preenchimento automático do navegador
+                 e dos gerenciadores de senha nunca tocar nela. -->
+            <div hidden>
+              <label>Não preencha este campo <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label>
             </div>
 
             <button type="submit" class="btn btn-accent btn-lg w-full sm:w-auto sm:min-w-52" data-enviar>
