@@ -714,7 +714,7 @@
     background: var(--color-accent);
     transform-origin: top;
   }
-  /* Ícone da etapa no círculo vermelho (trilha e diálogo). A última etapa, a entrega, vem preenchida. */
+  /* Ícone da etapa no círculo vermelho (trilha e diálogo). Preenchido só na etapa escolhida ou sob o mouse. */
   .etapa-num {
     position: relative;
     z-index: 1;
@@ -728,10 +728,6 @@
     background: var(--color-base-100);
     color: var(--color-primary);
     cursor: pointer;
-  }
-  .etapa:last-child .etapa-num {
-    background: var(--color-accent);
-    color: var(--color-accent-content);
   }
   .etapa-haste {
     height: 2px;
