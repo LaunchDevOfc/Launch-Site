@@ -392,7 +392,11 @@
       </div>
     </section>
 
-    <!-- ===================== PROCESSO (seção clara) ===================== -->
+    <!-- ===================== PROCESSO (seção clara) =====================
+         Trilha com as 6 etapas: em coluna no celular, lado a lado no desktop.
+         Ao entrar na tela, as etapas acendem em ordem e a linha vermelha avança até a próxima
+         (style.css e main.js, "Processo: trilha"). A etapa inteira abre o diálogo #etapa-dialogo
+         com o conteúdo do seu <template>. -->
     <section id="processo" data-theme="launch-claro" class="relative isolate overflow-hidden bg-base-200 py-20 md:py-28" aria-labelledby="processo-titulo">
       <!-- Linhas onduladas no fundo (as "listras"), iguais às do site publicado -->
       <svg class="processo-fundo-linhas" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -405,79 +409,88 @@
       <div class="container-site relative">
         <h2 id="processo-titulo" data-reveal class="titulo-secao max-w-2xl">O que acontece depois que você entra em contato.</h2>
 
-        <!-- Detalhes de cada etapa ficam no <template> do card e abrem no diálogo #etapa-dialogo. -->
-        <div class="processo-fluxo mt-12 lg:mt-14" data-processo>
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="message-square-text" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Primeira conversa</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Ouvimos sua ideia de verdade, antes de propor qualquer coisa.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+        <ol class="etapas mt-12 lg:mt-16" data-etapas>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="message-square-text" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Primeira conversa</h3>
+              <p class="etapa-resumo">Ouvimos sua ideia de verdade, antes de propor qualquer coisa.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Primeira conversa</span></button>
+            </div>
             <template>
               <p>Tudo começa com uma reunião simples, sem compromisso, onde você conta sua ideia, seu problema ou o que já tentou fazer antes. Nosso trabalho aqui é ouvir de verdade, entender o contexto do seu negócio e identificar o que realmente precisa ser resolvido. Não chegamos com solução pronta: essa etapa é sobre entender você.</p>
               <ul><li>Reunião sem compromisso, focada em entender seu problema</li><li>Levantamento do contexto real do seu negócio</li><li>Base para o time desenhar a solução certa</li></ul>
             </template>
-          </article>
+          </li>
 
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="pencil-ruler" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Discussão interna e desenho</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Transformamos a conversa num plano concreto.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="pencil-ruler" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Discussão interna e desenho</h3>
+              <p class="etapa-resumo">Transformamos a conversa num plano concreto.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Discussão interna e desenho</span></button>
+            </div>
             <template>
               <p>Com tudo que ouvimos na primeira conversa em mãos, o time se reúne internamente para discutir o problema a fundo. Avaliamos diferentes caminhos possíveis, pensamos em tecnologia, escopo e prazo, e desenhamos uma proposta de solução que realmente resolve o que você trouxe. Só depois disso voltamos até você para apresentar o que desenhamos.</p>
               <ul><li>Time discute o problema em profundidade</li><li>Solução desenhada com base no que foi ouvido</li><li>Proposta apresentada de volta ao cliente</li></ul>
             </template>
-          </article>
+          </li>
 
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="file-pen-line" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Alinhamento e contrato</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Fechamos o entendimento antes de escrever qualquer código.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="file-pen-line" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Alinhamento e contrato</h3>
+              <p class="etapa-resumo">Fechamos o entendimento antes de escrever qualquer código.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Alinhamento e contrato</span></button>
+            </div>
             <template>
               <p>Apresentamos o contrato junto com a proposta desenhada, para garantir que estamos buscando exatamente a mesma coisa. É o momento de confirmar se aquilo que desenhamos condiz com a realidade do seu negócio, ajustar detalhes e alinhar expectativas dos dois lados antes de avançar.</p>
               <ul><li>Contrato apresentado junto com a proposta</li><li>Verificação se a solução condiz com a realidade do cliente</li><li>Ajustes finos antes do início do desenvolvimento</li></ul>
             </template>
-          </article>
+          </li>
 
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="square-terminal" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Desenvolvimento</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Aqui o sistema começa a ganhar vida de verdade.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="square-terminal" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Desenvolvimento</h3>
+              <p class="etapa-resumo">Aqui o sistema começa a ganhar vida de verdade.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Desenvolvimento</span></button>
+            </div>
             <template>
               <p>Com o contrato e o projeto aprovados, o time discute as melhores tecnologias e abordagens para aquele caso específico e começa o desenvolvimento. Cada decisão técnica é pensada pra sua operação, não pra um molde genérico.</p>
               <ul><li>Definição das tecnologias e abordagens ideais</li><li>Início efetivo do desenvolvimento</li><li>Atualizações frequentes ao longo do caminho</li></ul>
             </template>
-          </article>
+          </li>
 
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="monitor-check" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Testes com o cliente</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Você testa, valida e garante que está no caminho certo.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="monitor-check" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Testes com o cliente</h3>
+              <p class="etapa-resumo">Você testa, valida e garante que está no caminho certo.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Testes com o cliente</span></button>
+            </div>
             <template>
               <p>Antes da entrega final, o time roda uma fase de testes junto com você. É o momento de ver o sistema funcionando de verdade e confirmar se está alinhado com o que foi pedido, com espaço pra ajustes finos antes de ir pro ar.</p>
               <ul><li>Testes conduzidos junto com o cliente</li><li>Validação se o resultado está alinhado ao que foi pedido</li><li>Ajustes finais antes da entrega</li></ul>
             </template>
-          </article>
+          </li>
 
-          <article class="processo-card" data-etapa>
-            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="rocket" class="size-5 text-primary"></i></span>
-            <h3 class="mt-5 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">Entrega final e suporte</h3>
-            <p class="mb-5 mt-2 text-[0.95rem] text-base-content/70">Sistema no ar, com a gente ao seu lado depois disso.</p>
-            <button type="button" class="mt-auto text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes</button>
+          <li class="etapa">
+            <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="rocket" class="size-5"></i></span>
+            <div class="etapa-corpo">
+              <h3 class="etapa-titulo">Entrega final e suporte</h3>
+              <p class="etapa-resumo">Sistema no ar, com a gente ao seu lado depois disso.</p>
+              <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Entrega final e suporte</span></button>
+            </div>
             <template>
               <p>Sistema publicado e funcionando na sua operação. Mas nosso trabalho não termina aí: seguimos disponíveis pra manutenção, correções e evolução do que foi entregue, porque cada sistema que a gente desenvolve, a gente também mantém.</p>
               <ul><li>Sistema publicado e em produção</li><li>Suporte contínuo depois da entrega</li><li>Manutenção corretiva, evolutiva e preventiva</li></ul>
             </template>
-          </article>
+          </li>
+        </ol>
 
-          <svg class="processo-ligacoes" aria-hidden="true" focusable="false" data-processo-ligacoes></svg>
-        </div>
-
-        <!-- Card de chamada no fim da seção -->
-        <div data-reveal class="mt-16 flex flex-col gap-6 rounded-[1.5rem] bg-base-100 p-7 shadow-suave sm:p-9 md:flex-row md:items-center md:justify-between">
+        <!-- Chamada no fim da seção -->
+        <div data-reveal class="mt-14 flex flex-col gap-6 rounded-[1.5rem] bg-base-100 p-7 shadow-suave sm:p-9 md:flex-row md:items-center md:justify-between lg:mt-20">
           <div>
             <p class="titulo-display text-2xl sm:text-3xl">Tudo começa com uma conversa.</p>
             <p class="mt-2 max-w-xl text-base-content/70">Uma reunião simples, sem compromisso, onde você conta sua ideia, seu problema ou o que já tentou fazer antes.</p>

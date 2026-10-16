@@ -1,7 +1,7 @@
 /* =====================================================================
    COMPORTAMENTO DA LANDING PAGE DA LAUNCH
    Base do landing-kit (WhatsApp, cabeçalho, menu, Lenis, GSAP) + peças da Launch:
-   banner com partículas e símbolo 3D, abas de serviço, processo com setas e diálogo,
+   banner com partículas e símbolo 3D, abas de serviço, processo em trilha com diálogo,
    comparador antes/depois e formulário de contato.
    Bibliotecas instaladas pelo npm; o Vite junta tudo no build.
    ===================================================================== */
@@ -407,96 +407,55 @@ gsap.registerPlugin(ScrollTrigger);
     window.addEventListener('resize', function () { caixa = null; });
   })();
 
-  /* ---------- Processo: setas entre os cards ---------- */
-  var fluxo = document.querySelector('[data-processo]');
-  var ligacoes = document.querySelector('[data-processo-ligacoes]');
-  // Quantas setas já podem aparecer. Com animação começa em 0 e a sequência libera uma por vez;
-  // qualquer redesenho (fontes carregando, resize) respeita esse número.
-  var setasLiberadas = comAnimacao ? 0 : Infinity;
+  /* ---------- Processo: trilha que acende etapa por etapa ----------
+     Cada etapa fica pronta quando entra na tela, e as prontas acendem em ordem: o trecho
+     vermelho da anterior avança (.ligada) e, ao chegar, a etapa acende (.acesa).
+     No desktop as 6 entram juntas e a sequência corre inteira; no celular ela acompanha a rolagem.
+     Sem animação, o CSS já mostra tudo aceso. */
+  (function () {
+    var trilha = document.querySelector('[data-etapas]');
+    if (!trilha || !comAnimacao || !('IntersectionObserver' in window)) return;
+    var etapas = Array.prototype.slice.call(trilha.querySelectorAll('.etapa'));
+    var prontas = 0; // a etapa N entrou na tela: ela e as anteriores podem acender
+    var acesas = 0;
+    var ocupada = false;
 
-  function desenharLigacoes() {
-    if (!fluxo || !ligacoes) return;
-    var cards = Array.prototype.slice.call(fluxo.querySelectorAll('.processo-card'));
-    ligacoes.setAttribute('viewBox', '0 0 ' + fluxo.offsetWidth + ' ' + fluxo.offsetHeight);
-    // offsetLeft/offsetTop ignoram o transform da animação de entrada: a geometria fica estável.
-    var caixa = function (c) {
-      return { l: c.offsetLeft, t: c.offsetTop, r: c.offsetLeft + c.offsetWidth, b: c.offsetTop + c.offsetHeight, w: c.offsetWidth, h: c.offsetHeight };
-    };
-    var caminhos = [];
-    for (var i = 0; i < cards.length - 1; i++) {
-      var de = caixa(cards[i]);
-      var para = caixa(cards[i + 1]);
-      var dx = de.l + de.w / 2, dy = de.t + de.h / 2;
-      var px = para.l + para.w / 2, py = para.t + para.h / 2;
-      var folga = 4, recuo = 18, ponta = 7;
-      var d, seta;
-      if (Math.abs(py - dy) < Math.min(de.h, para.h) * 0.55) {
-        // Mesma linha: seta horizontal com uma leve onda.
-        var dir = px > dx ? 1 : -1;
-        var x0 = (dir > 0 ? de.r : de.l) + dir * folga;
-        var xa = (dir > 0 ? para.l : para.r) - dir * recuo;
-        var x1 = xa - dir * ponta;
-        var curva = Math.max(22, Math.abs(x1 - x0) * 0.34);
-        d = 'M ' + x0 + ' ' + dy + ' C ' + (x0 + dir * curva) + ' ' + (dy - 10) + ' ' + (x1 - dir * curva) + ' ' + (py + 10) + ' ' + x1 + ' ' + py;
-        seta = 'M ' + x1 + ' ' + (py - 5) + ' L ' + xa + ' ' + py + ' L ' + x1 + ' ' + (py + 5);
-      } else {
-        var y0 = de.b + folga;
-        var ya = para.t - recuo;
-        var y1 = ya - ponta;
-        if (Math.abs(px - dx) > Math.min(de.w, para.w) * 0.25) {
-          // Troca de coluna: passa pelo vão entre as linhas, sem cortar os cards de baixo.
-          var meio = (y0 + y1) / 2;
-          var c = Math.min(30, Math.max(16, (y1 - y0) * 0.38));
-          d = 'M ' + dx + ' ' + y0 + ' C ' + dx + ' ' + (meio - c) + ' ' + px + ' ' + (meio + c) + ' ' + px + ' ' + y1;
-        } else {
-          var cv = Math.max(22, (y1 - y0) * 0.34);
-          d = 'M ' + dx + ' ' + y0 + ' C ' + (dx - 10) + ' ' + (y0 + cv) + ' ' + (px + 10) + ' ' + (y1 - cv) + ' ' + px + ' ' + y1;
-        }
-        seta = 'M ' + (px - 5) + ' ' + y1 + ' L ' + px + ' ' + ya + ' L ' + (px + 5) + ' ' + y1;
+    function avancar() {
+      if (ocupada || acesas >= prontas) return;
+      var etapa = etapas[acesas];
+      var anterior = etapas[acesas - 1];
+      var acender = function () {
+        etapa.classList.add('acesa');
+        acesas++;
+        setTimeout(function () { ocupada = false; avancar(); }, 160);
+      };
+      // Etapa que já passou para cima da tela (rolagem rápida) acende na hora.
+      if (etapa.getBoundingClientRect().bottom < 0) {
+        if (anterior) anterior.classList.add('ligada');
+        etapa.classList.add('acesa');
+        acesas++;
+        avancar();
+        return;
       }
-      caminhos.push('<path class="linha" d="' + d + '"/><path class="ponta" d="' + seta + '" stroke-width="1.7"/>');
+      ocupada = true;
+      if (anterior) {
+        anterior.classList.add('ligada');
+        setTimeout(acender, 380); // mesmo tempo da transição do trecho no CSS
+      } else {
+        acender();
+      }
     }
-    ligacoes.innerHTML = caminhos.join('');
-    // Setas ainda não liberadas ficam "recolhidas" (traço do tamanho da linha) e sem ponta.
-    ligacoes.querySelectorAll('.linha').forEach(function (p, i) {
-      if (i < setasLiberadas) return;
-      var comprimento = p.getTotalLength();
-      p.style.strokeDasharray = comprimento;
-      p.style.strokeDashoffset = comprimento;
-    });
-    ligacoes.querySelectorAll('.ponta').forEach(function (p, i) {
-      if (i >= setasLiberadas) p.style.opacity = 0;
-    });
-  }
 
-  // Libera a seta i e desenha a linha + a ponta que estão na página agora.
-  function revelarSeta(i) {
-    setasLiberadas = Math.max(setasLiberadas, i + 1);
-    var linha = ligacoes.querySelectorAll('.linha')[i];
-    var ponta = ligacoes.querySelectorAll('.ponta')[i];
-    if (!linha) return;
-    var comprimento = linha.getTotalLength();
-    gsap.fromTo(linha, { strokeDasharray: comprimento, strokeDashoffset: comprimento }, {
-      strokeDashoffset: 0,
-      duration: 0.24,
-      ease: 'power3.out',
-      onComplete: function () { linha.style.strokeDasharray = ''; linha.style.strokeDashoffset = ''; }
-    });
-    if (ponta) gsap.fromTo(ponta, { opacity: 0 }, { opacity: 1, duration: 0.14, delay: 0.25, ease: 'power1.out' });
-  }
-
-  // Os cards flutuam devagar (CSS); fora da tela a animação fica parada para não gastar GPU.
-  if (fluxo && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entradas) {
-      fluxo.classList.toggle('is-parado', !entradas[0].isIntersecting);
-    }, { rootMargin: '100px' }).observe(fluxo);
-  }
-
-  if (fluxo && ligacoes) {
-    desenharLigacoes();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { desenharLigacoes(); }).observe(fluxo);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenharLigacoes);
-  }
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.intersectionRatio < 0.59) return; // 60% da etapa na tela
+        prontas = Math.max(prontas, etapas.indexOf(entrada.target) + 1);
+        observador.unobserve(entrada.target);
+      });
+      avancar();
+    }, { threshold: 0.6 });
+    etapas.forEach(function (etapa) { observador.observe(etapa); });
+  })();
 
   /* ---------- Processo: detalhes da etapa no diálogo ---------- */
   var dialogo = document.querySelector('[data-etapa-dialogo]');
@@ -505,13 +464,13 @@ gsap.registerPlugin(ScrollTrigger);
 
     document.querySelectorAll('[data-abrir-etapa]').forEach(function (botao) {
       botao.addEventListener('click', function () {
-        var card = botao.closest('.processo-card');
-        var cards = Array.prototype.slice.call(document.querySelectorAll('.processo-card'));
-        campo('icone').innerHTML = card.querySelector('[data-etapa-icone]').innerHTML;
-        campo('numero').textContent = 'Etapa ' + (cards.indexOf(card) + 1);
-        campo('titulo').textContent = card.querySelector('h3').textContent;
-        campo('resumo').textContent = card.querySelector('p').textContent;
-        campo('corpo').replaceChildren(card.querySelector('template').content.cloneNode(true));
+        var etapa = botao.closest('.etapa');
+        var etapas = Array.prototype.slice.call(document.querySelectorAll('.etapa'));
+        campo('icone').innerHTML = etapa.querySelector('[data-etapa-icone]').innerHTML;
+        campo('numero').textContent = 'Etapa ' + (etapas.indexOf(etapa) + 1);
+        campo('titulo').textContent = etapa.querySelector('.etapa-titulo').textContent;
+        campo('resumo').textContent = etapa.querySelector('.etapa-resumo').textContent;
+        campo('corpo').replaceChildren(etapa.querySelector('template').content.cloneNode(true));
         dialogo.showModal();
         if (lenis) lenis.stop();
       });
@@ -932,33 +891,6 @@ gsap.registerPlugin(ScrollTrigger);
         gsap.fromTo(elementos, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08, overwrite: true });
       }
     });
-
-    // Processo: o card 1 aparece, a seta se desenha, o card 2 aparece... até o 6.
-    // Mesmos tempos do site publicado: um passo a cada 0,62 s, seta em 0,24 s.
-    if (fluxo && ligacoes) {
-      var cardsProcesso = Array.prototype.slice.call(fluxo.querySelectorAll('.processo-card'));
-      var mostrarCard = { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out' };
-      gsap.set(cardsProcesso, { opacity: 0, y: 12, scale: 0.985 });
-      ScrollTrigger.create({
-        trigger: fluxo,
-        start: 'top 72%',
-        once: true,
-        onEnter: function () {
-          var sequencia = gsap.timeline({
-            onComplete: function () {
-              setasLiberadas = Infinity;
-              gsap.set(cardsProcesso, { clearProps: 'transform,scale' });
-            }
-          });
-          sequencia.to(cardsProcesso[0], mostrarCard, 0);
-          for (var i = 1; i < cardsProcesso.length; i++) {
-            var inicioSeta = 0.18 + (i - 1) * 0.62;
-            sequencia.call(revelarSeta, [i - 1], inicioSeta);
-            sequencia.to(cardsProcesso[i], mostrarCard, inicioSeta + 0.33);
-          }
-        }
-      });
-    }
 
     // Recalcula posições quando imagens lazy terminam de carregar.
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
