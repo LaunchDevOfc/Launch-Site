@@ -445,6 +445,9 @@
   .servico-painel {
     padding-bottom: 1.75rem;
   }
+  .servico-painel:not([data-aberto]) {
+    display: none;
+  }
   .servico-imagem {
     overflow: hidden;
     border-radius: var(--radius-box);
@@ -491,17 +494,34 @@
     color: var(--color-primary);
   }
 
+  /* Ao abrir um serviço: o painel surge, a imagem entra com um leve zoom
+     e o conteúdo sobe em sequência (título, texto, itens, botão). */
   @media (prefers-reduced-motion: no-preference) {
-    .servico-painel:not([hidden]) {
-      animation: servico-entra 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    .servico-painel[data-aberto] {
+      animation: servico-surge 0.45s ease both;
     }
-    .servico-painel:not([hidden]) .servico-imagem img {
-      animation: servico-imagem 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    .servico-painel[data-aberto] .servico-imagem img {
+      animation: servico-imagem 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
+    .servico-painel[data-aberto] .servico-corpo > *,
+    .servico-painel[data-aberto] .servico-lista li {
+      animation: servico-sobe 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .servico-painel[data-aberto] .servico-corpo > .servico-lista {
+      animation: none;
+    }
+    .servico-painel[data-aberto] .servico-texto { animation-delay: 0.06s; }
+    .servico-painel[data-aberto] .servico-lista-titulo { animation-delay: 0.12s; }
+    .servico-painel[data-aberto] .servico-lista li:nth-child(1) { animation-delay: 0.16s; }
+    .servico-painel[data-aberto] .servico-lista li:nth-child(2) { animation-delay: 0.2s; }
+    .servico-painel[data-aberto] .servico-lista li:nth-child(3) { animation-delay: 0.24s; }
+    .servico-painel[data-aberto] .servico-corpo > .btn { animation-delay: 0.3s; }
   }
 
-  /* Desktop: a lista vira o índice (coluna 1) e o painel aberto ocupa a coluna 2 inteira.
-     As 6 linhas do índice dividem a altura do painel, então as duas colunas terminam juntas. */
+  /* Desktop: a lista vira o índice (coluna 1) e os painéis ocupam a coluna 2 inteira.
+     Os seis painéis ficam empilhados no mesmo lugar: a área tem a altura do mais longo,
+     então trocar de serviço não muda o tamanho da página. As 6 linhas do índice dividem
+     essa altura, e as duas colunas terminam juntas. */
   @media (min-width: 64rem) {
     .servicos {
       display: grid;
@@ -542,10 +562,34 @@
     .servico-botao[aria-expanded="true"]::before {
       transform: scaleY(1);
     }
+    .servico-botao:not([aria-expanded="true"]):hover {
+      background: color-mix(in oklab, var(--color-base-content) 2.5%, transparent);
+    }
+    /* Apresentação automática (main.js): a barra do serviço aberto enche como um progresso,
+       sobre um trilho apagado; ao terminar, o main.js abre o próximo serviço. */
+    .em-tour .servico-botao[aria-expanded="true"]::before {
+      z-index: 1;
+      animation: servico-progresso 8s linear both;
+    }
+    .em-tour .servico-botao[aria-expanded="true"]::after {
+      content: "";
+      position: absolute;
+      inset-block: -1px;
+      left: 0;
+      width: 2px;
+      background: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    }
+    .em-tour.tour-pausado .servico-botao[aria-expanded="true"]::before {
+      animation-play-state: paused;
+    }
     .servico-sinal {
       display: none;
     }
     .servico-painel {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
       grid-column: 2;
       grid-row: 1 / -1;
       overflow: hidden;
@@ -553,6 +597,16 @@
       border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
       border-radius: var(--radius-box);
       background: var(--color-secondary);
+      transition: visibility 0s linear 0.5s;
+    }
+    /* O painel que sai continua visível por baixo enquanto o novo surge por cima. */
+    .servico-painel:not([data-aberto]) {
+      display: flex;
+      visibility: hidden;
+    }
+    .servico-painel[data-aberto] {
+      z-index: 1;
+      transition: none;
     }
     .servico-imagem {
       border-radius: 0;
@@ -561,7 +615,15 @@
       aspect-ratio: 2.2 / 1;
     }
     .servico-corpo {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
       padding: 2rem 2.25rem 2.25rem;
+    }
+    /* O botão fica sempre no mesmo lugar, no pé do painel. */
+    .servico-corpo > .btn {
+      align-self: flex-start;
+      margin-top: auto;
     }
     .servico-titulo {
       display: block;
@@ -572,6 +634,37 @@
       line-height: 1.05;
       letter-spacing: -0.04em;
       text-wrap: balance;
+    }
+  }
+
+  /* Luz que segue o mouse sobre o painel (posição em --luz-x/--luz-y, vinda do main.js):
+     um reflexo vermelho suave por dentro, atrás do conteúdo, e um brilho na borda. */
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .servico-painel::before,
+    .servico-painel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .servico-painel::before {
+      z-index: -1;
+      background: radial-gradient(32rem circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(210 0 28 / 0.14), transparent 65%);
+    }
+    .servico-painel::after {
+      padding: 1px;
+      background: radial-gradient(20rem circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 36 54 / 0.85), transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+    .servicos:hover .servico-painel::before,
+    .servicos:hover .servico-painel::after {
+      opacity: 1;
     }
   }
 
@@ -937,12 +1030,21 @@
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
 }
 
-@keyframes servico-entra {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes servico-surge {
+  from { opacity: 0; }
+}
+
+@keyframes servico-sobe {
+  from { opacity: 0; transform: translateY(12px); }
 }
 
 @keyframes servico-imagem {
-  from { transform: scale(1.05); }
+  from { transform: scale(1.06); }
+}
+
+@keyframes servico-progresso {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 /* =====================================================================

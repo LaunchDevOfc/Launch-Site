@@ -195,7 +195,9 @@ gsap.registerPlugin(ScrollTrigger);
   }
 
   /* ---------- Serviços: índice + painel no desktop, acordeão no celular ----------
-     Um serviço aberto por vez. No desktop sempre há um aberto; no celular dá para fechar todos. */
+     Um serviço aberto por vez. No desktop sempre há um aberto; no celular dá para fechar todos.
+     Painel aberto: data-aberto. Os fechados recebem "inert" (fora do teclado e do leitor de tela). */
+  var listaServicos = document.querySelector('[data-servicos]');
   var botoesServico = Array.prototype.slice.call(document.querySelectorAll('.servico-botao[data-servico]'));
   var telaLarga = window.matchMedia('(min-width: 64rem)');
 
@@ -204,12 +206,74 @@ gsap.registerPlugin(ScrollTrigger);
       var aberto = botao.getAttribute('data-servico') === id;
       botao.setAttribute('aria-expanded', String(aberto));
       var painel = document.getElementById(botao.getAttribute('aria-controls'));
-      if (painel) painel.hidden = !aberto;
+      if (!painel) return;
+      painel.toggleAttribute('data-aberto', aberto);
+      painel.inert = !aberto;
+    });
+  }
+
+  // Apresentação automática (desktop, uma passada só): a barra vermelha do serviço aberto enche
+  // como um progresso (animação "servico-progresso" no style.css) e, quando termina, abre o próximo.
+  // Pausa com o mouse sobre a lista, com o foco nos serviços ou com a seção fora da tela.
+  // Para de vez quando a pessoa escolhe um serviço. Não roda com movimento reduzido.
+  var tour = { ativo: false, feito: false, pausas: {} };
+
+  function pausarTour(motivo, pausado) {
+    if (pausado) tour.pausas[motivo] = true;
+    else delete tour.pausas[motivo];
+    listaServicos.classList.toggle('tour-pausado', Object.keys(tour.pausas).length > 0);
+  }
+
+  function pararTour() {
+    tour.feito = true;
+    if (!tour.ativo) return;
+    tour.ativo = false;
+    listaServicos.classList.remove('em-tour', 'tour-pausado');
+  }
+
+  if (listaServicos && !reduzMovimento && ponteiroFino && 'IntersectionObserver' in window) {
+    listaServicos.addEventListener('animationend', function (e) {
+      if (!tour.ativo || e.animationName !== 'servico-progresso') return;
+      var proximo = botoesServico[botoesServico.indexOf(e.target) + 1];
+      if (proximo) {
+        selecionarServico(proximo.getAttribute('data-servico'));
+        return;
+      }
+      pararTour();
+      selecionarServico(botoesServico[0].getAttribute('data-servico'));
+    });
+    botoesServico.forEach(function (botao) {
+      botao.addEventListener('pointerenter', function () { pausarTour('mouse', true); });
+      botao.addEventListener('pointerleave', function () { pausarTour('mouse', false); });
+    });
+    listaServicos.addEventListener('focusin', function () { pausarTour('foco', true); });
+    listaServicos.addEventListener('focusout', function (e) {
+      if (!listaServicos.contains(e.relatedTarget)) pausarTour('foco', false);
+    });
+    new IntersectionObserver(function (entradas) {
+      var visivel = entradas[0].intersectionRatio >= 0.5;
+      pausarTour('fora', !visivel);
+      if (visivel && !tour.ativo && !tour.feito && telaLarga.matches) {
+        tour.ativo = true;
+        listaServicos.classList.add('em-tour');
+      }
+    }, { threshold: [0, 0.5] }).observe(listaServicos);
+  }
+
+  // Luz que segue o mouse sobre o painel (desktop): a posição vai para --luz-x/--luz-y.
+  if (listaServicos && ponteiroFino) {
+    listaServicos.addEventListener('pointermove', function (e) {
+      var painel = listaServicos.querySelector('.servico-painel[data-aberto]');
+      if (!painel) return;
+      var caixa = painel.getBoundingClientRect();
+      listaServicos.style.setProperty('--luz-x', (e.clientX - caixa.left) + 'px');
+      listaServicos.style.setProperty('--luz-y', (e.clientY - caixa.top) + 'px');
     });
   }
 
   botoesServico.forEach(function (botao) {
     botao.addEventListener('click', function () {
+      pararTour();
       var aberto = botao.getAttribute('aria-expanded') === 'true';
       if (telaLarga.matches) {
         if (!aberto) selecionarServico(botao.getAttribute('data-servico'));
@@ -221,8 +285,9 @@ gsap.registerPlugin(ScrollTrigger);
     });
   });
 
-  // Voltou para a tela larga com tudo fechado (no acordeão): abre o primeiro, o painel nunca fica vazio.
   telaLarga.addEventListener('change', function (e) {
+    if (!e.matches && listaServicos) pararTour();
+    // Voltou para a tela larga com tudo fechado (no acordeão): abre o primeiro, o painel nunca fica vazio.
     var algumAberto = botoesServico.some(function (botao) { return botao.getAttribute('aria-expanded') === 'true'; });
     if (e.matches && !algumAberto && botoesServico[0]) selecionarServico(botoesServico[0].getAttribute('data-servico'));
   });
@@ -258,7 +323,10 @@ gsap.registerPlugin(ScrollTrigger);
       if (lenis) lenis.start();
     }
     if (link.hasAttribute('data-assunto')) escolherAssunto(link.getAttribute('data-assunto'));
-    if (link.hasAttribute('data-ir-servico')) selecionarServico(link.getAttribute('data-ir-servico'));
+    if (link.hasAttribute('data-ir-servico')) {
+      if (listaServicos) pararTour();
+      selecionarServico(link.getAttribute('data-ir-servico'));
+    }
 
     // Quem vem de um CTA para o formulário cai direto no primeiro campo.
     var irParaCampo = id === '#contato' && link.hasAttribute('data-assunto');
