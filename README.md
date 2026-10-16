@@ -1,65 +1,59 @@
-﻿# Launch — React + Vite
+﻿# Launch — site
 
-Landing page da Launch com seis serviços, processo, comparativo ilustrativo,
-Quem Somos, FAQ e formulário de contato. Uma URL pública (`/`) com navegação
-por âncoras; nenhuma página artificial de serviço.
+Landing page da Launch: **HTML + Tailwind CSS v4 + DaisyUI 5 + GSAP**, montada com **Vite**.
+Uma página só (`/`), com navegação por âncoras.
 
-## Desenvolvimento e build
+## Rodar
 
 ```bash
 npm install
-npm run dev
-npm run build
-npm run check:seo
-npm run preview
+npm run dev        # abre em http://localhost:5173 e recarrega ao salvar
+npm run build      # gera dist/, que é o que vai para o ar
+npm run preview    # serve o dist/ para conferir o build
+npm run check:seo  # confere o dist/ (rode depois do build)
 ```
 
-O build gera `dist/` com HTML pré-renderizado da mesma árvore React e hidratação
-no navegador. Publique usando **npm run build**, não apenas `vite build`, que
-pularia a pré-renderização e a geração de robots/sitemap. Não há servidor React
-para manter em produção. O endpoint de contato precisa de hospedagem compatível
-com a função serverless em `api/contact.js`.
+## Onde editar
 
-## Identidade e SEO
+| Arquivo / pasta  | O que tem |
+| ---------------- | --------- |
+| `index.html`     | Todo o conteúdo da página. No topo, `window.SITE` guarda WhatsApp, Instagram e LinkedIn. |
+| `src/style.css`  | Cores (temas do DaisyUI) e estilos. O Tailwind gera só as classes usadas no `index.html` e no `src/main.js`. |
+| `src/main.js`    | Comportamento: menu, rolagem suave (Lenis), animações (GSAP), partículas, formulário. |
+| `src/icons.js`   | Ícones. No HTML, `<i data-lucide="nome"></i>` vira o SVG. |
+| `public/`        | Arquivos servidos como estão: imagens, favicon, `robots.txt`, `sitemap.xml`. Use caminho absoluto (`/img/...`). |
+| `public/__forms.html` | Molde do formulário de contato para o Netlify Forms (campos, ordem e títulos do e-mail). |
+| `docs/`          | Briefing do site e design system. |
+| `design/`        | Originais da marca e das ilustrações. Não vão para o site. |
 
-- `SITE_URL`: origem HTTPS definitiva no ambiente do build ou `.env.production.local`.
-  Sem ela, canonical, og:url e sitemap não são emitidos; o build informa a pendência.
-- `src/data/site.js`: title, description, logo e caminho/alt da imagem social aprovada.
-- `src/data/socialLinks.js`: URLs reais de Instagram, LinkedIn e WhatsApp.
-- `src/data/services.js`: fonte única das seis descrições, imagens e Service Schema.
-- `scripts/seo.js`: metadados e grafo Organization/WebSite/Service.
-- `scripts/build.js`: pré-renderização, robots e sitemap com somente a home.
-- `public/no-script.css`: leitura dos painéis e FAQ sem JavaScript.
+## SEO
 
-A configuração exige um novo build para atualizar o HTML público. Nunca usar um
-endereço de preview como canonical. Sem imagem social aprovada, og:image permanece
-pendente. Sem os perfis oficiais, sameAs é omitido.
+- Domínio definitivo `https://launch.net.br/` no canonical, Open Graph e JSON-LD (`index.html`),
+  no `public/robots.txt` e no `public/sitemap.xml`.
+- Ao mudar o conteúdo da página, atualize o `<lastmod>` de `public/sitemap.xml`.
 
-O relatório completo, as prioridades, limitações e verificações de publicação
-estão em [docs/seo-geo-audit.md](docs/seo-geo-audit.md).
+## Publicar
 
-## Estrutura
+O `netlify.toml` roda `npm run build` e publica `dist/`.
 
-- `src/App.jsx`: composição das seções.
-- `src/components/`: componentes e interações.
-- `src/data/`: serviços, etapas, assuntos e identidade.
-- `src/hooks/`: observadores de visibilidade, animação, foco e estado das imagens.
-- `src/styles/`: CSS global organizado por seção; `tokens.css` concentra os tokens.
-- `public/img/servicos/`: ilustrações WebP usadas pelo site e originais PNG.
-- `src/entry-server.jsx`: renderização no build; `src/main.jsx`: hidratação.
+## Formulário de contato (Netlify Forms)
 
-Logo3D/Three.js, ServiceCard/ServiceModal e LeaderLine são recursos legados fora
-da árvore atual do App. O hero atual usa SVG/CSS; a galeria usa painéis selecionáveis.
+O formulário `launch-contact` é registrado pelo molde `public/__forms.html` e enviado pelo `src/main.js`.
+No `npm run dev` ele não envia: o Netlify Forms só existe no site publicado no Netlify.
 
-## Formulário de contato
+O e-mail de notificação chega assim:
 
-`api/contact.js` envia mensagens via Resend. Configure `RESEND_API_KEY`,
-`CONTACT_TO_EMAIL` e `CONTACT_FROM_EMAIL` exclusivamente no ambiente privado da
-hospedagem, conforme `.env.example`. O remetente precisa de domínio verificado.
-Para testar a função localmente, use ambiente compatível como `vercel dev`;
-`vite preview` serve somente o frontend. Sem JavaScript o formulário apresenta
-uma orientação, e o conteúdo informativo continua disponível.
+- **Assunto:** `Novo contato pelo site: Nome (Empresa) - Interesse`
+- **Campos, nesta ordem:** Nome, Empresa, E-mail, WhatsApp / Telefone, Interesse, Tamanho da equipe, Mensagem
+- **Responder:** vai direto para o e-mail do cliente
 
-Na publicação, verificar HTTPS, redirects da origem escolhida, 404 para caminhos
-inexistentes, headers de indexação, compressão/cache, envio do formulário e dados
-reais de Core Web Vitals. Essas verificações dependem da hospedagem definitiva.
+No painel do Netlify:
+
+1. **Forms → Enable form detection** precisa estar ativo.
+2. **Forms → Submission notifications → Add notification → Email notification**: escolha o formulário
+   `launch-contact` (ou "Any form") e o e-mail da equipe.
+
+O Netlify filtra spam (Akismet) e descarta envios que preenchem o campo-armadilha `bot-field`.
+Se um contato esperado não chegou, confira **Forms → launch-contact → Spam submissions**.
+
+Para mudar um campo, altere o `index.html`, o `src/main.js` (função `dadosDoEnvio`) e o `public/__forms.html` juntos.

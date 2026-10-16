@@ -1,23 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Form blueprint</title>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Formulário de contato (Netlify Forms)</title>
 </head>
 <body>
-  <!-- Static blueprint for Netlify's deploy-time form detection. -->
-  <form name="launch-contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+  <!-- =====================================================================
+       MOLDE DO FORMULÁRIO DE CONTATO PARA O NETLIFY FORMS (não aparece no site)
+       No deploy o Netlify lê este arquivo e registra o formulário "launch-contact"
+       com estes campos. O e-mail de notificação mostra os campos nesta ordem,
+       com o texto do <label> como título. O campo "email" vira o "Responder para"
+       e o "subject" é o assunto do e-mail (o src/main.js monta um por envio).
+       O formulário visível fica no index.html e é enviado pelo src/main.js:
+       mudou um campo aqui? Mude lá também.
+       ===================================================================== -->
+  <form name="launch-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="launch-contact">
-    <input type="text" name="name">
-    <input type="email" name="email">
-    <input type="tel" name="phone">
-    <input type="text" name="company">
-    <input type="text" name="teamSize">
-    <input type="text" name="teamSizeLabel">
-    <input type="text" name="subjectId">
-    <input type="text" name="subject">
-    <textarea name="message"></textarea>
-    <input type="text" name="bot-field" value="">
+    <label>Nome <input type="text" name="nome"></label>
+    <label>Empresa <input type="text" name="empresa"></label>
+    <label>E-mail <input type="email" name="email"></label>
+    <label>WhatsApp / Telefone <input type="tel" name="telefone"></label>
+    <label>Interesse <input type="text" name="interesse"></label>
+    <label>Tamanho da equipe <input type="text" name="equipe"></label>
+    <label>Mensagem <textarea name="mensagem"></textarea></label>
+    <input type="hidden" name="subject" data-remove-prefix value="Novo contato pelo site da Launch">
+    <input type="text" name="bot-field">
   </form>
 </body>
 </html>
