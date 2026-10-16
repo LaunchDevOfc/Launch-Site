@@ -509,7 +509,8 @@ gsap.registerPlugin(ScrollTrigger);
   })();
 
   /* ---------- Formulário de contato (Netlify Forms) ----------
-     Os campos enviados precisam bater com o molde em public/__forms.html. */
+     Mesmo envio do formulário que funcionava no site React: mesmos campos, nomes e valores
+     do molde em public/__forms.html. Mudou um campo? Mude lá também. */
   (function () {
     var form = document.querySelector('[data-form-contato]');
     if (!form) return;
@@ -518,25 +519,25 @@ gsap.registerPlugin(ScrollTrigger);
     var textoBotao = form.querySelector('[data-enviar-texto]');
     var girando = form.querySelector('[data-enviando]');
     var status = form.querySelector('[data-status]');
-    var mensagem = form.elements.mensagem;
-    var telefone = form.elements.telefone;
+    var mensagem = form.elements.message;
+    var telefone = form.elements.phone;
     var contador = form.querySelector('[data-contador]');
     var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    var obrigatorios = ['nome', 'email', 'telefone', 'empresa', 'interesse', 'mensagem'];
+    var obrigatorios = ['name', 'email', 'phone', 'company', 'subject', 'message'];
 
     function validar() {
       var v = function (nome) { return form.elements[nome].value.trim(); };
       var erros = {};
-      if (!v('nome')) erros.nome = 'Informe seu nome.';
+      if (!v('name')) erros.name = 'Informe seu nome.';
       if (!v('email')) erros.email = 'Informe seu e-mail.';
       else if (!emailValido.test(v('email'))) erros.email = 'Informe um e-mail válido.';
-      var digitos = v('telefone').replace(/\D/g, '');
-      if (!v('telefone')) erros.telefone = 'Informe seu telefone.';
-      else if (digitos.length < 8 || digitos.length > 15) erros.telefone = 'Informe um telefone válido.';
-      if (!v('empresa')) erros.empresa = 'Informe o nome da empresa.';
-      if (!form.elements.interesse.value) erros.interesse = 'Selecione um assunto.';
-      if (!v('mensagem')) erros.mensagem = 'Conte brevemente sobre o projeto.';
-      else if (v('mensagem').length < 10) erros.mensagem = 'Escreva pelo menos 10 caracteres.';
+      var digitos = v('phone').replace(/\D/g, '');
+      if (!v('phone')) erros.phone = 'Informe seu telefone.';
+      else if (digitos.length < 8 || digitos.length > 15) erros.phone = 'Informe um telefone válido.';
+      if (!v('company')) erros.company = 'Informe o nome da empresa.';
+      if (!form.elements.subject.value) erros.subject = 'Selecione um assunto.';
+      if (!v('message')) erros.message = 'Conte brevemente sobre o projeto.';
+      else if (v('message').length < 10) erros.message = 'Escreva pelo menos 10 caracteres.';
       return erros;
     }
 
@@ -586,34 +587,22 @@ gsap.registerPlugin(ScrollTrigger);
       return select.value ? select.options[select.selectedIndex].text : '';
     }
 
-    // O Netlify descarta sem avisar envios com certos caracteres fora do Latin-1 (testado com o traço "–";
-    // o envio volta 200 e some). Pontuação tipográfica (que celular e Word inserem sozinhos) vira a comum,
-    // e o que sobrar fora do Latin-1 (emojis, por exemplo) sai. Acentos, ç, º e ª ficam como estão.
-    var pontuacao = { '–': '-', '—': '-', '‒': '-', '−': '-', '‘': "'", '’': "'", '‚': "'", '“': '"', '”': '"', '„': '"', '…': '...', '•': '-', '\u00a0': ' ' };
-    function textoSeguro(texto) {
-      return texto.normalize('NFC')
-        .replace(/[–—‒−‘’‚“”„…•\u00a0]/g, function (c) { return pontuacao[c]; })
-        .replace(/[^\u0000-\u00ff]/gu, '');
-    }
-
-    // Monta o envio na ordem do e-mail. O assunto do e-mail já diz quem é, de onde e o que quer.
+    // Os mesmos campos, na mesma ordem e com os mesmos valores do envio do site React.
     function dadosDoEnvio() {
-      var v = function (nome) { return form.elements[nome].value.trim(); };
-      var interesse = textoEscolhido(form.elements.interesse);
-      var dados = {
+      var campo = function (nome) { return form.elements[nome].value; };
+      return new URLSearchParams({
         'form-name': 'launch-contact',
-        nome: v('nome'),
-        empresa: v('empresa'),
-        email: v('email').toLowerCase(),
-        telefone: v('telefone'),
-        interesse: interesse,
-        equipe: textoEscolhido(form.elements.equipe) || 'Não informado',
-        mensagem: v('mensagem'),
-        subject: 'Novo contato pelo site: ' + v('nome') + ' (' + v('empresa') + ') - ' + interesse,
-        'bot-field': form.elements['bot-field'].value
-      };
-      Object.keys(dados).forEach(function (campo) { dados[campo] = textoSeguro(dados[campo]); });
-      return new URLSearchParams(dados);
+        name: campo('name'),
+        email: campo('email'),
+        phone: campo('phone'),
+        company: campo('company'),
+        teamSize: campo('teamSize'),
+        teamSizeLabel: textoEscolhido(form.elements.teamSize),
+        subjectId: campo('subject'),
+        subject: textoEscolhido(form.elements.subject),
+        message: campo('message'),
+        'bot-field': campo('bot-field')
+      });
     }
 
     function mostrarErros(erros) {
@@ -645,8 +634,8 @@ gsap.registerPlugin(ScrollTrigger);
       if (status.textContent) definirStatus('', '');
     });
     form.addEventListener('change', function (e) {
-      if (e.target.name !== 'interesse') return;
-      tocados.interesse = true;
+      if (e.target.name !== 'subject') return;
+      tocados.subject = true;
       mostrarErros(validar());
     });
 

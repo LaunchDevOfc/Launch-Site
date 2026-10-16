@@ -595,7 +595,7 @@
             <div class="grid gap-x-4 sm:grid-cols-2">
               <div class="mb-4 grid gap-2">
                 <label for="contato-nome" class="text-sm font-semibold">Nome <span class="text-primary" aria-hidden="true">*</span></label>
-                <input id="contato-nome" name="nome" type="text" autocomplete="name" maxlength="100" required placeholder="Seu nome" class="input campo h-12 w-full" aria-describedby="contato-nome-erro">
+                <input id="contato-nome" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Seu nome" class="input campo h-12 w-full" aria-describedby="contato-nome-erro">
                 <small id="contato-nome-erro" class="text-xs text-error" data-erro hidden></small>
               </div>
               <div class="mb-4 grid gap-2">
@@ -605,19 +605,19 @@
               </div>
               <div class="mb-4 grid gap-2">
                 <label for="contato-telefone" class="text-sm font-semibold">WhatsApp / Telefone <span class="text-primary" aria-hidden="true">*</span></label>
-                <input id="contato-telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="(00) 00000-0000" class="input campo h-12 w-full" aria-describedby="contato-telefone-erro">
+                <input id="contato-telefone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="(00) 00000-0000" class="input campo h-12 w-full" aria-describedby="contato-telefone-erro">
                 <small id="contato-telefone-erro" class="text-xs text-error" data-erro hidden></small>
               </div>
               <div class="mb-4 grid gap-2">
                 <label for="contato-empresa" class="text-sm font-semibold">Nome da empresa <span class="text-primary" aria-hidden="true">*</span></label>
-                <input id="contato-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required placeholder="Sua empresa" class="input campo h-12 w-full" aria-describedby="contato-empresa-erro">
+                <input id="contato-empresa" name="company" type="text" autocomplete="organization" maxlength="120" required placeholder="Sua empresa" class="input campo h-12 w-full" aria-describedby="contato-empresa-erro">
                 <small id="contato-empresa-erro" class="text-xs text-error" data-erro hidden></small>
               </div>
             </div>
 
             <div class="mb-4 grid gap-2">
               <label for="contato-equipe" class="text-sm font-semibold">Tamanho da equipe <span class="text-xs font-medium text-base-content/60">(opcional)</span></label>
-              <select id="contato-equipe" name="equipe" class="select campo h-12 w-full">
+              <select id="contato-equipe" name="teamSize" class="select campo h-12 w-full">
                 <option value="">Não informado</option>
                 <option value="1">1 pessoa</option>
                 <option value="2-5">2–5 pessoas</option>
@@ -630,7 +630,7 @@
 
             <div class="mb-4 grid gap-2">
               <label for="contato-assunto" class="text-sm font-semibold">Assunto / interesse <span class="text-primary" aria-hidden="true">*</span></label>
-              <select id="contato-assunto" name="interesse" required class="select campo h-12 w-full" aria-describedby="contato-assunto-erro">
+              <select id="contato-assunto" name="subject" required class="select campo h-12 w-full" aria-describedby="contato-assunto-erro">
                 <option value="" disabled selected>Selecione um assunto</option>
                 <option value="falar-projeto">Falar sobre meu projeto</option>
                 <option value="landing-pages">Landing Pages</option>
@@ -647,7 +647,7 @@
             <div class="mb-5 grid gap-2">
               <label for="contato-mensagem" class="text-sm font-semibold">Mensagem <span class="text-primary" aria-hidden="true">*</span></label>
               <div class="relative">
-                <textarea id="contato-mensagem" name="mensagem" maxlength="3000" required placeholder="Conte um pouco sobre sua ideia, necessidade ou desafio atual" class="textarea campo min-h-32 w-full pb-7 leading-relaxed" aria-describedby="contato-mensagem-erro"></textarea>
+                <textarea id="contato-mensagem" name="message" maxlength="3000" required placeholder="Conte um pouco sobre sua ideia, necessidade ou desafio atual" class="textarea campo min-h-32 w-full pb-7 leading-relaxed" aria-describedby="contato-mensagem-erro"></textarea>
                 <span class="pointer-events-none absolute bottom-2.5 right-3 text-xs tabular-nums text-base-content/55" aria-hidden="true" data-contador>0 / 3000</span>
               </div>
               <small id="contato-mensagem-erro" class="text-xs text-error" data-erro hidden></small>

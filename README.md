@@ -38,14 +38,10 @@ O `netlify.toml` roda `npm run build` e publica `dist/`.
 
 ## Formulário de contato (Netlify Forms)
 
-O formulário `launch-contact` é registrado pelo molde `public/__forms.html` e enviado pelo `src/main.js`.
+O formulário `launch-contact` é registrado pelo molde `public/__forms.html` e enviado pelo `src/main.js`
+(função `dadosDoEnvio`). É o mesmo envio do site React que já funcionava: campos `name`, `email`, `phone`,
+`company`, `teamSize`, `teamSizeLabel`, `subjectId`, `subject` (texto do assunto) e `message`.
 No `npm run dev` ele não envia: o Netlify Forms só existe no site publicado no Netlify.
-
-O e-mail de notificação chega assim:
-
-- **Assunto:** `Novo contato pelo site: Nome (Empresa) - Interesse`
-- **Campos, nesta ordem:** Nome, Empresa, E-mail, WhatsApp / Telefone, Interesse, Tamanho da equipe, Mensagem
-- **Responder:** vai direto para o e-mail do cliente
 
 No painel do Netlify:
 
