@@ -1,0 +1,5 @@
+# Comando de build e pasta publicada continuam os definidos no painel do Netlify.
+# SITE_URL é o domínio definitivo: com ele o build (scripts/build.js) gera canonical, og:url,
+# o robots.txt com a linha "Sitemap:" e o sitemap.xml.
+[build.environment]
+  SITE_URL = "https://launch.net.br"

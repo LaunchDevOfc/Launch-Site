@@ -58,7 +58,9 @@ export function robots(url) {
   return `User-agent: *\nAllow: /\nDisallow: /api/\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`;
 }
 
-export function sitemap(url) {
+// Uma única URL: o site é uma página só (as seções são âncoras). lastmod = data do build
+// no horário de Brasília (o servidor de build roda em UTC e viraria o dia antes).
+export function sitemap(url, lastmod = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })) {
   if (!url) return '';
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(url)}</loc></url></urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${escape(url)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n</urlset>\n`;
 }
