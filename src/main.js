@@ -3,8 +3,15 @@
    Base do landing-kit (WhatsApp, cabeçalho, menu, Lenis, GSAP) + peças da Launch:
    banner com partículas e símbolo 3D, abas de serviço, processo com setas e diálogo,
    comparador antes/depois e formulário de contato.
-   Cada bloco é independente: se uma lib não carregar, o resto continua funcionando.
+   Bibliotecas instaladas pelo npm; o Vite junta tudo no build.
    ===================================================================== */
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import './icons.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
 (function () {
   'use strict';
 
@@ -12,7 +19,7 @@
   var raiz = document.documentElement;
   var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ponteiroFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var comAnimacao = Boolean(window.gsap && window.ScrollTrigger && !reduzMovimento);
+  var comAnimacao = !reduzMovimento;
   var header = document.querySelector('[data-header]');
   var lenis = null;
 
@@ -157,13 +164,11 @@
   }
 
   /* ---------- Rolagem suave (Lenis) ---------- */
-  if (window.Lenis && !reduzMovimento) {
-    lenis = new window.Lenis({ duration: 1.1, autoRaf: !window.gsap });
-    if (window.gsap) {
-      lenis.on('scroll', function () { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
-      window.gsap.ticker.add(function (tempo) { lenis.raf(tempo * 1000); });
-      window.gsap.ticker.lagSmoothing(0);
-    }
+  if (!reduzMovimento) {
+    lenis = new Lenis({ duration: 1.1, autoRaf: false });
+    lenis.on('scroll', function () { ScrollTrigger.update(); });
+    gsap.ticker.add(function (tempo) { lenis.raf(tempo * 1000); });
+    gsap.ticker.lagSmoothing(0);
   }
 
   function rolarAte(alvo, depois) {
@@ -403,15 +408,15 @@
     setasLiberadas = Math.max(setasLiberadas, i + 1);
     var linha = ligacoes.querySelectorAll('.linha')[i];
     var ponta = ligacoes.querySelectorAll('.ponta')[i];
-    if (!linha || !window.gsap) return;
+    if (!linha) return;
     var comprimento = linha.getTotalLength();
-    window.gsap.fromTo(linha, { strokeDasharray: comprimento, strokeDashoffset: comprimento }, {
+    gsap.fromTo(linha, { strokeDasharray: comprimento, strokeDashoffset: comprimento }, {
       strokeDashoffset: 0,
       duration: 0.24,
       ease: 'power3.out',
       onComplete: function () { linha.style.strokeDasharray = ''; linha.style.strokeDashoffset = ''; }
     });
-    if (ponta) window.gsap.fromTo(ponta, { opacity: 0 }, { opacity: 1, duration: 0.14, delay: 0.25, ease: 'power1.out' });
+    if (ponta) gsap.fromTo(ponta, { opacity: 0 }, { opacity: 1, duration: 0.14, delay: 0.25, ease: 'power1.out' });
   }
 
   // Os cards flutuam devagar (CSS); fora da tela a animação fica parada para não gastar GPU.
@@ -503,35 +508,100 @@
     aplicar(posicao);
   })();
 
-  /* ---------- Formulário de contato ---------- */
+  /* ---------- Formulário de contato (Netlify Forms) ----------
+     Os campos enviados precisam bater com o molde em public/__forms.html. */
   (function () {
     var form = document.querySelector('[data-form-contato]');
     if (!form) return;
-    var inicio = Date.now();
     var tocados = {};
     var botao = form.querySelector('[data-enviar]');
     var textoBotao = form.querySelector('[data-enviar-texto]');
     var girando = form.querySelector('[data-enviando]');
     var status = form.querySelector('[data-status]');
-    var mensagem = form.elements.message;
+    var mensagem = form.elements.mensagem;
+    var telefone = form.elements.telefone;
     var contador = form.querySelector('[data-contador]');
     var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    var obrigatorios = ['name', 'email', 'phone', 'company', 'subjectId', 'message'];
+    var obrigatorios = ['nome', 'email', 'telefone', 'empresa', 'interesse', 'mensagem'];
 
     function validar() {
       var v = function (nome) { return form.elements[nome].value.trim(); };
       var erros = {};
-      if (!v('name')) erros.name = 'Informe seu nome.';
+      if (!v('nome')) erros.nome = 'Informe seu nome.';
       if (!v('email')) erros.email = 'Informe seu e-mail.';
       else if (!emailValido.test(v('email'))) erros.email = 'Informe um e-mail válido.';
-      var digitos = v('phone').replace(/\D/g, '');
-      if (!v('phone')) erros.phone = 'Informe seu telefone.';
-      else if (digitos.length < 8 || digitos.length > 15) erros.phone = 'Informe um telefone válido.';
-      if (!v('company')) erros.company = 'Informe o nome da empresa.';
-      if (!form.elements.subjectId.value) erros.subjectId = 'Selecione um assunto.';
-      if (!v('message')) erros.message = 'Conte brevemente sobre o projeto.';
-      else if (v('message').length < 10) erros.message = 'Escreva pelo menos 10 caracteres.';
+      var digitos = v('telefone').replace(/\D/g, '');
+      if (!v('telefone')) erros.telefone = 'Informe seu telefone.';
+      else if (digitos.length < 8 || digitos.length > 15) erros.telefone = 'Informe um telefone válido.';
+      if (!v('empresa')) erros.empresa = 'Informe o nome da empresa.';
+      if (!form.elements.interesse.value) erros.interesse = 'Selecione um assunto.';
+      if (!v('mensagem')) erros.mensagem = 'Conte brevemente sobre o projeto.';
+      else if (v('mensagem').length < 10) erros.mensagem = 'Escreva pelo menos 10 caracteres.';
       return erros;
+    }
+
+    // Máscara do telefone: (00) 00000-0000. Apagar um separador apaga o dígito ao lado,
+    // e o cursor continua depois do mesmo dígito em que estava.
+    // Número colado ou autopreenchido com o código do país (+55 34 ...) perde o 55.
+    function formatarTelefone(valor, colado) {
+      var digitos = valor.replace(/\D/g, '');
+      if (colado && digitos.length > 11 && digitos.indexOf('55') === 0) digitos = digitos.slice(2);
+      digitos = digitos.slice(0, 11);
+      if (!digitos) return '';
+      if (digitos.length <= 2) return '(' + digitos;
+      var local = digitos.slice(2);
+      var corte = digitos.length === 11 ? 5 : 4;
+      return '(' + digitos.slice(0, 2) + ') ' + local.slice(0, corte) + (local.length > corte ? '-' + local.slice(corte) : '');
+    }
+    var telefoneAnterior = '';
+    telefone.addEventListener('input', function (e) {
+      var valor = telefone.value;
+      var cursor = telefone.selectionStart == null ? valor.length : telefone.selectionStart;
+      var tipo = e.inputType || '';
+      if (tipo.indexOf('delete') === 0 && valor.replace(/\D/g, '') === telefoneAnterior.replace(/\D/g, '')) {
+        if (tipo === 'deleteContentBackward') {
+          var indice = valor.slice(0, cursor).search(/\d\D*$/);
+          if (indice >= 0) {
+            valor = valor.slice(0, indice) + valor.slice(indice + 1);
+            cursor = indice;
+          }
+        } else if (tipo === 'deleteContentForward') {
+          var avanco = valor.slice(cursor).search(/\d/);
+          if (avanco >= 0) valor = valor.slice(0, cursor + avanco) + valor.slice(cursor + avanco + 1);
+        }
+      }
+      var digitosAntes = valor.slice(0, cursor).replace(/\D/g, '').length;
+      var formatado = formatarTelefone(valor, tipo !== 'insertText' && tipo.indexOf('delete') !== 0);
+      telefone.value = formatado;
+      telefoneAnterior = formatado;
+      var posicao = 0;
+      for (var vistos = 0; posicao < formatado.length && vistos < digitosAntes; posicao++) {
+        if (/\d/.test(formatado[posicao])) vistos++;
+      }
+      if (document.activeElement === telefone) telefone.setSelectionRange(posicao, posicao);
+    });
+
+    // Texto da opção escolhida ("2–5 pessoas"), não o value interno ("2-5").
+    function textoEscolhido(select) {
+      return select.value ? select.options[select.selectedIndex].text : '';
+    }
+
+    // Monta o envio na ordem do e-mail. O assunto do e-mail já diz quem é, de onde e o que quer.
+    function dadosDoEnvio() {
+      var v = function (nome) { return form.elements[nome].value.trim(); };
+      var interesse = textoEscolhido(form.elements.interesse);
+      return new URLSearchParams({
+        'form-name': 'launch-contact',
+        nome: v('nome'),
+        empresa: v('empresa'),
+        email: v('email').toLowerCase(),
+        telefone: v('telefone'),
+        interesse: interesse,
+        equipe: textoEscolhido(form.elements.equipe) || 'Não informado',
+        mensagem: v('mensagem'),
+        subject: 'Novo contato pelo site: ' + v('nome') + ' (' + v('empresa') + ') - ' + interesse,
+        'bot-field': form.elements['bot-field'].value
+      });
     }
 
     function mostrarErros(erros) {
@@ -563,8 +633,8 @@
       if (status.textContent) definirStatus('', '');
     });
     form.addEventListener('change', function (e) {
-      if (e.target.name !== 'subjectId') return;
-      tocados.subjectId = true;
+      if (e.target.name !== 'interesse') return;
+      tocados.interesse = true;
       mostrarErros(validar());
     });
 
@@ -583,22 +653,19 @@
       girando.hidden = false;
       textoBotao.textContent = 'Enviando...';
       form.setAttribute('aria-busy', 'true');
-      var dados = { startedAt: inicio };
-      ['name', 'email', 'phone', 'company', 'teamSize', 'message', 'website', 'subjectId'].forEach(function (n) {
-        dados[n] = form.elements[n].value;
-      });
 
-      fetch('api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: dadosDoEnvio().toString() })
         .then(function (resposta) {
           if (!resposta.ok) throw new Error('Falha no envio');
           form.reset();
+          telefoneAnterior = '';
           tocados = {};
           mostrarErros({});
           contador.textContent = '0 / 3000';
-          inicio = Date.now();
           definirStatus('sucesso', 'Mensagem enviada. Recebemos seu contato e responderemos assim que possível.');
         })
         .catch(function () {
+          if (import.meta.env.DEV) console.info('No npm run dev o formulário não envia: o Netlify Forms só funciona no site publicado no Netlify.');
           definirStatus('erro', 'Não foi possível enviar agora. Revise os dados e tente novamente.');
         })
         .then(function () {
@@ -694,7 +761,7 @@
       posicionarFoguete(1);
     }
 
-    if (!window.gsap || !window.ScrollTrigger || reduzMovimento) {
+    if (reduzMovimento) {
       estadoFinal();
       window.addEventListener('resize', function () { prepararRota(); posicionarFoguete(1); });
       return;
@@ -738,7 +805,6 @@
       });
     }
 
-    var gsap = window.gsap;
     gsap.set(blocos, { opacity: 0, y: 26 });
     compilar(0);
     posicionarFoguete(0);
@@ -781,15 +847,13 @@
      Demais seções: elementos com data-reveal surgem de leve ao entrar na tela. */
   if (comAnimacao) {
     window.__animOk = true;
-    var gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
 
     var linhaDoTempo = gsap.timeline({ defaults: { ease: 'power3.out' } });
     linhaDoTempo.fromTo('[data-hero]', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 });
     linhaDoTempo.fromTo('[data-hero-logo]', { opacity: 0, y: 34, scale: 0.94 },
       { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }, 0.12);
 
-    window.ScrollTrigger.batch('[data-reveal]', {
+    ScrollTrigger.batch('[data-reveal]', {
       start: 'top 88%',
       once: true,
       onEnter: function (elementos) {
@@ -803,7 +867,7 @@
       var cardsProcesso = Array.prototype.slice.call(fluxo.querySelectorAll('.processo-card'));
       var mostrarCard = { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out' };
       gsap.set(cardsProcesso, { opacity: 0, y: 12, scale: 0.985 });
-      window.ScrollTrigger.create({
+      ScrollTrigger.create({
         trigger: fluxo,
         start: 'top 72%',
         once: true,
@@ -825,23 +889,21 @@
     }
 
     // Recalcula posições quando imagens lazy terminam de carregar.
-    window.addEventListener('load', function () { window.ScrollTrigger.refresh(); });
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   } else {
     raiz.classList.remove('js-anim');
   }
 
   /* ---------- Partículas no fundo do hero (tsParticles) ----------
-     Carregadas só depois da página pronta, para não atrasar o primeiro carregamento. */
+     Carregadas só depois da página pronta, para não atrasar o primeiro carregamento
+     (o import dinâmico vira um arquivo separado no build). */
   function iniciarParticulas() {
     if (reduzMovimento || !document.getElementById('hero-particulas')) return;
-    var script = document.createElement('script');
-    script.src = 'vendor/tsparticles.slim.bundle.min.js';
-    script.async = true;
-    script.onload = function () {
-      if (!window.loadSlim || !window.tsParticles) return;
-      var celular = window.innerWidth < 768;
-      window.loadSlim(window.tsParticles).then(function () {
-        return window.tsParticles.load({
+    var celular = window.innerWidth < 768;
+    Promise.all([import('@tsparticles/engine'), import('@tsparticles/slim')]).then(function (modulos) {
+      var tsParticles = modulos[0].tsParticles;
+      return modulos[1].loadSlim(tsParticles).then(function () {
+        return tsParticles.load({
           id: 'hero-particulas',
           options: {
             fullScreen: { enable: false },
@@ -859,9 +921,8 @@
             interactivity: { events: { onHover: { enable: false }, onClick: { enable: false } } }
           }
         });
-      }).catch(function (erro) { console.warn('Partículas não iniciadas:', erro); });
-    };
-    document.body.appendChild(script);
+      });
+    }).catch(function (erro) { console.warn('Partículas não iniciadas:', erro); });
   }
 
   function quandoOcioso(fn) {

@@ -1,14 +1,13 @@
 /* =====================================================================
    ESTILOS DA LANDING PAGE DA LAUNCH: Tailwind CSS v4 + DaisyUI 5
-   Compile a partir da raiz do kit:  npm run dev -- clientes/launch
-   Saída gerada: assets/css/style.css (não edite o arquivo gerado)
+   Compilado pelo Vite (@tailwindcss/vite) no npm run dev e no npm run build.
    ===================================================================== */
 
 @import "tailwindcss" source(none);
 @import "lenis/dist/lenis.css";
 
-@source "../*.html";
-@source "../js/main.js";
+@source "../index.html";
+@source "./main.js";
 
 /* Só os componentes do DaisyUI que a página usa (o CSS cai de ~97 KB para ~74 KB).
    Usou um componente novo? Acrescente o nome aqui (lista em node_modules/daisyui/components). */

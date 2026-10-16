@@ -11,7 +11,7 @@ sem nota do Google, sem números de clientes.
 - **Para quem:** donos e gestores de pequenas e médias empresas que ainda tocam a operação
   em planilhas, controles soltos e tarefas manuais.
 - **Trabalho principal da página:** começar uma conversa. O caminho principal é o formulário
-  de orçamento (envia e-mail pela função `api/contact.js`); o WhatsApp entra quando houver número.
+  de orçamento (Netlify Forms, com aviso por e-mail); o WhatsApp entra quando houver número.
 - **Serviços (6):** Landing Pages, Sistemas Personalizados, Automação Inteligente,
   Dashboards e Gestão, Atendimento com IA, Orçamentos Digitais Personalizados.
 - **Processo (6 etapas reais, em ordem):** Primeira conversa → Discussão interna e desenho →
@@ -28,7 +28,7 @@ sem nota do Google, sem números de clientes.
 ### Falta (o build avisa)
 
 - Domínio definitivo: `https://launch.net.br/` (canonical, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml`).
-- [PREENCHER] variáveis do e-mail na hospedagem: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+- Aviso de novos contatos por e-mail: configurado no painel do Netlify (veja o README).
 
 ## 2. Consulta à skill ui-ux-pro-max
 
@@ -107,6 +107,5 @@ O banner usa os componentes dos sites do kit; o resto segue a versão escura apr
 
 ## 4. Publicação
 
-O formulário depende da função `api/contact.js`, então a hospedagem precisa rodar funções:
-**Vercel** (`npx vercel deploy --prod` dentro de `dist/launch/`), com as variáveis de e-mail
-configuradas. Em Netlify Drop ou Hostinger a página funciona, mas o formulário não envia.
+Publicado no Netlify (`netlify.toml`). O formulário usa o Netlify Forms: em outra hospedagem
+a página funciona, mas o formulário não envia. Detalhes no README.
