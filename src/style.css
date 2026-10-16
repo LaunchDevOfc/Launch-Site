@@ -389,49 +389,190 @@
     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
   }
 
-  /* ---------- Serviços: lista em abas + painel ---------- */
-  .servico-aba {
+  /* ---------- Serviços: acordeão no celular, índice + painel no desktop ---------- */
+  .servicos {
+    border-top: 1px solid var(--color-base-300);
+  }
+  .servico {
+    border-bottom: 1px solid var(--color-base-300);
+  }
+  .servico-botao {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.75rem;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+    align-content: center;
     width: 100%;
-    min-height: 3.75rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-field);
+    padding: 1.25rem 0.25rem;
     color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
     text-align: left;
     cursor: pointer;
-    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+    transition: color 0.2s, background-color 0.25s;
+    scroll-margin-top: 1rem;
   }
-  .servico-aba:hover {
+  .servico-botao:hover,
+  .servico-botao[aria-expanded="true"] {
     color: var(--color-base-content);
   }
-  .servico-aba[aria-selected="true"] {
-    color: var(--color-base-content);
+  .servico-nome {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
     font-weight: 600;
-    background: color-mix(in oklab, var(--color-base-content) 7%, transparent);
-    border-color: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
-  .servico-aba .servico-aba-marca {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    opacity: 0;
-    transform: scale(0.4);
-    transition: opacity 0.2s, transform 0.25s;
+  .servico-resumo {
+    grid-column: 1;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
   }
-  .servico-aba[aria-selected="true"] .servico-aba-marca {
-    opacity: 1;
-    transform: none;
+  .servico-sinal {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+  }
+  .servico-botao[aria-expanded="true"] .servico-sinal {
+    transform: rotate(45deg);
+  }
+
+  .servico-painel {
+    padding-bottom: 1.75rem;
+  }
+  .servico-imagem {
+    overflow: hidden;
+    border-radius: var(--radius-box);
+  }
+  .servico-imagem img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+  .servico-corpo {
+    padding-top: 1.5rem;
+  }
+  .servico-titulo {
+    display: none;
+  }
+  .servico-texto {
+    max-width: 65ch;
+    font-size: 0.975rem;
+    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+  }
+  .servico-lista-titulo {
+    margin-top: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 0.975rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .servico-lista {
+    margin-block: 0.5rem 1.75rem;
+  }
+  .servico-lista li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--color-base-300);
+    font-size: 0.975rem;
+  }
+  .servico-lista li svg {
+    width: 1rem;
+    height: 1rem;
+    align-self: center;
+    color: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .servico-painel:not([hidden]) {
+      animation: servico-entra 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .servico-painel:not([hidden]) .servico-imagem img {
+      animation: servico-imagem 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+
+  /* Desktop: a lista vira o índice (coluna 1) e o painel aberto ocupa a coluna 2 inteira.
+     As 6 linhas do índice dividem a altura do painel, então as duas colunas terminam juntas. */
+  @media (min-width: 64rem) {
+    .servicos {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: repeat(6, auto);
+      column-gap: 3.5rem;
+      border-top: 0;
+    }
+    .servico {
+      display: contents;
+    }
+    .servico-cabeca {
+      display: flex;
+      grid-column: 1;
+      border-top: 1px solid var(--color-base-300);
+    }
+    .servico:last-child .servico-cabeca {
+      border-bottom: 1px solid var(--color-base-300);
+    }
+    .servico-botao {
+      padding: 1.25rem 1.5rem;
+    }
+    /* Barra vermelha do serviço escolhido: cresce de cima para baixo ao clicar. */
+    .servico-botao::before {
+      content: "";
+      position: absolute;
+      inset-block: -1px;
+      left: 0;
+      width: 2px;
+      background: var(--color-accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .servico-botao[aria-expanded="true"] {
+      background: color-mix(in oklab, var(--color-base-content) 4%, transparent);
+    }
+    .servico-botao[aria-expanded="true"]::before {
+      transform: scaleY(1);
+    }
+    .servico-sinal {
+      display: none;
+    }
+    .servico-painel {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      overflow: hidden;
+      padding-bottom: 0;
+      border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+      border-radius: var(--radius-box);
+      background: var(--color-secondary);
+    }
+    .servico-imagem {
+      border-radius: 0;
+    }
+    .servico-imagem img {
+      aspect-ratio: 2.2 / 1;
+    }
+    .servico-corpo {
+      padding: 2rem 2.25rem 2.25rem;
+    }
+    .servico-titulo {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 2.125rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
   }
 
   /* ---------- Processo: 6 cards em serpentina (visual original dos cards) ---------- */
@@ -794,6 +935,14 @@
 
 @keyframes dialogo-entra {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+@keyframes servico-entra {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes servico-imagem {
+  from { transform: scale(1.05); }
 }
 
 /* =====================================================================

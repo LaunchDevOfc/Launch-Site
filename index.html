@@ -223,7 +223,11 @@
       </div>
     </section>
 
-    <!-- ===================== SERVIÇOS ===================== -->
+    <!-- ===================== SERVIÇOS =====================
+         Desktop: índice à esquerda (nome + resumo) e o painel do serviço escolhido à direita.
+         Celular: o mesmo HTML vira um acordeão, com o painel aberto logo abaixo do serviço.
+         Cada .servico usa display: contents no desktop, para o botão e o painel ocuparem
+         as duas colunas da mesma grade (style.css, "Serviços"). -->
     <section id="servicos" class="py-20 md:py-28" aria-labelledby="servicos-titulo">
       <div class="container-site">
         <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -231,100 +235,161 @@
           <p class="max-w-xs text-base-content/70">Escolha uma solução para entender como ela funciona na prática.</p>
         </div>
 
-        <div data-reveal class="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(15rem,0.42fr)_1fr] lg:gap-16" data-servicos>
-          <div role="tablist" aria-label="Serviços" aria-orientation="vertical" class="grid content-start gap-1">
-            <button type="button" role="tab" class="servico-aba" id="aba-landing-pages" aria-controls="painel-landing-pages" aria-selected="true" tabindex="0" data-servico="landing-pages">Landing Pages<span class="servico-aba-marca" aria-hidden="true"></span></button>
-            <button type="button" role="tab" class="servico-aba" id="aba-sistemas-personalizados" aria-controls="painel-sistemas-personalizados" aria-selected="false" tabindex="-1" data-servico="sistemas-personalizados">Sistemas Personalizados<span class="servico-aba-marca" aria-hidden="true"></span></button>
-            <button type="button" role="tab" class="servico-aba" id="aba-automacao-inteligente" aria-controls="painel-automacao-inteligente" aria-selected="false" tabindex="-1" data-servico="automacao-inteligente">Automação Inteligente<span class="servico-aba-marca" aria-hidden="true"></span></button>
-            <button type="button" role="tab" class="servico-aba" id="aba-dashboards-gestao" aria-controls="painel-dashboards-gestao" aria-selected="false" tabindex="-1" data-servico="dashboards-gestao">Dashboards e Gestão<span class="servico-aba-marca" aria-hidden="true"></span></button>
-            <button type="button" role="tab" class="servico-aba" id="aba-atendimento-ia" aria-controls="painel-atendimento-ia" aria-selected="false" tabindex="-1" data-servico="atendimento-ia">Atendimento com IA<span class="servico-aba-marca" aria-hidden="true"></span></button>
-            <button type="button" role="tab" class="servico-aba" id="aba-orcamentos-digitais" aria-controls="painel-orcamentos-digitais" aria-selected="false" tabindex="-1" data-servico="orcamentos-digitais">Orçamentos Digitais Personalizados<span class="servico-aba-marca" aria-hidden="true"></span></button>
+        <div data-reveal class="servicos mt-12 lg:mt-14" data-servicos>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-landing-pages" aria-expanded="true" aria-controls="painel-landing-pages" data-servico="landing-pages">
+                <span class="servico-nome">Landing Pages</span>
+                <span class="servico-resumo">Mensagem clara e um caminho direto até o contato</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-landing-pages" role="region" aria-labelledby="servico-landing-pages">
+              <div class="servico-imagem">
+                <img src="/img/servicos/landing.webp" width="1400" height="594" loading="lazy" decoding="async" alt="Ilustração de uma página comercial na tela de um notebook">
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Landing Pages</p>
+                <p class="servico-texto">Desenvolvemos páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato. A estrutura organiza o que sua empresa oferece, reduz dúvidas antes da conversa comercial e ajuda a transformar visitas em oportunidades reais.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Estratégia de conversão e conteúdo</li>
+                  <li><i data-lucide="check"></i>Formulários, métricas e campanhas</li>
+                  <li><i data-lucide="check"></i>Experiência rápida no celular</li>
+                </ul>
+                <a href="#contato" data-assunto="landing-pages" class="btn btn-accent">Falar sobre o projeto</a>
+              </div>
+            </div>
           </div>
 
-          <div class="scroll-mt-24" id="servicos-painel">
-            <article role="tabpanel" id="painel-landing-pages" aria-labelledby="aba-landing-pages" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary">
-              <img src="/img/servicos/landing.webp" width="1400" height="594" loading="lazy" decoding="async" alt="Ilustração de uma página comercial na tela de um notebook" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Landing Pages</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Desenvolvemos páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato. A estrutura organiza o que sua empresa oferece, reduz dúvidas antes da conversa comercial e ajuda a transformar visitas em oportunidades reais.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Estratégia de conversão e conteúdo</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Formulários, métricas e campanhas</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Experiência rápida no celular</li>
-                </ul>
-                <a href="#contato" data-assunto="landing-pages" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-sistemas-personalizados" aria-expanded="false" aria-controls="painel-sistemas-personalizados" data-servico="sistemas-personalizados">
+                <span class="servico-nome">Sistemas Personalizados</span>
+                <span class="servico-resumo">Para quem já passou das planilhas e ferramentas genéricas</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-sistemas-personalizados" role="region" aria-labelledby="servico-sistemas-personalizados" hidden>
+              <div class="servico-imagem">
+                <img src="/img/servicos/personalizado.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de um sistema de gestão de projetos em um notebook">
               </div>
-            </article>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Sistemas Personalizados</p>
+                <p class="servico-texto">Criamos sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas. É indicado para empresas que já ultrapassaram planilhas e ferramentas genéricas e precisam de uma solução que acompanhe sua rotina, seus usuários e seus fluxos de trabalho.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Fluxos e permissões sob medida</li>
+                  <li><i data-lucide="check"></i>Áreas internas e portais para clientes</li>
+                  <li><i data-lucide="check"></i>Base pronta para evoluir</li>
+                </ul>
+                <a href="#contato" data-assunto="sistemas-personalizados" class="btn btn-accent">Falar sobre o projeto</a>
+              </div>
+            </div>
+          </div>
 
-            <article role="tabpanel" id="painel-sistemas-personalizados" aria-labelledby="aba-sistemas-personalizados" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary" hidden>
-              <img src="/img/servicos/personalizado.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de um sistema de gestão de projetos em um notebook" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Sistemas Personalizados</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Criamos sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas. É indicado para empresas que já ultrapassaram planilhas e ferramentas genéricas e precisam de uma solução que acompanhe sua rotina, seus usuários e seus fluxos de trabalho.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Fluxos e permissões sob medida</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Áreas internas e portais para clientes</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Base pronta para evoluir</li>
-                </ul>
-                <a href="#contato" data-assunto="sistemas-personalizados" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-automacao-inteligente" aria-expanded="false" aria-controls="painel-automacao-inteligente" data-servico="automacao-inteligente">
+                <span class="servico-nome">Automação Inteligente</span>
+                <span class="servico-resumo">Menos tarefas repetitivas e respostas mais rápidas</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-automacao-inteligente" role="region" aria-labelledby="servico-automacao-inteligente" hidden>
+              <div class="servico-imagem">
+                <img src="/img/servicos/automacao.webp" width="1400" height="594" loading="lazy" decoding="async" alt="Ilustração de inteligência artificial conectada a ferramentas e dados">
               </div>
-            </article>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Automação Inteligente</p>
+                <p class="servico-texto">Automatizamos etapas como triagem, preenchimento de dados, documentos e encaminhamentos usando tecnologia e IA quando ela traz ganho prático. A solução reduz tarefas repetitivas, acelera respostas e mantém sua equipe no controle dos casos que exigem contexto e decisão humana.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Fluxos conectados à operação</li>
+                  <li><i data-lucide="check"></i>IA aplicada a tarefas repetitivas</li>
+                  <li><i data-lucide="check"></i>Regras claras de acompanhamento</li>
+                </ul>
+                <a href="#contato" data-assunto="automacao-inteligente" class="btn btn-accent">Falar sobre o projeto</a>
+              </div>
+            </div>
+          </div>
 
-            <article role="tabpanel" id="painel-automacao-inteligente" aria-labelledby="aba-automacao-inteligente" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary" hidden>
-              <img src="/img/servicos/automacao.webp" width="1400" height="594" loading="lazy" decoding="async" alt="Ilustração de inteligência artificial conectada a ferramentas e dados" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Automação Inteligente</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Automatizamos etapas como triagem, preenchimento de dados, documentos e encaminhamentos usando tecnologia e IA quando ela traz ganho prático. A solução reduz tarefas repetitivas, acelera respostas e mantém sua equipe no controle dos casos que exigem contexto e decisão humana.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Fluxos conectados à operação</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>IA aplicada a tarefas repetitivas</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Regras claras de acompanhamento</li>
-                </ul>
-                <a href="#contato" data-assunto="automacao-inteligente" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-dashboards-gestao" aria-expanded="false" aria-controls="painel-dashboards-gestao" data-servico="dashboards-gestao">
+                <span class="servico-nome">Dashboards e Gestão</span>
+                <span class="servico-resumo">Dados dispersos viram uma visão útil para o dia a dia</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-dashboards-gestao" role="region" aria-labelledby="servico-dashboards-gestao" hidden>
+              <div class="servico-imagem">
+                <img src="/img/servicos/dashboard.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de um painel com gráficos e indicadores de gestão">
               </div>
-            </article>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Dashboards e Gestão</p>
+                <p class="servico-texto">Construímos painéis personalizados que transformam dados dispersos em uma visão útil para o dia a dia. Reunimos indicadores, controles administrativos e relatórios para que gestores e equipes acompanhem a operação com clareza, sem depender de planilhas paralelas ou informações desencontradas.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Indicadores por área e objetivo</li>
+                  <li><i data-lucide="check"></i>Controles administrativos</li>
+                  <li><i data-lucide="check"></i>Relatórios fáceis de acompanhar</li>
+                </ul>
+                <a href="#contato" data-assunto="dashboards-gestao" class="btn btn-accent">Falar sobre o projeto</a>
+              </div>
+            </div>
+          </div>
 
-            <article role="tabpanel" id="painel-dashboards-gestao" aria-labelledby="aba-dashboards-gestao" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary" hidden>
-              <img src="/img/servicos/dashboard.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de um painel com gráficos e indicadores de gestão" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Dashboards e Gestão</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Construímos painéis personalizados que transformam dados dispersos em uma visão útil para o dia a dia. Reunimos indicadores, controles administrativos e relatórios para que gestores e equipes acompanhem a operação com clareza, sem depender de planilhas paralelas ou informações desencontradas.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Indicadores por área e objetivo</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Controles administrativos</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Relatórios fáceis de acompanhar</li>
-                </ul>
-                <a href="#contato" data-assunto="dashboards-gestao" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-atendimento-ia" aria-expanded="false" aria-controls="painel-atendimento-ia" data-servico="atendimento-ia">
+                <span class="servico-nome">Atendimento com IA</span>
+                <span class="servico-resumo">Assistentes no site e no WhatsApp que encaminham para a pessoa certa</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-atendimento-ia" role="region" aria-labelledby="servico-atendimento-ia" hidden>
+              <div class="servico-imagem">
+                <img src="/img/servicos/chatbot.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de uma interface de conversas com um assistente virtual">
               </div>
-            </article>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Atendimento com IA</p>
+                <p class="servico-texto">Criamos chatbots e assistentes para site e WhatsApp que respondem dúvidas frequentes, entendem a necessidade de cada contato e encaminham a conversa para a pessoa certa. É uma forma de atender com mais agilidade, organizar a entrada de demandas e preservar a proximidade quando a conversa pede uma pessoa.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Site, WhatsApp e canais próprios</li>
+                  <li><i data-lucide="check"></i>Qualificação inicial de contatos</li>
+                  <li><i data-lucide="check"></i>Passagem natural para a equipe</li>
+                </ul>
+                <a href="#contato" data-assunto="atendimento-ia" class="btn btn-accent">Falar sobre o projeto</a>
+              </div>
+            </div>
+          </div>
 
-            <article role="tabpanel" id="painel-atendimento-ia" aria-labelledby="aba-atendimento-ia" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary" hidden>
-              <img src="/img/servicos/chatbot.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de uma interface de conversas com um assistente virtual" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Atendimento com IA</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Criamos chatbots e assistentes para site e WhatsApp que respondem dúvidas frequentes, entendem a necessidade de cada contato e encaminham a conversa para a pessoa certa. É uma forma de atender com mais agilidade, organizar a entrada de demandas e preservar a proximidade quando a conversa pede uma pessoa.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Site, WhatsApp e canais próprios</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Qualificação inicial de contatos</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Passagem natural para a equipe</li>
-                </ul>
-                <a href="#contato" data-assunto="atendimento-ia" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-orcamentos-digitais" aria-expanded="false" aria-controls="painel-orcamentos-digitais" data-servico="orcamentos-digitais">
+                <span class="servico-nome">Orçamentos Digitais Personalizados</span>
+                <span class="servico-resumo">Propostas com a identidade da empresa no lugar de PDFs genéricos</span>
+                <i data-lucide="plus" class="servico-sinal"></i>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-orcamentos-digitais" role="region" aria-labelledby="servico-orcamentos-digitais" hidden>
+              <div class="servico-imagem">
+                <img src="/img/servicos/orcamento.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de propostas digitais organizadas na tela de um computador">
               </div>
-            </article>
-
-            <article role="tabpanel" id="painel-orcamentos-digitais" aria-labelledby="aba-orcamentos-digitais" tabindex="0" class="overflow-hidden rounded-box border border-base-content/10 bg-secondary" hidden>
-              <img src="/img/servicos/orcamento.webp" width="1400" height="596" loading="lazy" decoding="async" alt="Ilustração de propostas digitais organizadas na tela de um computador" class="aspect-[2.35/1] w-full object-cover">
-              <div class="p-6 sm:p-9">
-                <h3 class="titulo-display text-[1.75rem] sm:text-[2.125rem]">Orçamentos Digitais Personalizados</h3>
-                <p class="mt-3 text-[0.95rem] text-base-content/70">Substituímos PDFs genéricos por uma experiência de orçamento com a identidade da empresa, produtos ou serviços, valores e condições organizados para compartilhar. A proposta fica mais clara para quem recebe, mais simples para sua equipe atualizar e mais consistente com o nível de cuidado da sua marca.</p>
-                <ul class="mt-5 grid gap-2 text-[0.95rem] sm:grid-cols-3 sm:gap-4">
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Proposta com a identidade da empresa</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Valores e condições bem organizados</li>
-                  <li class="flex gap-2.5"><i data-lucide="check" class="mt-1 size-4 text-primary"></i>Compartilhamento simples e profissional</li>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Orçamentos Digitais Personalizados</p>
+                <p class="servico-texto">Substituímos PDFs genéricos por uma experiência de orçamento com a identidade da empresa, produtos ou serviços, valores e condições organizados para compartilhar. A proposta fica mais clara para quem recebe, mais simples para sua equipe atualizar e mais consistente com o nível de cuidado da sua marca.</p>
+                <p class="servico-lista-titulo">O que entregamos</p>
+                <ul class="servico-lista">
+                  <li><i data-lucide="check"></i>Proposta com a identidade da empresa</li>
+                  <li><i data-lucide="check"></i>Valores e condições bem organizados</li>
+                  <li><i data-lucide="check"></i>Compartilhamento simples e profissional</li>
                 </ul>
-                <a href="#contato" data-assunto="orcamentos-digitais" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+                <a href="#contato" data-assunto="orcamentos-digitais" class="btn btn-accent">Falar sobre o projeto</a>
               </div>
-            </article>
+            </div>
           </div>
         </div>
       </div>

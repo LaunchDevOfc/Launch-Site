@@ -194,39 +194,37 @@ gsap.registerPlugin(ScrollTrigger);
     selectAssunto.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  /* ---------- Serviços: abas ---------- */
-  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-servico]'));
+  /* ---------- Serviços: índice + painel no desktop, acordeão no celular ----------
+     Um serviço aberto por vez. No desktop sempre há um aberto; no celular dá para fechar todos. */
+  var botoesServico = Array.prototype.slice.call(document.querySelectorAll('.servico-botao[data-servico]'));
+  var telaLarga = window.matchMedia('(min-width: 64rem)');
 
-  function selecionarServico(id, comFoco) {
-    abas.forEach(function (aba) {
-      var ativa = aba.getAttribute('data-servico') === id;
-      aba.setAttribute('aria-selected', String(ativa));
-      aba.tabIndex = ativa ? 0 : -1;
-      var painel = document.getElementById(aba.getAttribute('aria-controls'));
-      if (painel) painel.hidden = !ativa;
-      if (ativa && comFoco) aba.focus();
+  function selecionarServico(id) {
+    botoesServico.forEach(function (botao) {
+      var aberto = botao.getAttribute('data-servico') === id;
+      botao.setAttribute('aria-expanded', String(aberto));
+      var painel = document.getElementById(botao.getAttribute('aria-controls'));
+      if (painel) painel.hidden = !aberto;
     });
   }
 
-  abas.forEach(function (aba, indice) {
-    aba.addEventListener('click', function () {
-      selecionarServico(aba.getAttribute('data-servico'), false);
-      // No celular o painel fica abaixo da lista: leva a pessoa até ele.
-      if (window.matchMedia('(max-width: 1023px)').matches) {
-        var painel = document.getElementById('servicos-painel');
-        if (painel) rolarAte(painel);
+  botoesServico.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      var aberto = botao.getAttribute('aria-expanded') === 'true';
+      if (telaLarga.matches) {
+        if (!aberto) selecionarServico(botao.getAttribute('data-servico'));
+        return;
       }
+      selecionarServico(aberto ? null : botao.getAttribute('data-servico'));
+      // Fechar um serviço acima pode puxar o tocado para fora da tela: traz ele de volta.
+      if (!aberto && botao.getBoundingClientRect().top < 64) rolarAte(botao);
     });
-    aba.addEventListener('keydown', function (e) {
-      var proxima = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') proxima = abas[(indice + 1) % abas.length];
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') proxima = abas[(indice - 1 + abas.length) % abas.length];
-      if (e.key === 'Home') proxima = abas[0];
-      if (e.key === 'End') proxima = abas[abas.length - 1];
-      if (!proxima) return;
-      e.preventDefault();
-      selecionarServico(proxima.getAttribute('data-servico'), true);
-    });
+  });
+
+  // Voltou para a tela larga com tudo fechado (no acordeão): abre o primeiro, o painel nunca fica vazio.
+  telaLarga.addEventListener('change', function (e) {
+    var algumAberto = botoesServico.some(function (botao) { return botao.getAttribute('aria-expanded') === 'true'; });
+    if (e.matches && !algumAberto && botoesServico[0]) selecionarServico(botoesServico[0].getAttribute('data-servico'));
   });
 
   // Quando a seção se aproxima, as outras imagens baixam em segundo plano: trocar de aba é instantâneo.
@@ -260,7 +258,7 @@ gsap.registerPlugin(ScrollTrigger);
       if (lenis) lenis.start();
     }
     if (link.hasAttribute('data-assunto')) escolherAssunto(link.getAttribute('data-assunto'));
-    if (link.hasAttribute('data-ir-servico')) selecionarServico(link.getAttribute('data-ir-servico'), false);
+    if (link.hasAttribute('data-ir-servico')) selecionarServico(link.getAttribute('data-ir-servico'));
 
     // Quem vem de um CTA para o formulário cai direto no primeiro campo.
     var irParaCampo = id === '#contato' && link.hasAttribute('data-assunto');
