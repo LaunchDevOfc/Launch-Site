@@ -2,7 +2,7 @@
    COMPORTAMENTO DA LANDING PAGE DA LAUNCH
    Base do landing-kit (WhatsApp, cabeçalho, menu, Lenis, GSAP) + peças da Launch:
    banner com partículas e símbolo 3D, abas de serviço, processo em trilha com diálogo,
-   comparador antes/depois e formulário de contato.
+   resultados com o antes virando depois e formulário de contato.
    Bibliotecas instaladas pelo npm; o Vite junta tudo no build.
    ===================================================================== */
 import { gsap } from 'gsap';
@@ -509,55 +509,47 @@ gsap.registerPlugin(ScrollTrigger);
     dialogo.addEventListener('click', function (e) { if (e.target === dialogo) dialogo.close(); });
   }
 
-  /* ---------- Resultados: comparador antes/depois ---------- */
+  /* ---------- Resultados: do antes para o depois ----------
+     O palco vem no "depois" (é o que fica sem JS). Com animação, ele começa no "antes" e,
+     quando os cartões aparecem, espera um instante para a bagunça ser vista e vira o "depois"
+     sozinho, uma vez só. O seletor Antes/Depois troca quando a pessoa quiser. */
   (function () {
-    var superficie = document.querySelector('[data-comparador]');
-    if (!superficie) return;
-    var antes = superficie.querySelector('[data-comparador-antes]');
-    var linha = superficie.querySelector('[data-comparador-linha]');
-    var alca = superficie.querySelector('[data-comparador-alca]');
-    var posicao = 48;
-    var arrastando = false;
+    var palco = document.querySelector('[data-viradas]');
+    if (!palco) return;
+    var botoes = Array.prototype.slice.call(palco.querySelectorAll('[data-estado-alvo]'));
+    var cenas = Array.prototype.slice.call(palco.querySelectorAll('[data-cena]'));
+    var lista = palco.querySelector('.viradas');
+    var espera = null;
+    // Sem animação, ou com o palco já na tela ao carregar (link direto), fica no depois.
+    var automatica = comAnimacao && 'IntersectionObserver' in window && palco.getBoundingClientRect().top > window.innerHeight;
 
-    function aplicar(valor) {
-      posicao = Math.max(0, Math.min(100, valor));
-      antes.style.clipPath = 'inset(0 ' + (100 - posicao) + '% 0 0)';
-      linha.style.left = posicao + '%';
-      var redondo = Math.round(posicao);
-      alca.setAttribute('aria-valuenow', redondo);
-      alca.setAttribute('aria-valuetext', redondo + '% do cenário anterior visível');
-    }
-    function peloPonteiro(e) {
-      var caixa = superficie.getBoundingClientRect();
-      if (caixa.width) aplicar(((e.clientX - caixa.left) / caixa.width) * 100);
+    function mostrar(estado) {
+      palco.setAttribute('data-estado', estado);
+      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-estado-alvo') === estado)); });
+      cenas.forEach(function (c) { c.setAttribute('aria-hidden', String(c.getAttribute('data-cena') !== estado)); });
     }
 
-    alca.addEventListener('pointerdown', function (e) {
-      arrastando = true;
-      alca.setPointerCapture(e.pointerId);
-      superficie.classList.add('is-arrastando');
-      peloPonteiro(e);
-    });
-    alca.addEventListener('pointermove', function (e) { if (arrastando) peloPonteiro(e); });
-    ['pointerup', 'pointercancel'].forEach(function (tipo) {
-      alca.addEventListener(tipo, function (e) {
-        arrastando = false;
-        if (alca.hasPointerCapture(e.pointerId)) alca.releasePointerCapture(e.pointerId);
-        superficie.classList.remove('is-arrastando');
+    botoes.forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        automatica = false;
+        clearTimeout(espera);
+        mostrar(botao.getAttribute('data-estado-alvo'));
       });
     });
-    alca.addEventListener('keydown', function (e) {
-      var passo = e.shiftKey ? 10 : 5;
-      var novo = null;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') novo = posicao - passo;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') novo = posicao + passo;
-      if (e.key === 'Home') novo = 0;
-      if (e.key === 'End') novo = 100;
-      if (novo === null) return;
-      e.preventDefault();
-      aplicar(novo);
-    });
-    aplicar(posicao);
+
+    if (!automatica) return;
+    mostrar('antes');
+    var observador = new IntersectionObserver(function (entradas) {
+      if (!automatica) { observador.disconnect(); return; }
+      clearTimeout(espera);
+      if (entradas[0].intersectionRatio < 0.59) return; // 60% dos cartões na tela
+      espera = setTimeout(function () {
+        automatica = false;
+        observador.disconnect();
+        mostrar('depois');
+      }, 1400);
+    }, { threshold: [0, 0.6] });
+    observador.observe(lista);
   })();
 
   /* ---------- Formulário de contato ----------

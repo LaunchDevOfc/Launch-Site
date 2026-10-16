@@ -507,50 +507,84 @@
       </div>
     </section>
 
-    <!-- ===================== RESULTADOS ===================== -->
+    <!-- ===================== RESULTADOS =====================
+         "Antes" e "depois" no mesmo palco. No antes, os 6 itens são papéis soltos e tortos;
+         no depois, eles se encaixam numa grade e cada um vira a sua versão resolvida, com o
+         termo antigo riscado em cima. A troca acontece sozinha uma vez quando o palco aparece
+         e pode ser refeita pelo seletor (style.css e main.js, "Resultados"). Sem JS, fica o depois.
+         --x, --y e --r: para onde cada papel escorrega e quanto entorta no antes (desktop). -->
     <section id="transformacao" class="py-20 md:py-28" aria-labelledby="resultados-titulo">
-      <div class="container-site grid items-start gap-10 xl:grid-cols-[0.62fr_1.18fr] xl:gap-20">
-        <div data-reveal>
-          <h2 id="resultados-titulo" class="titulo-secao max-w-md">Menos trabalho manual. Mais controle da operação.</h2>
-          <p class="mt-5 max-w-sm text-base-content/70">Uma solução feita para a sua rotina transforma esforço repetitivo em processos que trabalham a favor do negócio.</p>
-          <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent mt-7">Falar sobre o projeto</a>
+      <div class="container-site">
+        <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end lg:gap-16">
+          <h2 id="resultados-titulo" class="titulo-secao max-w-xl">Menos trabalho manual. Mais controle da operação.</h2>
+          <div>
+            <p class="text-base-content/70">Uma solução feita para a sua rotina transforma esforço repetitivo em processos que trabalham a favor do negócio.</p>
+            <a href="#contato" data-assunto="falar-projeto" class="btn btn-accent mt-6">Falar sobre o projeto</a>
+          </div>
         </div>
 
-        <div data-reveal>
-          <div class="comparador" data-comparador>
-            <div class="comparador-cena">
-              <span class="badge self-start border-0 bg-accent px-2.5 font-semibold text-accent-content">Depois</span>
-              <p class="mt-5 max-w-sm font-display text-xl font-semibold leading-tight tracking-[-0.03em] sm:text-2xl">A operação fica mais simples de conduzir.</p>
-              <ul class="comparador-lista mt-8 border-t border-current text-base-content/15">
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Processos automatizados</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Informações centralizadas</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Gestão em um só lugar</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Rotinas mais eficientes</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Indicadores sempre claros</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-accent text-accent-content"><i data-lucide="check" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-base-content sm:text-lg">Atendimento mais ágil</strong></li>
-              </ul>
-              <p class="mt-auto max-w-md pt-4 text-xs text-base-content/70 sm:text-sm">Tecnologia sob medida para sua rotina ganhar ritmo e previsibilidade.</p>
+        <div data-reveal class="viradas-palco mt-12 lg:mt-14" data-viradas data-estado="depois">
+          <div class="viradas-topo">
+            <div class="viradas-cenas">
+              <p class="viradas-titulo" data-cena="antes" aria-hidden="true">A operação exige esforço em cada detalhe.</p>
+              <p class="viradas-titulo" data-cena="depois">A operação fica mais simples de conduzir.</p>
             </div>
-
-            <div class="comparador-cena comparador-antes" data-comparador-antes>
-              <span class="badge self-start border border-black/10 bg-white/80 px-2.5 font-semibold text-[#4a4a50]">Antes</span>
-              <p class="mt-5 max-w-sm font-display text-xl font-semibold leading-tight tracking-[-0.03em] sm:text-2xl">A operação exige esforço em cada detalhe.</p>
-              <ul class="comparador-lista mt-8 border-t border-current text-black/12">
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Processos manuais</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Informações espalhadas</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Planilhas e controles soltos</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Tarefas repetitivas</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Dados difíceis de acompanhar</strong></li>
-                <li><span class="grid size-6 place-items-center rounded-full bg-black/8 text-[#626269]"><i data-lucide="x" class="size-3.5"></i></span><strong class="font-display text-[0.95rem] font-medium text-[#3a3a3e] sm:text-lg">Atendimento sobrecarregado</strong></li>
-              </ul>
-              <p class="mt-auto max-w-md pt-4 text-xs text-[#626269] sm:text-sm">Quando tudo depende de acompanhamento manual, crescer fica mais difícil.</p>
-            </div>
-
-            <div class="comparador-linha" data-comparador-linha>
-              <span class="comparador-alca" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" aria-valuetext="48% do cenário anterior visível" data-comparador-alca><i></i><i></i><i></i></span>
+            <div class="viradas-seletor" role="group" aria-label="Cenário mostrado">
+              <span class="viradas-seletor-marca" aria-hidden="true"></span>
+              <button type="button" aria-pressed="false" data-estado-alvo="antes">Antes</button>
+              <button type="button" aria-pressed="true" data-estado-alvo="depois">Depois</button>
             </div>
           </div>
-          <p class="mt-4 text-sm text-base-content/60">Arraste o controle para explorar cada transformação.</p>
+
+          <ul class="viradas">
+            <li class="virada" style="--x: 3.75rem; --y: 1.9rem; --r: -7deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Processos manuais</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Processos automatizados</span>
+              </span>
+            </li>
+            <li class="virada" style="--x: -0.5rem; --y: -0.3rem; --r: 5deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Informações espalhadas</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Informações centralizadas</span>
+              </span>
+            </li>
+            <li class="virada" style="--x: -4.1rem; --y: 2.8rem; --r: -3deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Planilhas e controles soltos</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Gestão em um só lugar</span>
+              </span>
+            </li>
+            <li class="virada" style="--x: 7.5rem; --y: 1.1rem; --r: 3.5deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Tarefas repetitivas</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Rotinas mais eficientes</span>
+              </span>
+            </li>
+            <li class="virada" style="--x: 2rem; --y: 0.8rem; --r: -2deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Dados difíceis de acompanhar</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Indicadores sempre claros</span>
+              </span>
+            </li>
+            <li class="virada" style="--x: 0.9rem; --y: 2.4rem; --r: 3deg">
+              <span class="virada-icone" aria-hidden="true"><i data-lucide="x"></i><i data-lucide="check"></i></span>
+              <span class="virada-textos">
+                <span class="virada-antes"><span class="sr-only">Antes: </span>Atendimento sobrecarregado</span>
+                <span class="virada-depois"><span class="sr-only">Depois: </span>Atendimento mais ágil</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="viradas-cenas">
+            <p class="viradas-legenda" data-cena="antes" aria-hidden="true">Quando tudo depende de acompanhamento manual, crescer fica mais difícil.</p>
+            <p class="viradas-legenda" data-cena="depois">Tecnologia sob medida para sua rotina ganhar ritmo e previsibilidade.</p>
+          </div>
         </div>
       </div>
     </section>
