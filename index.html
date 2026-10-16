@@ -394,10 +394,10 @@
 
     <!-- ===================== PROCESSO (seção clara) =====================
          Trilha com as 6 etapas: em coluna no celular; no desktop, horizontal com os cartões
-         alternando acima e abaixo da linha. O cartão da entrega usa o tema escuro.
+         alternando acima e abaixo da linha. Clicar no cartão ou no ícone destaca a etapa.
          Ao entrar na tela, as etapas acendem em ordem e a linha vermelha avança até a próxima
-         (style.css e main.js, "Processo: trilha"). A etapa inteira abre o diálogo #etapa-dialogo
-         com o conteúdo do seu <template>. -->
+         (style.css e main.js, "Processo: trilha"). O "Ver detalhes" abre o diálogo #etapa-dialogo
+         com o conteúdo do <template> da etapa. -->
     <section id="processo" data-theme="launch-claro" class="relative isolate overflow-hidden bg-base-200 py-20 md:py-28" aria-labelledby="processo-titulo">
       <!-- Linhas onduladas no fundo (as "listras"), iguais às do site publicado -->
       <svg class="processo-fundo-linhas" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -484,7 +484,7 @@
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="rocket" class="size-5"></i></span>
             <span class="etapa-haste" aria-hidden="true"></span>
-            <div class="etapa-cartao" data-theme="launch">
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Entrega final e suporte</h3>
               <p class="etapa-resumo">Sistema no ar, com a gente ao seu lado depois disso.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Entrega final e suporte</span></button>

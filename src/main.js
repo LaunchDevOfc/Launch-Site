@@ -464,6 +464,26 @@ gsap.registerPlugin(ScrollTrigger);
     etapas.forEach(function (etapa) { observador.observe(etapa); });
   })();
 
+  /* ---------- Processo: etapa escolhida ----------
+     Clicar no cartão ou no ícone destaca a etapa: contorno vermelho e o cartão se afasta da
+     trilha (o de cima sobe, o de baixo desce). Clicar de novo na mesma desfaz. */
+  (function () {
+    var trilha = document.querySelector('[data-etapas]');
+    if (!trilha) return;
+    trilha.addEventListener('click', function (e) {
+      var alvo = e.target.closest('.etapa-cartao, .etapa-num');
+      if (!alvo) return;
+      var etapa = alvo.closest('.etapa');
+      // Enquanto a etapa não acendeu, o cartão ainda nem apareceu.
+      if (raiz.classList.contains('js-anim') && !etapa.classList.contains('acesa')) return;
+      var jaEscolhida = etapa.classList.contains('escolhida');
+      // "Ver detalhes" sempre deixa a etapa escolhida: é a que está sendo lida.
+      var pelosDetalhes = !!e.target.closest('[data-abrir-etapa]');
+      trilha.querySelectorAll('.etapa.escolhida').forEach(function (outra) { outra.classList.remove('escolhida'); });
+      if (!jaEscolhida || pelosDetalhes) etapa.classList.add('escolhida');
+    });
+  })();
+
   /* ---------- Processo: detalhes da etapa no diálogo ---------- */
   var dialogo = document.querySelector('[data-etapa-dialogo]');
   if (dialogo && typeof dialogo.showModal === 'function') {
