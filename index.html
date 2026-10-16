@@ -514,7 +514,7 @@
          e pode ser refeita pelo seletor (style.css e main.js, "Resultados"). Sem JS, fica o depois.
          No fundo, manchas e partículas como as do hero, bem mais suaves.
          --x, --y e --r: para onde cada papel escorrega e quanto entorta no antes (desktop). -->
-    <section id="transformacao" class="resultados-fundo relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="resultados-titulo">
+    <section id="transformacao" class="fundo-vivo relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="resultados-titulo">
       <div id="resultados-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
       <div class="container-site">
         <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end lg:gap-16">
@@ -592,31 +592,41 @@
     </section>
 
     <!-- ===================== QUEM SOMOS: "o lançamento" =====================
-         O título começa como rascunho (caracteres de código) e se "compila" no texto final
-         conforme a rolagem, enquanto o símbolo da Launch decola pela trajetória do canto
-         "rascunho" ao canto "lançamento". Sem JS ou com movimento reduzido: tudo pronto. -->
+         A rolagem conta a história do título. O símbolo da Launch nasce como rascunho (traço
+         sobre papel quadriculado), ganha corpo de baixo para cima, acende os motores e decola
+         até o topo da pista, enquanto o título se "compila" de caracteres de código. A régua da
+         cena marca a altitude, do rascunho ao lançamento (style.css e main.js, "Quem somos").
+         Desktop: a seção fica fixa durante o voo. Celular: a cena acompanha a rolagem.
+         Sem JS ou com movimento reduzido: tudo pronto, com o símbolo no topo.
+         O fundo é o mesmo de Resultados, para as duas seções emendarem sem corte. -->
     <section id="sobre" class="lancamento relative isolate overflow-hidden" aria-labelledby="sobre-titulo" data-lancamento>
-      <div class="lancamento-palco relative flex min-h-[100svh] items-center py-28 lg:py-24" data-lancamento-palco>
-        <div class="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_88%_12%,rgb(210_0_28/0.24),transparent_70%),radial-gradient(45%_50%_at_6%_96%,rgb(120_0_16/0.3),transparent_70%)]" aria-hidden="true"></div>
+      <div class="lancamento-palco fundo-vivo fundo-vivo-sobre relative isolate flex min-h-[100svh] items-center overflow-hidden py-24 lg:py-20" data-lancamento-palco>
+        <div id="sobre-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
 
-        <svg class="lancamento-trajeto pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="trajeto-rascunho" d="M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210"/>
-          <path class="trajeto-voo" d="M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210" data-trajeto/>
-        </svg>
-        <span class="lancamento-rotulo hidden sm:block bottom-[5%] left-[3%]" aria-hidden="true">rascunho</span>
-        <span class="lancamento-rotulo hidden sm:block right-[3%] top-[12%]" aria-hidden="true">lançamento</span>
+        <div class="container-site lancamento-grade">
+          <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.1rem] sm:text-5xl lg:text-[3.5rem]" data-escrita>Do rascunho ao lançamento.</h2>
 
-        <div class="lancamento-foguete" data-foguete aria-hidden="true">
-          <span class="lancamento-rastro"></span>
-          <svg viewBox="0 0 1024 1536" class="relative size-full fill-current text-[#ff2436]" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-        </div>
+          <div class="lancamento-cena" data-lancamento-cena aria-hidden="true">
+            <div class="cena-regua">
+              <span class="cena-marcador" data-marcador></span>
+              <span class="cena-rotulo cena-rotulo-topo" data-rotulo-topo>lançamento</span>
+              <span class="cena-rotulo cena-rotulo-base" data-rotulo-base>rascunho</span>
+            </div>
+            <div class="cena-riscos" data-riscos><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cena-planta" data-planta><i></i><i></i><i></i><i></i></div>
+            <div class="cena-base" data-base></div>
+            <div class="cena-fumaca" data-fumaca><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cena-rastro" data-rastro></div>
+            <div class="cena-nave" data-nave>
+              <span class="cena-brilho" data-brilho></span>
+              <span class="cena-chama" data-chama></span>
+              <svg class="cena-contorno" viewBox="0 0 1024 1536" focusable="false" data-contorno><g transform="translate(0,1536) scale(0.1,-0.1)"></g></svg>
+              <svg class="cena-corpo" viewBox="0 0 1024 1536" focusable="false" data-corpo><use href="#marca" width="1024" height="1536"/></svg>
+            </div>
+          </div>
 
-        <!-- O texto fica numa coluna à esquerda; a direita é a pista do foguete. -->
-        <div class="container-site relative">
-          <div class="max-w-[78%] sm:max-w-md lg:max-w-[34rem]">
-            <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.1rem] sm:text-5xl lg:text-[3.5rem]" data-escrita>Do rascunho ao lançamento.</h2>
-
-            <p class="mt-6 text-base text-base-content/80 sm:text-[1.0625rem]" data-lanca>A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
+          <div class="lancamento-texto">
+            <p class="text-base text-base-content/80 sm:text-[1.0625rem]" data-lanca>A Launch é uma empresa de desenvolvimento de software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
 
             <div class="mt-7 flex flex-col gap-6 border-t border-white/10 pt-6" data-lanca>
               <ul class="grid gap-2.5 text-sm text-base-content/85">

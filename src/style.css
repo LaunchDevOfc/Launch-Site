@@ -1003,10 +1003,10 @@
     }
   }
 
-  /* ---------- Resultados: fundo vivo, uma versão bem mais suave do hero ----------
+  /* ---------- Fundo vivo (Resultados e Quem somos): versão bem mais suave do hero ----------
      Manchas vermelhas fracas que derivam devagar (atrás do título e do palco) e partículas
      discretas (main.js). Em cima e embaixo tudo some em degradê, sem corte entre as seções. */
-  .resultados-fundo::before {
+  .fundo-vivo::before {
     content: "";
     position: absolute;
     inset: -20%;
@@ -1019,11 +1019,11 @@
     will-change: transform;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .resultados-fundo::before {
+    .fundo-vivo::before {
       animation: hero-deriva 28s ease-in-out infinite alternate-reverse;
     }
   }
-  .resultados-fundo::after {
+  .fundo-vivo::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -1339,57 +1339,292 @@
     }
   }
 
-  /* ---------- Quem somos: "o lançamento" ---------- */
+  /* ---------- Quem somos: "o lançamento" ----------
+     Desktop: título e texto à esquerda, a cena do lançamento à direita, na altura toda.
+     Celular: título, cena e texto, um embaixo do outro.
+     O que muda com a rolagem (posição, traço, corte, chama, fumaça) vem do main.js; os
+     valores daqui são o estado final, que também vale sem JS e com movimento reduzido. */
   .lancamento {
     background-color: var(--color-base-100);
   }
-  .trajeto-rascunho,
-  .trajeto-voo {
-    fill: none;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+  .fundo-vivo-sobre::before {
+    background:
+      radial-gradient(30% 34% at 84% 22%, rgb(228 24 46 / 0.26), transparent 70%),
+      radial-gradient(32% 36% at 12% 78%, rgb(210 0 28 / 0.2), transparent 70%),
+      radial-gradient(22% 26% at 62% 58%, rgb(255 64 80 / 0.08), transparent 70%);
   }
-  .trajeto-rascunho {
-    stroke: rgb(250 250 250 / 0.2);
-    stroke-width: 1.5;
-    stroke-dasharray: 2 9;
+  .lancamento-grade {
+    display: grid;
+    grid-template-areas: "titulo" "cena" "texto";
+    row-gap: 2rem;
   }
-  .trajeto-voo {
-    stroke: #d2001c;
-    stroke-width: 2.5;
-    filter: drop-shadow(0 0 6px rgb(255 36 54 / 0.65));
+  .lancamento-titulo {
+    grid-area: titulo;
+    max-width: 34rem;
   }
-  .lancamento-rotulo {
+  .lancamento-cena {
+    grid-area: cena;
+  }
+  .lancamento-texto {
+    grid-area: texto;
+    max-width: 34rem;
+  }
+  @media (min-width: 64rem) {
+    .lancamento-grade {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      grid-template-areas: "titulo cena" "texto cena";
+      align-content: center;
+      align-items: end;
+      column-gap: 4rem;
+    }
+    .lancamento-texto {
+      align-self: start;
+    }
+  }
+
+  /* Cena: --base é a altura da plataforma (onde o rascunho nasce) e --teto, o topo da pista. */
+  .lancamento-cena {
+    --nave-l: 7.5rem;
+    --nave-a: calc(var(--nave-l) * 1.5);
+    --base: 13%;
+    --teto: 0%;
+    --alt: 1;
+    position: relative;
+    height: 27rem;
+  }
+  @media (min-width: 40rem) {
+    .lancamento-cena {
+      --nave-l: 9rem;
+      height: 32rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .lancamento-cena {
+      /* Acompanha a altura da tela, para sobrar pista em notebooks de tela baixa. */
+      --nave-l: min(12rem, 21svh);
+      height: min(76svh, 46rem);
+    }
+  }
+
+  /* Régua de altitude: tracinhos a cada 2rem, preenchida de vermelho até a altura da nave. */
+  .cena-regua {
     position: absolute;
-    z-index: -1;
+    left: 0;
+    top: var(--teto);
+    bottom: var(--base);
+    width: 0.625rem;
+    border-left: 1px solid color-mix(in oklab, var(--color-base-content) 16%, transparent);
+    background: repeating-linear-gradient(to top, color-mix(in oklab, var(--color-base-content) 22%, transparent) 0 1px, transparent 1px 2rem);
+  }
+  .cena-regua::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    bottom: 0;
+    width: 1px;
+    height: calc(var(--alt) * 100%);
+    background: #ff2436;
+    box-shadow: 0 0 8px rgb(255 36 54 / 0.7);
+  }
+  .cena-marcador {
+    position: absolute;
+    left: -1px;
+    bottom: calc(var(--alt) * 100%);
+    width: 1.125rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #ff2436;
+    box-shadow: 0 0 10px rgb(255 36 54 / 0.8);
+    translate: 0 50%;
+  }
+  .cena-rotulo {
+    position: absolute;
+    left: 1.5rem;
     font-family: var(--font-display);
     font-size: 0.8125rem;
     letter-spacing: 0.08em;
+    white-space: nowrap;
     color: rgb(250 250 250 / 0.45);
+    transition: color 0.4s;
   }
-  /* O símbolo que voa pela trajetória: posição, giro e tamanho vêm do main.js.
-     Desenhado no tamanho máximo (fim do voo) e reduzido por scale, para não perder nitidez ao crescer. */
-  .lancamento-foguete {
-    position: absolute;
-    left: 0;
+  .cena-rotulo-topo {
     top: 0;
-    z-index: -1;
-    width: 4.5rem;
-    height: 6.75rem;
-    margin: -3.375rem 0 0 -2.25rem;
-    filter: drop-shadow(0 0 22px rgb(255 36 54 / 0.7));
-    will-change: transform;
+    translate: 0 -50%;
   }
-  .lancamento-rastro {
+  .cena-rotulo-base {
+    bottom: 0;
+    translate: 0 50%;
+  }
+  .lancamento-cena.chegou .cena-rotulo-topo {
+    color: #ff2436;
+  }
+
+  /* Riscos de velocidade: só aparecem durante a subida. */
+  .cena-riscos {
+    position: absolute;
+    inset: 0 0 var(--base) 2.5rem;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  }
+  .cena-riscos i {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 22%;
+    background: linear-gradient(transparent, rgb(250 250 250 / 0.4));
+  }
+  .cena-riscos i:nth-child(1) { left: 10%; }
+  .cena-riscos i:nth-child(2) { left: 24%; height: 14%; }
+  .cena-riscos i:nth-child(3) { left: 33%; }
+  .cena-riscos i:nth-child(4) { left: 46%; height: 30%; }
+  .cena-riscos i:nth-child(5) { left: 58%; height: 16%; }
+  .cena-riscos i:nth-child(6) { left: 69%; }
+  .cena-riscos i:nth-child(7) { left: 80%; height: 26%; }
+  .cena-riscos i:nth-child(8) { left: 91%; height: 12%; }
+
+  /* Rascunho: papel quadriculado com eixo central e cantos de seleção, onde o símbolo é traçado. */
+  .cena-planta {
     position: absolute;
     left: 50%;
-    top: 78%;
-    width: 1.8rem;
-    height: 6.4rem;
-    border-radius: 999px;
-    background: linear-gradient(to bottom, rgb(255 120 130 / 0.95), rgb(210 0 28 / 0.6) 45%, transparent);
-    filter: blur(9px);
-    transform: translateX(-50%);
+    bottom: calc(var(--base) - 1.25rem);
+    width: calc(var(--nave-l) + 4rem);
+    height: calc(var(--nave-a) + 2.75rem);
+    translate: -50% 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cena-planta::before,
+  .cena-planta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .cena-planta::before {
+    background-image:
+      linear-gradient(rgb(250 250 250 / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(250 250 250 / 0.09) 1px, transparent 1px);
+    background-size: 1rem 1rem;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  }
+  .cena-planta::after {
+    background: linear-gradient(90deg, transparent calc(50% - 0.5px), rgb(255 36 54 / 0.45) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  }
+  .cena-planta i {
+    position: absolute;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0 solid rgb(250 250 250 / 0.55);
+  }
+  .cena-planta i:nth-child(1) { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+  .cena-planta i:nth-child(2) { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+  .cena-planta i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+  .cena-planta i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+  .cena-base {
+    position: absolute;
+    left: 50%;
+    bottom: var(--base);
+    width: calc(var(--nave-l) * 2.2);
+    height: 1px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, transparent, rgb(250 250 250 / 0.35), transparent);
+  }
+  .cena-fumaca {
+    position: absolute;
+    left: 50%;
+    bottom: var(--base);
+  }
+  .cena-fumaca i {
+    position: absolute;
+    left: -2.75rem;
+    top: -2.75rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(235 235 240 / 0.2), rgb(235 235 240 / 0.06) 45%, transparent 70%);
+    opacity: 0;
+  }
+  /* Rastro: da plataforma até a nave (encolhido pelo main.js enquanto ela sobe). */
+  .cena-rastro {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--teto) + var(--nave-a) * 0.9);
+    bottom: var(--base);
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, #ff2436, rgb(210 0 28 / 0.55) 55%, rgb(210 0 28 / 0.15));
+    box-shadow: 0 0 12px rgb(255 36 54 / 0.55);
+    transform-origin: bottom;
+  }
+
+  /* Nave: o símbolo (traço do rascunho + corpo vermelho), o brilho e a chama. */
+  .cena-nave {
+    position: absolute;
+    left: 50%;
+    top: var(--teto);
+    width: var(--nave-l);
+    height: var(--nave-a);
+    margin-left: calc(var(--nave-l) / -2);
+    will-change: transform;
+  }
+  .cena-brilho {
+    position: absolute;
+    inset: -45% -70%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 36 54 / 0.32), rgb(210 0 28 / 0.1) 55%, transparent);
+    pointer-events: none;
+  }
+  .cena-chama {
+    --chama: 0.55;
+    position: absolute;
+    left: 50%;
+    top: 74%;
+    width: 30%;
+    height: 80%;
+    translate: -50% 0;
+    transform: scaleY(var(--chama));
+    transform-origin: 50% 0;
+    border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
+    background: radial-gradient(ellipse 50% 70% at 50% 0%, #fff 0%, #ffd0d4 14%, #ff2436 38%, rgb(210 0 28 / 0.45) 62%, transparent 80%);
+    filter: blur(5px);
+  }
+  .cena-contorno,
+  .cena-corpo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cena-contorno {
+    opacity: 0;
+  }
+  .cena-contorno path {
+    fill: none;
+    stroke: rgb(250 250 250 / 0.85);
+    stroke-width: 110;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+  .cena-corpo {
+    color: #ff2436;
+    fill: currentColor;
+    filter: drop-shadow(0 0 18px rgb(255 36 54 / 0.55));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Motores acesos: a chama tremula. Pousada no topo: a nave flutua de leve. */
+    .cena-nave.acesa .cena-chama {
+      animation: chama-tremula 0.14s ease-in-out infinite alternate;
+    }
+    .cena-nave.no-ar {
+      animation: nave-flutua 3s ease-in-out infinite alternate;
+    }
   }
   /* Escrita "compilando": cada letra mostra um caractere de código até se resolver.
      A letra real fica sempre no lugar (transparente), então o texto não pula de largura. */
@@ -1443,6 +1678,16 @@
   .campo[aria-invalid="true"] {
     border-color: var(--color-error);
   }
+}
+
+@keyframes chama-tremula {
+  from { scale: 0.94 0.9; }
+  to { scale: 1.04 1.06; }
+}
+
+@keyframes nave-flutua {
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
 }
 
 @keyframes etapa-pulso {

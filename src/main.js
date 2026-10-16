@@ -728,92 +728,98 @@ gsap.registerPlugin(ScrollTrigger);
   })();
 
   /* ---------- Quem somos: "o lançamento" ----------
-     Rolagem controla tudo: o título se "compila" de caracteres de código para o texto,
-     o símbolo da Launch voa pela trajetória deixando o rastro vermelho e, no fim,
-     entram o texto, a frase-chave, os compromissos e o botão. */
+     A rolagem conduz a cena: o título se "compila" de caracteres de código para o texto e o
+     símbolo passa por rascunho (traço), obra (corpo vermelho subindo), ignição (chama, fumaça,
+     tremor) e voo (sobe até o topo, com rastro e riscos de velocidade). No desktop tudo
+     acontece com a seção fixa; no celular, o título acompanha a rolagem e a cena se apresenta
+     sozinha quando aparece inteira. */
   (function () {
     var secao = document.querySelector('[data-lancamento]');
     if (!secao) return;
     var palco = secao.querySelector('[data-lancamento-palco]');
     var titulo = secao.querySelector('[data-escrita]');
-    var trajeto = secao.querySelector('[data-trajeto]');
-    // O pontilhado é a trajetória "oficial"; o rastro vermelho é redesenhado sobre ela.
-    var guia = secao.querySelector('.trajeto-rascunho');
-    var svg = trajeto.ownerSVGElement;
-    var foguete = secao.querySelector('[data-foguete]');
+    var cena = secao.querySelector('[data-lancamento-cena]');
+    var nave = cena.querySelector('[data-nave]');
+    var contorno = cena.querySelector('[data-contorno]');
+    var corpo = cena.querySelector('[data-corpo]');
+    var chama = cena.querySelector('[data-chama]');
+    var brilho = cena.querySelector('[data-brilho]');
+    var planta = cena.querySelector('[data-planta]');
+    var base = cena.querySelector('[data-base]');
+    var rastro = cena.querySelector('[data-rastro]');
+    var riscosCaixa = cena.querySelector('[data-riscos]');
+    var riscos = Array.prototype.slice.call(riscosCaixa.querySelectorAll('i'));
+    var fumaca = Array.prototype.slice.call(cena.querySelectorAll('[data-fumaca] i'));
     var blocos = secao.querySelectorAll('[data-lanca]');
-    var comprimento = 0;
 
-    // O foguete cresce conforme sobe: começa com metade do tamanho máximo (definido no CSS)
-    // e chega ao máximo no fim da rota (no celular, um pouco menor para caber na tela).
-    var ROTA_LARGA = 'M 40 860 C 520 885, 860 830, 1060 620 S 1280 280, 1350 210';
-    // No celular a pista sobe colada à direita, ao lado da coluna de texto (que ocupa 78% da largura).
-    var ROTA_ESTREITA = 'M 40 860 C 520 895, 1150 880, 1230 700 S 1250 330, 1250 235';
-    var INICIO_Y = 860;
-    var fimY = 210;
-    var escalaMin = 0.5;
-    var escalaMax = 1;
-    function prepararRota() {
-      var estreita = window.innerWidth < 640;
-      guia.setAttribute('d', estreita ? ROTA_ESTREITA : ROTA_LARGA);
-      comprimento = guia.getTotalLength();
-      fimY = guia.getPointAtLength(comprimento).y;
-      // Tamanho máximo que ainda cabe na tela no ponto final, girado na direção do voo.
-      var caixa = svg.getBoundingClientRect();
-      var escalaX = caixa.width / 1440;
-      var escalaY = caixa.height / 900;
-      var a = guia.getPointAtLength(comprimento - 1);
-      var b = guia.getPointAtLength(comprimento);
-      var giro = Math.atan2((b.x - a.x) * escalaX, -(b.y - a.y) * escalaY);
-      var meiaL = foguete.offsetWidth / 2, meiaA = foguete.offsetHeight / 2;
-      var ocupaX = meiaL * Math.abs(Math.cos(giro)) + meiaA * Math.abs(Math.sin(giro));
-      var ocupaY = meiaL * Math.abs(Math.sin(giro)) + meiaA * Math.abs(Math.cos(giro));
-      var folgaX = caixa.width - b.x * escalaX - 6;
-      var folgaY = b.y * escalaY - 6;
-      escalaMax = Math.max(escalaMin, Math.min(estreita ? 0.75 : 1, folgaX / ocupaX, folgaY / ocupaY));
-    }
-    prepararRota();
+    // Traços do rascunho: cópias dos caminhos do símbolo (#marca), cada um com comprimento 1.
+    var tracos = Array.prototype.map.call(document.querySelectorAll('#marca path'), function (caminho) {
+      var traco = caminho.cloneNode();
+      traco.setAttribute('pathLength', '1');
+      contorno.firstElementChild.appendChild(traco);
+      return traco;
+    });
 
-    var fracaoAtual = 0;
-    // Leva o foguete ao ponto "fracao" da trajetória, girado na direção do voo e maior quanto mais alto.
-    function posicionarFoguete(fracao) {
-      fracaoAtual = fracao;
-      var caixa = svg.getBoundingClientRect();
-      var base = palco.getBoundingClientRect();
-      var escalaX = caixa.width / 1440;
-      var escalaY = caixa.height / 900;
-      var d = Math.max(0.5, Math.min(comprimento - 0.5, comprimento * fracao));
-      var a = guia.getPointAtLength(d - 0.5);
-      var b = guia.getPointAtLength(d + 0.5);
-      var x = (caixa.left - base.left) + ((a.x + b.x) / 2) * escalaX;
-      var y = (caixa.top - base.top) + ((a.y + b.y) / 2) * escalaY;
-      var angulo = Math.atan2((b.y - a.y) * escalaY, (b.x - a.x) * escalaX) * 180 / Math.PI + 90;
-      var subida = Math.max(0, Math.min(1, (INICIO_Y - (a.y + b.y) / 2) / (INICIO_Y - fimY)));
-      var escala = escalaMin + (escalaMax - escalaMin) * subida;
-      foguete.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angulo + 'deg) scale(' + escala.toFixed(3) + ')';
-
-      // O rastro termina na cauda do foguete (o símbolo tem vãos; uma linha por baixo dele
-      // apareceria por eles). É redesenhado como linha até ali, sem tracejado: o tracejado
-      // se distorce quando o desenho estica diferente na largura e na altura.
-      var pxPorUnidade = Math.hypot((b.x - a.x) * escalaX, (b.y - a.y) * escalaY) / Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      var folga = (foguete.offsetHeight * escala / 2 + 10) / pxPorUnidade;
-      var visivel = Math.max(0, comprimento * fracao - folga);
-      var pontos = [];
-      var passos = Math.max(1, Math.ceil(visivel / 10));
-      for (var i = 0; i <= passos && visivel > 0; i++) {
-        var q = guia.getPointAtLength(visivel * i / passos);
-        pontos.push((i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1));
-      }
-      trajeto.setAttribute('d', pontos.join(' '));
+    // Quanto a nave sobe: da plataforma (.cena-base) até o topo da pista, onde o CSS a deixa.
+    var subida = 0;
+    var alturaRiscos = 0;
+    function medir() {
+      subida = Math.max(0, base.offsetTop - nave.offsetTop - nave.offsetHeight);
+      alturaRiscos = riscosCaixa.offsetHeight;
     }
 
-    function estadoFinal() {
-      posicionarFoguete(1);
+    var faixa = function (p, de, ate) { return Math.max(0, Math.min(1, (p - de) / (ate - de))); };
+    var suave = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var lados = [-1, 1, -0.55, 0.55, -1.5, 1.5];
+    var velocidades = [1.6, 2.3, 1.2, 2.8, 1.9, 1.4, 2.5, 1.7];
+    var progressoCena = 1;
+
+    // Desenha a cena no ponto p (0 = plataforma vazia, 1 = símbolo pronto no topo).
+    function cenaEm(p) {
+      progressoCena = p;
+      var desenho = faixa(p, 0.02, 0.3);
+      var obra = faixa(p, 0.28, 0.5);
+      var ignicao = faixa(p, 0.48, 0.58);
+      var voo = faixa(p, 0.56, 0.9);
+      var pouso = faixa(p, 0.88, 1);
+      var altura = suave(voo);
+
+      tracos.forEach(function (t) { t.style.strokeDashoffset = (1 - desenho).toFixed(4); });
+      contorno.style.opacity = (Math.min(1, desenho * 4) * (1 - obra)).toFixed(3);
+      corpo.style.clipPath = 'inset(' + ((1 - obra) * 100).toFixed(2) + '% -60% -60% -60%)';
+      planta.style.opacity = (Math.min(1, desenho * 2.5) * (1 - faixa(p, 0.5, 0.62))).toFixed(3);
+      brilho.style.opacity = (obra * 0.55 + ignicao * 0.45).toFixed(3);
+
+      chama.style.opacity = ignicao.toFixed(3);
+      chama.style.setProperty('--chama', (ignicao * (0.75 + 0.5 * Math.sin(Math.PI * voo)) * (1 - 0.3 * pouso)).toFixed(3));
+      nave.classList.toggle('acesa', ignicao > 0);
+      // Tremor da ignição: some quando a nave ganha velocidade.
+      var tremor = ignicao * (1 - voo) * Math.sin(p * 700) * 1.6;
+      nave.style.transform = 'translate(' + tremor.toFixed(2) + 'px,' + (subida * (1 - altura)).toFixed(1) + 'px)';
+      nave.classList.toggle('no-ar', p >= 0.999);
+      rastro.style.transform = 'scaleY(' + altura.toFixed(4) + ')';
+
+      fumaca.forEach(function (nuvem, i) {
+        var t = faixa(p, 0.5 + i * 0.012, 0.8);
+        nuvem.style.opacity = (Math.sin(Math.PI * t) * 0.8).toFixed(3);
+        nuvem.style.transform = 'translate(' + (lados[i] * 55 * t).toFixed(1) + 'px,' + (-14 * t).toFixed(1) + 'px) scale(' + (0.3 + 1.5 * t).toFixed(3) + ')';
+      });
+
+      riscosCaixa.style.opacity = Math.sin(Math.PI * voo).toFixed(3);
+      riscos.forEach(function (risco, i) {
+        var y = (voo * velocidades[i] * alturaRiscos * 2.2) % (alturaRiscos * 1.25) - alturaRiscos * 0.25;
+        risco.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      });
+
+      cena.style.setProperty('--alt', altura.toFixed(4));
+      cena.classList.toggle('chegou', pouso > 0.5);
     }
+
+    medir();
+    window.addEventListener('resize', function () { medir(); cenaEm(progressoCena); });
 
     if (reduzMovimento) {
-      estadoFinal();
-      window.addEventListener('resize', function () { prepararRota(); posicionarFoguete(1); });
+      cenaEm(1);
       return;
     }
 
@@ -857,30 +863,54 @@ gsap.registerPlugin(ScrollTrigger);
 
     gsap.set(blocos, { opacity: 0, y: 26 });
     compilar(0);
-    posicionarFoguete(0);
+    cenaEm(0);
 
     function montar(fixar) {
-      var linha = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: fixar ? palco : secao,
-          start: fixar ? 'top top' : 'top 75%',
-          end: fixar ? '+=160%' : 'bottom 65%',
-          pin: fixar,
-          scrub: 0.6,
-          onUpdate: function (st) {
-            var p = st.progress;
-            compilar(Math.min(1, p / 0.6));
-            posicionarFoguete(Math.min(1, p / 0.85));
+      var gatilhos = [];
+      if (fixar) {
+        // Desktop: seção fixa; título, cena e textos numa linha do tempo só.
+        var linha = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: palco,
+            start: 'top top',
+            end: '+=180%',
+            pin: true,
+            scrub: 0.6,
+            onUpdate: function (st) {
+              compilar(Math.min(1, st.progress / 0.45));
+              cenaEm(st.progress);
+            }
           }
-        }
-      });
-      linha.to(blocos[0], { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.52)
-        .to(blocos[1], { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.7)
-        .to({}, { duration: 0.09 }, 0.91);
+        });
+        linha.to(blocos[0], { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.55)
+          .to(blocos[1], { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.72)
+          .to({}, { duration: 0.16 }, 0.84);
+        gatilhos.push(linha);
+      } else {
+        // Celular: cada parte acompanha a própria passagem pela tela.
+        gatilhos.push(ScrollTrigger.create({
+          trigger: titulo, start: 'top 85%', end: 'top 40%', scrub: 0.4,
+          onUpdate: function (st) { compilar(st.progress); }
+        }));
+        // A cena se apresenta sozinha quando aparece inteira: rolando rápido, o show não se perde.
+        var show = { p: 0 };
+        gatilhos.push(ScrollTrigger.create({
+          trigger: cena, start: 'bottom 92%', once: true,
+          onEnter: function () {
+            gatilhos.push(gsap.to(show, { p: 1, duration: 3.8, ease: 'none', onUpdate: function () { cenaEm(show.p); } }));
+          }
+        }));
+        gatilhos.push(gsap.to(blocos, {
+          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.12,
+          scrollTrigger: { trigger: blocos[0], start: 'top 88%', once: true }
+        }));
+      }
       return function () {
-        linha.scrollTrigger && linha.scrollTrigger.kill();
-        linha.kill();
+        gatilhos.forEach(function (g) {
+          if (g.scrollTrigger) g.scrollTrigger.kill();
+          g.kill();
+        });
       };
     }
 
@@ -888,8 +918,6 @@ gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add({ fixar: '(min-width: 1024px)', solto: '(max-width: 1023px)' }, function (ctx) {
       return montar(ctx.conditions.fixar);
     });
-    // Mudou o tamanho da janela: o desenho da trajetória muda junto, então o foguete é reposicionado.
-    window.addEventListener('resize', function () { ultimoProgresso = -1; prepararRota(); posicionarFoguete(fracaoAtual); });
   })();
 
   /* ---------- Animações de entrada (GSAP + ScrollTrigger) ----------
@@ -917,7 +945,7 @@ gsap.registerPlugin(ScrollTrigger);
     raiz.classList.remove('js-anim');
   }
 
-  /* ---------- Partículas no fundo (tsParticles): hero e, bem mais suaves, resultados ----------
+  /* ---------- Partículas no fundo (tsParticles): hero e, bem mais suaves, resultados e quem somos ----------
      Carregadas só depois da página pronta, para não atrasar o primeiro carregamento
      (o import dinâmico vira um arquivo separado no build). Fora da tela, cada fundo pausa sozinho. */
   function iniciarParticulas() {
@@ -925,7 +953,8 @@ gsap.registerPlugin(ScrollTrigger);
     var celular = window.innerWidth < 768;
     var fundos = [
       { id: 'hero-particulas', quantidade: celular ? 24 : 55, opacidade: { min: 0.12, max: 0.5 }, tamanho: { min: 1, max: 3 }, velocidade: 0.45 },
-      { id: 'resultados-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 }
+      { id: 'resultados-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 },
+      { id: 'sobre-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 }
     ].filter(function (f) { return document.getElementById(f.id); });
     if (!fundos.length) return;
     Promise.all([import('@tsparticles/engine'), import('@tsparticles/slim')]).then(function (modulos) {
