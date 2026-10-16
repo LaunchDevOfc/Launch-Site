@@ -67,7 +67,7 @@ export default async (req, context) => {
   try {
     const envio = await fetch(new URL('/', context.site.url), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...dadosDoVisitante(req, context) },
       body: new URLSearchParams({ 'form-name': nomeDoFormulario, ...dados }).toString(),
     });
     if (!envio.ok) throw new Error(`Netlify Forms respondeu ${envio.status}`);
@@ -80,6 +80,19 @@ export default async (req, context) => {
 
   return responder(200);
 };
+
+// O filtro de spam do Netlify Forms (Akismet) julga quem envia. Sem isto, ele veria o servidor
+// desta função (IP de data center, navegador "node") e marcaria contatos normais como spam.
+// Por isso o repasse leva os dados de quem preencheu o formulário.
+function dadosDoVisitante(req, context) {
+  const cabecalhos = {
+    'User-Agent': req.headers.get('user-agent'),
+    'Accept-Language': req.headers.get('accept-language'),
+    'Referer': req.headers.get('referer') || new URL('/', context.site.url).href,
+    'X-Forwarded-For': context.ip,
+  };
+  return Object.fromEntries(Object.entries(cabecalhos).filter(([, valor]) => valor));
+}
 
 function responder(status, erro) {
   return Response.json(erro ? { ok: false, erro } : { ok: true }, { status });
