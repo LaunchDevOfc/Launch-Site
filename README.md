@@ -22,7 +22,8 @@ npm run check:seo  # confere o dist/ (rode depois do build)
 | `src/main.js`    | Comportamento: menu, rolagem suave (Lenis), animações (GSAP), partículas, formulário. |
 | `src/icons.js`   | Ícones. No HTML, `<i data-lucide="nome"></i>` vira o SVG. |
 | `public/`        | Arquivos servidos como estão: imagens, favicon, `robots.txt`, `sitemap.xml`. Use caminho absoluto (`/img/...`). |
-| `public/__forms.html` | Molde do formulário de contato para o Netlify Forms (campos, ordem e títulos do e-mail). |
+| `netlify/functions/contato.mjs` | Função que recebe o formulário de contato, aplica as regras de segurança e repassa ao Netlify Forms. |
+| `scripts/molde-formulario.js` | Gera no build o molde do formulário secreto do Netlify Forms (campos e ordem do e-mail). |
 | `docs/`          | Briefing do site e design system. |
 | `design/`        | Originais da marca e das ilustrações. Não vão para o site. |
 
@@ -36,20 +37,37 @@ npm run check:seo  # confere o dist/ (rode depois do build)
 
 O `netlify.toml` roda `npm run build` e publica `dist/`.
 
-## Formulário de contato (Netlify Forms)
+## Formulário de contato (função + Netlify Forms)
 
-O formulário `launch-contact` é registrado pelo molde `public/__forms.html` e enviado pelo `src/main.js`
-(função `dadosDoEnvio`). É o mesmo envio do site React que já funcionava: campos `name`, `email`, `phone`,
-`company`, `teamSize`, `teamSizeLabel`, `subjectId`, `subject` (texto do assunto) e `message`.
-No `npm run dev` ele não envia: o Netlify Forms só existe no site publicado no Netlify.
+O `src/main.js` (função `dadosDoEnvio`) envia o formulário para a função `/api/contato`
+(`netlify/functions/contato.mjs`). Ela confere as regras de segurança no servidor e repassa ao Netlify Forms,
+que guarda o envio e manda o e-mail. São os mesmos campos do site React que já funcionava: `name`, `email`,
+`phone`, `company`, `teamSize`, `teamSizeLabel`, `subjectId`, `subject` (texto do assunto) e `message`.
+No `npm run dev` ele não envia: a função e o Netlify Forms só existem no site publicado no Netlify.
+
+Regras da função (rodam no servidor; não dá para alterar pelo navegador):
+
+- campos obrigatórios, formato e tamanho conferidos de novo
+- campo-armadilha `bot-field` preenchido: responde OK e descarta
+- o mesmo e-mail **ou** o mesmo telefone só envia de novo 3 minutos depois do último envio
+  (a trava fica no Netlify Blobs, store `trava-formulario-contato`, guardando só um hash dos dados)
+
+O formulário no Netlify Forms tem um **nome secreto**, guardado na variável `CONTATO_FORM_NAME`, e não no código,
+porque o repositório é público. Sem esse nome, ninguém consegue enviar direto ao Netlify Forms e pular a trava.
+O `scripts/molde-formulario.js` gera no build o molde que registra esse formulário (em `dist/formularios/`).
 
 No painel do Netlify:
 
-1. **Forms → Enable form detection** precisa estar ativo.
-2. **Forms → Submission notifications → Add notification → Email notification**: escolha o formulário
-   `launch-contact` (ou "Any form") e o e-mail da equipe.
+1. **Project configuration → Environment variables**: `CONTATO_FORM_NAME` com um valor aleatório
+   (32 a 100 caracteres: letras minúsculas, números e `-`). **Não** marque "Contains secret values":
+   o molde precisa levar o nome, e o scanner de segredos bloquearia o deploy. Sem a variável, o build falha de propósito.
+2. **Forms → Enable form detection** precisa estar ativo.
+3. **Forms → Submission notifications → Add notification → Email notification**: escolha o formulário
+   com o nome secreto (ou "Any form") e o e-mail da equipe.
+4. Não deixe nenhum outro formulário registrado em **Forms** (como o antigo `launch-contact`):
+   todo formulário registrado aceita envio direto, sem passar pela trava.
 
-O Netlify filtra spam (Akismet) e descarta envios que preenchem o campo-armadilha `bot-field`.
-Se um contato esperado não chegou, confira **Forms → launch-contact → Spam submissions**.
+O Netlify filtra spam (Akismet). Se um contato esperado não chegou, confira **Forms → (formulário) → Spam submissions**.
 
-Para mudar um campo, altere o `index.html`, o `src/main.js` (função `dadosDoEnvio`) e o `public/__forms.html` juntos.
+Para mudar um campo, altere juntos o `index.html`, o `src/main.js` (função `dadosDoEnvio`),
+a função `netlify/functions/contato.mjs` (`LIMITES`) e o `scripts/molde-formulario.js`.

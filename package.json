@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/molde-formulario.js",
     "check:seo": "node scripts/check-seo.js",
     "preview": "vite preview"
   },
@@ -17,6 +17,7 @@
   },
   "description": "Site da Launch em HTML + Tailwind CSS + DaisyUI + GSAP, com Vite",
   "dependencies": {
+    "@netlify/blobs": "^11.1.4",
     "@tsparticles/engine": "^4.4.0",
     "@tsparticles/slim": "^4.4.0",
     "gsap": "^3.15.0",

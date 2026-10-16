@@ -3,3 +3,8 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# O molde do formulário de contato (gerado em dist/formularios/ por scripts/molde-formulario.js)
+# leva o nome secreto do formulário de propósito: o Netlify Forms precisa dele para registrar o formulário.
+[build.environment]
+  SECRETS_SCAN_OMIT_PATHS = "dist/formularios/"

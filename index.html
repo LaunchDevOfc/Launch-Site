@@ -584,14 +584,14 @@
           </ul>
         </div>
 
-        <!-- Formulário: Netlify Forms. Molde dos campos em public/__forms.html, envio em src/main.js.
-             Sem JavaScript, o POST com form-name também chega ao Netlify. -->
+        <!-- Formulário: envio em src/main.js para a função /api/contato (netlify/functions/contato.mjs),
+             que aplica as regras de segurança e repassa ao Netlify Forms. Sem JavaScript, o POST
+             também passa pela função (a resposta aparece sem formatação). -->
         <div data-reveal class="rounded-box border border-base-content/10 bg-secondary p-6 sm:p-9">
           <h3 class="titulo-display text-2xl">Fale com a equipe Launch</h3>
           <p class="mt-1.5 text-sm text-base-content/65">Conte o que você precisa. Respondemos pelo e-mail ou telefone informado.</p>
 
-          <form class="mt-7" method="POST" action="/" novalidate data-form-contato>
-            <input type="hidden" name="form-name" value="launch-contact">
+          <form class="mt-7" method="POST" action="/api/contato" novalidate data-form-contato>
             <div class="grid gap-x-4 sm:grid-cols-2">
               <div class="mb-4 grid gap-2">
                 <label for="contato-nome" class="text-sm font-semibold">Nome <span class="text-primary" aria-hidden="true">*</span></label>
@@ -653,7 +653,7 @@
               <small id="contato-mensagem-erro" class="text-xs text-error" data-erro hidden></small>
             </div>
 
-            <!-- Armadilha para robôs: se vier preenchida, o Netlify descarta o envio sem avisar.
+            <!-- Armadilha para robôs: se vier preenchida, a função do servidor descarta o envio sem avisar.
                  Fica com display: none (hidden) para o preenchimento automático do navegador
                  e dos gerenciadores de senha nunca tocar nela. -->
             <div hidden>

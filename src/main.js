@@ -508,9 +508,10 @@ gsap.registerPlugin(ScrollTrigger);
     aplicar(posicao);
   })();
 
-  /* ---------- Formulário de contato (Netlify Forms) ----------
-     Mesmo envio do formulário que funcionava no site React: mesmos campos, nomes e valores
-     do molde em public/__forms.html. Mudou um campo? Mude lá também. */
+  /* ---------- Formulário de contato ----------
+     Envia para a função /api/contato (netlify/functions/contato.mjs), que confere as regras de
+     segurança no servidor e repassa ao Netlify Forms. Mesmos campos, nomes e valores do envio
+     que funcionava no site React. Mudou um campo? Mude também na função e em scripts/molde-formulario.js. */
   (function () {
     var form = document.querySelector('[data-form-contato]');
     if (!form) return;
@@ -591,7 +592,6 @@ gsap.registerPlugin(ScrollTrigger);
     function dadosDoEnvio() {
       var campo = function (nome) { return form.elements[nome].value; };
       return new URLSearchParams({
-        'form-name': 'launch-contact',
         name: campo('name'),
         email: campo('email'),
         phone: campo('phone'),
@@ -655,8 +655,9 @@ gsap.registerPlugin(ScrollTrigger);
       textoBotao.textContent = 'Enviando...';
       form.setAttribute('aria-busy', 'true');
 
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: dadosDoEnvio().toString() })
+      fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: dadosDoEnvio().toString() })
         .then(function (resposta) {
+          if (resposta.status === 429) throw new Error('aguarde');
           if (!resposta.ok) throw new Error('Falha no envio');
           form.reset();
           telefoneAnterior = '';
@@ -665,8 +666,12 @@ gsap.registerPlugin(ScrollTrigger);
           contador.textContent = '0 / 3000';
           definirStatus('sucesso', 'Mensagem enviada. Recebemos seu contato e responderemos assim que possível.');
         })
-        .catch(function () {
-          if (import.meta.env.DEV) console.info('No npm run dev o formulário não envia: o Netlify Forms só funciona no site publicado no Netlify.');
+        .catch(function (erro) {
+          if (erro.message === 'aguarde') {
+            definirStatus('erro', 'Recebemos sua mensagem há pouco. Aguarde alguns minutos para enviar outra.');
+            return;
+          }
+          if (import.meta.env.DEV) console.info('No npm run dev o formulário não envia: a função /api/contato só roda no site publicado no Netlify.');
           definirStatus('erro', 'Não foi possível enviar agora. Revise os dados e tente novamente.');
         })
         .then(function () {
