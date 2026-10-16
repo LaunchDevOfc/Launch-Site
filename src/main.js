@@ -586,11 +586,21 @@ gsap.registerPlugin(ScrollTrigger);
       return select.value ? select.options[select.selectedIndex].text : '';
     }
 
+    // O Netlify descarta sem avisar envios com certos caracteres fora do Latin-1 (testado com o traço "–";
+    // o envio volta 200 e some). Pontuação tipográfica (que celular e Word inserem sozinhos) vira a comum,
+    // e o que sobrar fora do Latin-1 (emojis, por exemplo) sai. Acentos, ç, º e ª ficam como estão.
+    var pontuacao = { '–': '-', '—': '-', '‒': '-', '−': '-', '‘': "'", '’': "'", '‚': "'", '“': '"', '”': '"', '„': '"', '…': '...', '•': '-', '\u00a0': ' ' };
+    function textoSeguro(texto) {
+      return texto.normalize('NFC')
+        .replace(/[–—‒−‘’‚“”„…•\u00a0]/g, function (c) { return pontuacao[c]; })
+        .replace(/[^\u0000-\u00ff]/gu, '');
+    }
+
     // Monta o envio na ordem do e-mail. O assunto do e-mail já diz quem é, de onde e o que quer.
     function dadosDoEnvio() {
       var v = function (nome) { return form.elements[nome].value.trim(); };
       var interesse = textoEscolhido(form.elements.interesse);
-      return new URLSearchParams({
+      var dados = {
         'form-name': 'launch-contact',
         nome: v('nome'),
         empresa: v('empresa'),
@@ -601,7 +611,9 @@ gsap.registerPlugin(ScrollTrigger);
         mensagem: v('mensagem'),
         subject: 'Novo contato pelo site: ' + v('nome') + ' (' + v('empresa') + ') - ' + interesse,
         'bot-field': form.elements['bot-field'].value
-      });
+      };
+      Object.keys(dados).forEach(function (campo) { dados[campo] = textoSeguro(dados[campo]); });
+      return new URLSearchParams(dados);
     }
 
     function mostrarErros(erros) {
