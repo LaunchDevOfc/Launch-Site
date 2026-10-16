@@ -410,7 +410,7 @@ gsap.registerPlugin(ScrollTrigger);
   /* ---------- Processo: trilha que acende etapa por etapa ----------
      Cada etapa fica pronta quando entra na tela, e as prontas acendem em ordem: o trecho
      vermelho da anterior avança (.ligada) e, ao chegar, a etapa acende (.acesa).
-     No desktop as 6 entram juntas e a sequência corre inteira; no celular ela acompanha a rolagem.
+     No desktop a sequência corre inteira quando a trilha aparece; no celular ela acompanha a rolagem.
      Sem animação, o CSS já mostra tudo aceso. */
   (function () {
     var trilha = document.querySelector('[data-etapas]');
@@ -446,14 +446,21 @@ gsap.registerPlugin(ScrollTrigger);
       }
     }
 
+    var largo = window.matchMedia('(min-width: 64rem)');
     var observador = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
+        if (entrada.target === trilha) {
+          // Desktop: as 6 dividem a mesma faixa; com a trilha à vista, a sequência corre inteira.
+          if (largo.matches && entrada.intersectionRatio >= 0.74) prontas = etapas.length;
+          return;
+        }
         if (entrada.intersectionRatio < 0.59) return; // 60% da etapa na tela
         prontas = Math.max(prontas, etapas.indexOf(entrada.target) + 1);
         observador.unobserve(entrada.target);
       });
       avancar();
-    }, { threshold: 0.6 });
+    }, { threshold: [0.6, 0.75] });
+    observador.observe(trilha);
     etapas.forEach(function (etapa) { observador.observe(etapa); });
   })();
 

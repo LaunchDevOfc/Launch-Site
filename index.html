@@ -393,7 +393,8 @@
     </section>
 
     <!-- ===================== PROCESSO (seção clara) =====================
-         Trilha com as 6 etapas: em coluna no celular, lado a lado no desktop.
+         Trilha com as 6 etapas: em coluna no celular; no desktop, horizontal com os cartões
+         alternando acima e abaixo da linha. O cartão da entrega usa o tema escuro.
          Ao entrar na tela, as etapas acendem em ordem e a linha vermelha avança até a próxima
          (style.css e main.js, "Processo: trilha"). A etapa inteira abre o diálogo #etapa-dialogo
          com o conteúdo do seu <template>. -->
@@ -412,7 +413,8 @@
         <ol class="etapas mt-12 lg:mt-16" data-etapas>
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="message-square-text" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Primeira conversa</h3>
               <p class="etapa-resumo">Ouvimos sua ideia de verdade, antes de propor qualquer coisa.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Primeira conversa</span></button>
@@ -425,7 +427,8 @@
 
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="pencil-ruler" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Discussão interna e desenho</h3>
               <p class="etapa-resumo">Transformamos a conversa num plano concreto.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Discussão interna e desenho</span></button>
@@ -438,7 +441,8 @@
 
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="file-pen-line" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Alinhamento e contrato</h3>
               <p class="etapa-resumo">Fechamos o entendimento antes de escrever qualquer código.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Alinhamento e contrato</span></button>
@@ -451,7 +455,8 @@
 
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="square-terminal" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Desenvolvimento</h3>
               <p class="etapa-resumo">Aqui o sistema começa a ganhar vida de verdade.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Desenvolvimento</span></button>
@@ -464,7 +469,8 @@
 
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="monitor-check" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao">
               <h3 class="etapa-titulo">Testes com o cliente</h3>
               <p class="etapa-resumo">Você testa, valida e garante que está no caminho certo.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Testes com o cliente</span></button>
@@ -477,7 +483,8 @@
 
           <li class="etapa">
             <span class="etapa-num" aria-hidden="true" data-etapa-icone><i data-lucide="rocket" class="size-5"></i></span>
-            <div class="etapa-corpo">
+            <span class="etapa-haste" aria-hidden="true"></span>
+            <div class="etapa-cartao" data-theme="launch">
               <h3 class="etapa-titulo">Entrega final e suporte</h3>
               <p class="etapa-resumo">Sistema no ar, com a gente ao seu lado depois disso.</p>
               <button type="button" class="etapa-botao" aria-haspopup="dialog" aria-controls="etapa-dialogo" data-abrir-etapa>Ver detalhes<span class="sr-only">: Entrega final e suporte</span></button>
