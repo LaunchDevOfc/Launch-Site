@@ -507,15 +507,18 @@
       </div>
     </section>
 
+    <!-- Resultados e Quem somos dividem um fundo só (manchas e partículas numa camada grudada na
+         tela enquanto as duas passam), para não haver divisória entre elas. style.css, "Fundo único". -->
+    <div class="fundo-unico">
+      <div class="fundo-unico-camada" aria-hidden="true"><div id="fundo-particulas" class="absolute inset-0"></div></div>
+
     <!-- ===================== RESULTADOS =====================
          "Antes" e "depois" no mesmo palco. No antes, os 6 itens são papéis soltos e tortos;
          no depois, eles se encaixam numa grade e cada um vira a sua versão resolvida, com o
          termo antigo riscado em cima. A troca acontece sozinha uma vez quando o palco aparece
          e pode ser refeita pelo seletor (style.css e main.js, "Resultados"). Sem JS, fica o depois.
-         No fundo, manchas e partículas como as do hero, bem mais suaves.
          --x, --y e --r: para onde cada papel escorrega e quanto entorta no antes (desktop). -->
-    <section id="transformacao" class="fundo-vivo relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="resultados-titulo">
-      <div id="resultados-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
+    <section id="transformacao" class="relative isolate overflow-hidden py-20 md:py-28" aria-labelledby="resultados-titulo">
       <div class="container-site">
         <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end lg:gap-16">
           <h2 id="resultados-titulo" class="titulo-secao max-w-xl">Menos trabalho manual. Mais controle da operação.</h2>
@@ -598,11 +601,9 @@
          cena marca a altitude, do rascunho ao lançamento (style.css e main.js, "Quem somos").
          Desktop: a seção fica fixa durante o voo. Celular: a cena acompanha a rolagem.
          Sem JS ou com movimento reduzido: tudo pronto, com o símbolo no topo.
-         O fundo é o mesmo de Resultados, para as duas seções emendarem sem corte. -->
+         O fundo é o mesmo de Resultados (fundo único). -->
     <section id="sobre" class="lancamento relative isolate overflow-hidden" aria-labelledby="sobre-titulo" data-lancamento>
-      <div class="lancamento-palco fundo-vivo fundo-vivo-sobre relative isolate flex min-h-[100svh] items-center overflow-hidden py-24 lg:py-20" data-lancamento-palco>
-        <div id="sobre-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
-
+      <div class="lancamento-palco relative isolate flex min-h-[100svh] items-center py-24 lg:py-20" data-lancamento-palco>
         <div class="container-site lancamento-grade">
           <h2 id="sobre-titulo" class="lancamento-titulo titulo-display text-[2.1rem] sm:text-5xl lg:text-[3.5rem]" data-escrita>Do rascunho ao lançamento.</h2>
 
@@ -640,6 +641,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ===================== FAQ (seção clara) ===================== -->
     <section id="perguntas-frequentes" data-theme="launch-claro" class="py-20 md:py-28" aria-labelledby="faq-titulo">

@@ -1003,33 +1003,58 @@
     }
   }
 
-  /* ---------- Fundo vivo (Resultados e Quem somos): versão bem mais suave do hero ----------
-     Manchas vermelhas fracas que derivam devagar (atrás do título e do palco) e partículas
-     discretas (main.js). Em cima e embaixo tudo some em degradê, sem corte entre as seções. */
-  .fundo-vivo::before {
+  /* ---------- Fundo único de Resultados + Quem somos: versão bem mais suave do hero ----------
+     Uma camada do tamanho da tela fica grudada (sticky) enquanto as duas seções passam, com
+     manchas vermelhas que derivam devagar e partículas discretas (main.js). As seções são
+     transparentes, então o fundo é um só, sem divisória. Nas pontas, tudo some em degradê. */
+  .fundo-unico {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-base-100);
+  }
+  .fundo-unico-camada {
+    position: sticky;
+    top: 0;
+    z-index: -2;
+    height: 100vh;
+    height: 100lvh;
+    margin-bottom: -100vh;
+    margin-bottom: -100lvh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .fundo-unico-camada::before {
     content: "";
     position: absolute;
     inset: -20%;
-    z-index: -2;
     background:
       radial-gradient(28% 32% at 14% 24%, rgb(228 24 46 / 0.26), transparent 70%),
       radial-gradient(34% 36% at 86% 74%, rgb(210 0 28 / 0.22), transparent 70%),
       radial-gradient(22% 26% at 56% 48%, rgb(255 64 80 / 0.08), transparent 70%);
-    pointer-events: none;
     will-change: transform;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .fundo-vivo::before {
+    .fundo-unico-camada::before {
       animation: hero-deriva 28s ease-in-out infinite alternate-reverse;
     }
   }
-  .fundo-vivo::after {
+  .fundo-unico::before,
+  .fundo-unico::after {
     content: "";
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, var(--color-base-100), transparent 16%, transparent 82%, var(--color-base-100));
+    height: 10rem;
     pointer-events: none;
+  }
+  .fundo-unico::before {
+    top: 0;
+    background: linear-gradient(var(--color-base-100), transparent);
+  }
+  .fundo-unico::after {
+    bottom: 0;
+    background: linear-gradient(transparent, var(--color-base-100));
   }
 
   /* ---------- Resultados: do antes para o depois ----------
@@ -1344,15 +1369,6 @@
      Celular: título, cena e texto, um embaixo do outro.
      O que muda com a rolagem (posição, traço, corte, chama, fumaça) vem do main.js; os
      valores daqui são o estado final, que também vale sem JS e com movimento reduzido. */
-  .lancamento {
-    background-color: var(--color-base-100);
-  }
-  .fundo-vivo-sobre::before {
-    background:
-      radial-gradient(30% 34% at 84% 22%, rgb(228 24 46 / 0.26), transparent 70%),
-      radial-gradient(32% 36% at 12% 78%, rgb(210 0 28 / 0.2), transparent 70%),
-      radial-gradient(22% 26% at 62% 58%, rgb(255 64 80 / 0.08), transparent 70%);
-  }
   .lancamento-grade {
     display: grid;
     grid-template-areas: "titulo" "cena" "texto";
