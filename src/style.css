@@ -1003,7 +1003,7 @@
     }
   }
 
-  /* ---------- Fundo único de Resultados + Quem somos: versão bem mais suave do hero ----------
+  /* ---------- Fundo único das seções escuras (Resultados + Quem somos, e Contato): versão bem mais suave do hero ----------
      Uma camada do tamanho da tela fica grudada (sticky) enquanto as duas seções passam, com
      manchas vermelhas que derivam devagar e partículas discretas (main.js). As seções são
      transparentes, então o fundo é um só, sem divisória. Nas pontas, tudo some em degradê. */
@@ -1733,6 +1733,56 @@
   .campo[aria-invalid="true"] {
     border-color: var(--color-error);
   }
+}
+
+/* ---------- Contato: cartão do formulário ----------
+   Fora das camadas de propósito: os estilos de campo e botão do daisyUI ficam numa camada
+   acima de "components", e o foco vermelho daqui precisa passar por cima deles.
+   Translúcido para o brilho do fundo passar, com um fio de luz vermelha na borda de cima e um
+   brilho suave atrás. Campos: borda mais clara sob o mouse e anel vermelho no foco. */
+.contato-cartao {
+  position: relative;
+  background: color-mix(in oklab, var(--color-secondary) 86%, transparent);
+  box-shadow: 0 40px 90px -50px rgb(210 0 28 / 0.55), 0 1px 0 rgb(255 255 255 / 0.04) inset;
+}
+.contato-cartao::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 36 54 / 0.9), transparent);
+  pointer-events: none;
+}
+.contato-cartao .campo {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contato-cartao .campo:hover {
+  border-color: color-mix(in oklab, var(--color-base-content) 28%, transparent);
+}
+.contato-cartao .campo:focus,
+.contato-cartao .campo:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(210 0 28 / 0.25);
+}
+/* Campo com erro (aria-invalid vem da validação do main.js): borda no tom de erro, inclusive
+   sob o mouse e no foco. */
+.contato-cartao .campo[aria-invalid="true"],
+.contato-cartao .campo[aria-invalid="true"]:hover {
+  border-color: var(--color-error);
+}
+.contato-cartao .campo[aria-invalid="true"]:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-error) 25%, transparent);
+}
+.contato-cartao [data-enviar] {
+  transition: translate 0.2s, box-shadow 0.25s, background-color 0.2s;
+}
+.contato-cartao [data-enviar]:hover:not(:disabled) {
+  translate: 0 -1px;
+  box-shadow: 0 14px 30px -12px rgb(210 0 28 / 0.7);
 }
 
 @keyframes chama-tremula {

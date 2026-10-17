@@ -1024,7 +1024,7 @@ gsap.registerPlugin(ScrollTrigger);
     raiz.classList.remove('js-anim');
   }
 
-  /* ---------- Partículas no fundo (tsParticles): hero e, bem mais suaves, o fundo único de resultados + quem somos ----------
+  /* ---------- Partículas no fundo (tsParticles): hero e, bem mais suaves, os fundos únicos das seções escuras ----------
      Carregadas só depois da página pronta, para não atrasar o primeiro carregamento
      (o import dinâmico vira um arquivo separado no build). Fora da tela, cada fundo pausa sozinho. */
   function iniciarParticulas() {
@@ -1032,7 +1032,8 @@ gsap.registerPlugin(ScrollTrigger);
     var celular = window.innerWidth < 768;
     var fundos = [
       { id: 'hero-particulas', quantidade: celular ? 24 : 55, opacidade: { min: 0.12, max: 0.5 }, tamanho: { min: 1, max: 3 }, velocidade: 0.45 },
-      { id: 'fundo-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 }
+      { id: 'fundo-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 },
+      { id: 'contato-particulas', quantidade: celular ? 16 : 34, opacidade: { min: 0.1, max: 0.34 }, tamanho: { min: 0.8, max: 2.2 }, velocidade: 0.28 }
     ].filter(function (f) { return document.getElementById(f.id); });
     if (!fundos.length) return;
     Promise.all([import('@tsparticles/engine'), import('@tsparticles/slim')]).then(function (modulos) {

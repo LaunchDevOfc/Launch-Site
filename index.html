@@ -695,6 +695,10 @@
       </div>
     </section>
 
+    <!-- O Contato tem o mesmo fundo vivo das outras seções escuras (style.css, "Fundo único"). -->
+    <div class="fundo-unico">
+      <div class="fundo-unico-trilho" aria-hidden="true"><div class="fundo-unico-camada"><div id="contato-particulas" class="absolute inset-0"></div></div></div>
+
     <!-- ===================== CONTATO ===================== -->
     <section id="contato" class="py-20 md:py-28" aria-labelledby="contato-titulo">
       <div class="container-site grid items-start gap-12 lg:grid-cols-[1.03fr_0.97fr] lg:gap-10">
@@ -720,7 +724,7 @@
         <!-- Formulário: envio em src/main.js para a função /api/contato (netlify/functions/contato.mjs),
              que aplica as regras de segurança e repassa ao Netlify Forms. Sem JavaScript, o POST
              também passa pela função (a resposta aparece sem formatação). -->
-        <div data-reveal class="rounded-box border border-base-content/10 bg-secondary p-6 sm:p-9">
+        <div data-reveal class="contato-cartao rounded-box border border-base-content/10 p-6 sm:p-9">
           <h3 class="titulo-display text-2xl">Fale com a equipe Launch</h3>
           <p class="mt-1.5 text-sm text-base-content/65">Conte o que você precisa. Respondemos pelo e-mail ou telefone informado.</p>
 
@@ -803,6 +807,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- ===================== RODAPÉ ===================== -->
