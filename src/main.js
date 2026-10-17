@@ -552,6 +552,85 @@ gsap.registerPlugin(ScrollTrigger);
     observador.observe(lista);
   })();
 
+  /* ---------- FAQ: abre e fecha com animação ----------
+     Sem JS, os <details> já funcionam (name="faq" deixa uma aberta por vez). Com JS, a troca é
+     feita aqui: a resposta abre deslizando enquanto a anterior fecha, e a lista reserva o espaço
+     da maior resposta, para a seção não crescer nem empurrar o resto da página. */
+  (function () {
+    var lista = document.querySelector('[data-faq]');
+    if (!lista) return;
+    var itens = Array.prototype.slice.call(lista.querySelectorAll('.faq-item'));
+    var duracao = reduzMovimento ? 0 : 420;
+    var curva = 'cubic-bezier(0.33, 1, 0.68, 1)';
+    var conteudo = function (item) { return item.querySelector('.faq-conteudo'); };
+    // A exclusividade passa a ser daqui (com animação); o name nativo fecharia a outra de uma vez.
+    itens.forEach(function (item) { item.removeAttribute('name'); });
+
+    function fechar(item) {
+      if (!duracao) { item.open = false; return; }
+      var caixa = conteudo(item);
+      item.classList.add('fechando');
+      item.animacao = caixa.animate([{ height: caixa.offsetHeight + 'px' }, { height: '0px' }], { duration: duracao, easing: curva });
+      item.animacao.onfinish = function () {
+        item.open = false;
+        item.classList.remove('fechando');
+        item.animacao = null;
+      };
+    }
+    function abrir(item) {
+      item.open = true;
+      if (!duracao) return;
+      var caixa = conteudo(item);
+      item.animacao = caixa.animate([{ height: '0px' }, { height: caixa.offsetHeight + 'px' }], { duration: duracao, easing: curva });
+      item.animacao.onfinish = function () { item.animacao = null; };
+      caixa.firstElementChild.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: duracao + 100, delay: 60, easing: curva, fill: 'backwards' });
+    }
+
+    lista.addEventListener('click', function (e) {
+      var resumo = e.target.closest('summary');
+      if (!resumo || !lista.contains(resumo)) return;
+      e.preventDefault();
+      var item = resumo.parentElement;
+      // Clicou de novo enquanto ela recolhia: desiste de fechar e ela fica aberta.
+      if (item.classList.contains('fechando')) {
+        item.animacao.cancel();
+        item.classList.remove('fechando');
+        item.animacao = null;
+        return;
+      }
+      if (item.open) { fechar(item); return; }
+      itens.forEach(function (outro) {
+        if (outro !== item && outro.open && !outro.classList.contains('fechando')) fechar(outro);
+      });
+      abrir(item);
+      // No celular, se a resposta de cima fechou, a pergunta sobe junto: volta com ela para a vista.
+      setTimeout(function () {
+        if (resumo.getBoundingClientRect().top < 72) rolarAte(resumo);
+      }, duracao + 40);
+    });
+
+    // Altura reservada: a lista com tudo fechado + a maior resposta (medido sem pintar a tela).
+    function reservar() {
+      if (itens.some(function (item) { return item.animacao; })) return;
+      lista.style.minHeight = '';
+      var estavam = itens.map(function (item) { return item.open; });
+      var maior = 0;
+      itens.forEach(function (item) { item.open = true; maior = Math.max(maior, conteudo(item).offsetHeight); });
+      itens.forEach(function (item) { item.open = false; });
+      var fechada = lista.offsetHeight;
+      itens.forEach(function (item, i) { item.open = estavam[i]; });
+      lista.style.minHeight = (fechada + maior) + 'px';
+    }
+    reservar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reservar);
+    var espera = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(espera);
+      espera = setTimeout(reservar, 150);
+    });
+  })();
+
   /* ---------- Formulário de contato ----------
      Envia para a função /api/contato (netlify/functions/contato.mjs), que confere as regras de
      segurança no servidor e repassa ao Netlify Forms. Mesmos campos, nomes e valores do envio

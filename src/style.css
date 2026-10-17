@@ -1012,16 +1012,20 @@
     isolation: isolate;
     background-color: var(--color-base-100);
   }
+  /* O trilho ocupa as duas seções; a camada, do tamanho da tela, gruda no topo e para no fim
+     do trilho, sem passar para a seção seguinte. */
+  .fundo-unico-trilho {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
   .fundo-unico-camada {
     position: sticky;
     top: 0;
-    z-index: -2;
     height: 100vh;
     height: 100lvh;
-    margin-bottom: -100vh;
-    margin-bottom: -100lvh;
     overflow: hidden;
-    pointer-events: none;
   }
   .fundo-unico-camada::before {
     content: "";
@@ -1669,21 +1673,56 @@
     content: none;
   }
 
-  /* ---------- FAQ: uma pergunta aberta por vez ---------- */
+  /* ---------- FAQ: uma pergunta aberta por vez, abrindo e fechando suave ----------
+     .fechando: a pergunta está recolhendo (main.js); barra, fundo e sinal voltam junto. */
+  .faq-item {
+    position: relative;
+    transition: background-color 0.3s;
+  }
   .faq-item summary {
     list-style: none;
+    scroll-margin-top: 6rem;
   }
   .faq-item summary::-webkit-details-marker {
     display: none;
   }
-  .faq-item[open] {
-    box-shadow: inset 2px 0 0 var(--color-accent);
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    border-radius: 0.375rem;
+  }
+  /* Barra vermelha que cresce de cima para baixo na pergunta aberta. */
+  .faq-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: -1px;
+    width: 2px;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .faq-item[open]:not(.fechando)::before {
+    transform: scaleY(1);
+  }
+  .faq-item[open]:not(.fechando) {
     background: color-mix(in oklab, var(--color-base-content) 3%, transparent);
   }
-  .faq-item .faq-sinal {
-    transition: transform 0.22s ease, background-color 0.2s, color 0.2s, border-color 0.2s;
+  .faq-item:not([open]):hover {
+    background: color-mix(in oklab, var(--color-base-content) 1.5%, transparent);
   }
-  .faq-item[open] .faq-sinal {
+  .faq-conteudo {
+    overflow: hidden;
+  }
+  .faq-item .faq-sinal {
+    transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .faq-item:hover .faq-sinal {
+    border-color: color-mix(in oklab, var(--color-accent) 50%, var(--color-base-300));
+  }
+  .faq-item[open]:not(.fechando) .faq-sinal {
     transform: rotate(45deg);
     background: var(--color-accent);
     border-color: var(--color-accent);

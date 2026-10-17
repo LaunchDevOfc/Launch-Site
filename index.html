@@ -510,7 +510,7 @@
     <!-- Resultados e Quem somos dividem um fundo só (manchas e partículas numa camada grudada na
          tela enquanto as duas passam), para não haver divisória entre elas. style.css, "Fundo único". -->
     <div class="fundo-unico">
-      <div class="fundo-unico-camada" aria-hidden="true"><div id="fundo-particulas" class="absolute inset-0"></div></div>
+      <div class="fundo-unico-trilho" aria-hidden="true"><div class="fundo-unico-camada"><div id="fundo-particulas" class="absolute inset-0"></div></div></div>
 
     <!-- ===================== RESULTADOS =====================
          "Antes" e "depois" no mesmo palco. No antes, os 6 itens são papéis soltos e tortos;
@@ -643,7 +643,10 @@
     </section>
     </div>
 
-    <!-- ===================== FAQ (seção clara) ===================== -->
+    <!-- ===================== FAQ (seção clara) =====================
+         Sem JS, os <details> funcionam sozinhos (name="faq" deixa uma aberta por vez). Com JS,
+         abrir e fechar animam a altura de .faq-conteudo e a lista reserva o espaço da maior
+         resposta, então trocar de pergunta não empurra o resto da página (main.js, "FAQ"). -->
     <section id="perguntas-frequentes" data-theme="launch-claro" class="py-20 md:py-28" aria-labelledby="faq-titulo">
       <div class="container-site grid gap-10 lg:grid-cols-[0.55fr_1fr] lg:gap-24">
         <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
@@ -651,43 +654,42 @@
           <p class="mt-5 max-w-sm text-base-content/70">Reunimos aqui o que costuma surgir nas primeiras conversas com a Launch. Não achou sua dúvida? <a href="#contato" data-assunto="nao-sei" class="link link-primary font-semibold">Pergunte pelo formulário</a>.</p>
         </div>
 
-        <!-- name="faq" faz abrir uma pergunta por vez. -->
-        <div data-reveal class="border-t border-base-300">
-          <details class="faq-item border-b border-base-300" name="faq" open>
+        <div class="faq-lista border-t border-base-300" data-faq>
+          <details data-reveal class="faq-item border-b border-base-300" name="faq" open>
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Que tipo de software a Launch desenvolve?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">A Launch é uma empresa de desenvolvimento de software que cria soluções digitais sob medida para empresas. Isso inclui sistemas web personalizados, ferramentas internas, automação de processos e produtos pensados para a rotina real de cada operação.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">A Launch é uma empresa de desenvolvimento de software que cria soluções digitais sob medida para empresas. Isso inclui sistemas web personalizados, ferramentas internas, automação de processos e produtos pensados para a rotina real de cada operação.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Vocês desenvolvem sistemas personalizados para empresas?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. Desenvolvemos sistemas personalizados que podem centralizar informações, organizar fluxos de trabalho e substituir controles manuais espalhados entre planilhas e ferramentas. O escopo parte das necessidades e dos processos da sua empresa.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. Desenvolvemos sistemas personalizados que podem centralizar informações, organizar fluxos de trabalho e substituir controles manuais espalhados entre planilhas e ferramentas. O escopo parte das necessidades e dos processos da sua empresa.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Como funciona o desenvolvimento de um projeto sob medida?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Começamos entendendo o contexto, os objetivos e os pontos que hoje dificultam a operação. A partir disso, a Launch define o caminho do projeto, constrói a solução por etapas e mantém a conversa próxima de quem vai usar o sistema.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Começamos entendendo o contexto, os objetivos e os pontos que hoje dificultam a operação. A partir disso, a Launch define o caminho do projeto, constrói a solução por etapas e mantém a conversa próxima de quem vai usar o sistema.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Quanto custa desenvolver um sistema ou solução digital?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">O investimento depende da complexidade, das funcionalidades, das integrações e do escopo necessário para o projeto. Depois de entender a sua necessidade, preparamos um orçamento personalizado e claro para a solução.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">O investimento depende da complexidade, das funcionalidades, das integrações e do escopo necessário para o projeto. Depois de entender a sua necessidade, preparamos um orçamento personalizado e claro para a solução.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Quanto tempo leva para desenvolver um projeto?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">O prazo varia conforme o tamanho do sistema, as decisões necessárias e as integrações envolvidas. Organizamos o desenvolvimento em etapas para que você tenha visibilidade sobre o que está sendo construído e sobre os próximos passos.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">O prazo varia conforme o tamanho do sistema, as decisões necessárias e as integrações envolvidas. Organizamos o desenvolvimento em etapas para que você tenha visibilidade sobre o que está sendo construído e sobre os próximos passos.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">É possível automatizar processos da minha empresa com inteligência artificial?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. A Launch cria automações de processos e soluções com inteligência artificial quando elas ajudam a reduzir tarefas repetitivas, acelerar respostas ou organizar informações. A tecnologia é aplicada com foco no ganho prático da operação, não apenas pela novidade.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. A Launch cria automações de processos e soluções com inteligência artificial quando elas ajudam a reduzir tarefas repetitivas, acelerar respostas ou organizar informações. A tecnologia é aplicada com foco no ganho prático da operação, não apenas pela novidade.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">A Launch desenvolve chatbots e atendimento com IA?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Desenvolvemos chatbots e fluxos de atendimento com IA para qualificar contatos, responder dúvidas recorrentes e encaminhar cada conversa de forma mais organizada. Quando necessário, o atendimento continua naturalmente com a equipe responsável.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Desenvolvemos chatbots e fluxos de atendimento com IA para qualificar contatos, responder dúvidas recorrentes e encaminhar cada conversa de forma mais organizada. Quando necessário, o atendimento continua naturalmente com a equipe responsável.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Vocês desenvolvem landing pages e dashboards personalizados?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. Criamos landing pages para apresentar uma oferta com clareza e dashboards personalizados para transformar dados da operação em painéis de gestão úteis. Cada entrega é adaptada à identidade, ao público e às decisões que a empresa precisa tomar.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Sim. Criamos landing pages para apresentar uma oferta com clareza e dashboards personalizados para transformar dados da operação em painéis de gestão úteis. Cada entrega é adaptada à identidade, ao público e às decisões que a empresa precisa tomar.</p></div>
           </details>
-          <details class="faq-item border-b border-base-300" name="faq">
+          <details data-reveal class="faq-item border-b border-base-300" name="faq">
             <summary class="flex cursor-pointer items-center justify-between gap-4 px-3 py-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Posso solicitar uma solução que não aparece entre os serviços do site?<span class="faq-sinal grid size-8 shrink-0 place-items-center rounded-full border border-base-300"><i data-lucide="plus" class="size-4"></i></span></summary>
-            <p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Pode. Os serviços apresentados mostram caminhos frequentes, mas a Launch também desenvolve software para empresas com necessidades específicas, como orçamentos digitais personalizados e sistemas para automatizar processos empresariais. Conte o que você precisa resolver para avaliarmos a melhor solução.</p>
+            <div class="faq-conteudo"><p class="max-w-[37rem] px-3 pb-6 text-base-content/75">Pode. Os serviços apresentados mostram caminhos frequentes, mas a Launch também desenvolve software para empresas com necessidades específicas, como orçamentos digitais personalizados e sistemas para automatizar processos empresariais. Conte o que você precisa resolver para avaliarmos a melhor solução.</p></div>
           </details>
         </div>
       </div>
