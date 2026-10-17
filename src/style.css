@@ -271,32 +271,23 @@
     width: min(30rem, calc(100% - 2rem));
   }
 
-  /* ---------- Hero: manchas vermelhas que derivam devagar atrás das partículas ---------- */
-  .hero-fundo::before {
-    content: "";
-    position: absolute;
+  /* ---------- Hero + Serviços: um fundo só, com as manchas fortes do banner ----------
+     As manchas que derivam e as partículas do hero ficam na camada grudada do .fundo-unico
+     (mesmo componente das outras seções escuras) e seguem do banner até o fim de Serviços. */
+  .fundo-hero::before {
+    display: none; /* no topo da página não há o que esmaecer */
+  }
+  .fundo-hero .fundo-unico-camada::before {
     inset: -25%;
-    z-index: -2;
     background:
       radial-gradient(36% 40% at 18% 26%, rgb(228 24 46 / 0.34), transparent 70%),
       radial-gradient(30% 34% at 80% 66%, rgb(255 64 80 / 0.17), transparent 70%),
       radial-gradient(26% 30% at 62% 10%, rgb(160 8 28 / 0.4), transparent 70%);
-    will-change: transform;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-fundo::before {
+    .fundo-hero .fundo-unico-camada::before {
       animation: hero-deriva 22s ease-in-out infinite alternate;
     }
-  }
-  /* A seção seguinte também é preta: o brilho some num degradê em vez de terminar num corte reto. */
-  .hero-fundo::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 35%;
-    z-index: -1;
-    background: linear-gradient(to bottom, transparent, var(--color-base-100));
-    pointer-events: none;
   }
 
   /* ---------- Símbolo da Launch extrudado em CSS 3D ---------- */

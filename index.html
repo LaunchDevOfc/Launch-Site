@@ -160,9 +160,13 @@
 
   <main id="conteudo" tabindex="-1" class="outline-none">
 
+    <!-- Hero e Serviços dividem um fundo só: as manchas e as partículas do banner ficam numa camada
+         grudada na tela enquanto as duas seções passam (style.css, "Hero + Serviços"). -->
+    <div class="fundo-unico fundo-hero">
+      <div class="fundo-unico-trilho" aria-hidden="true"><div class="fundo-unico-camada"><div id="hero-particulas" class="absolute inset-0"></div></div></div>
+
     <!-- ===================== HERO ===================== -->
-    <section id="inicio" class="hero-fundo relative isolate overflow-hidden" aria-labelledby="hero-titulo">
-      <div id="hero-particulas" class="absolute inset-0 -z-10" aria-hidden="true"></div>
+    <section id="inicio" class="relative isolate overflow-hidden" aria-labelledby="hero-titulo">
 
       <!-- Ocupa a tela inteira na chegada: a primeira impressão é só o header e o hero. -->
       <div class="container-site grid min-h-[100svh] content-center items-center gap-12 pb-20 pt-28 md:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pb-28">
@@ -391,6 +395,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ===================== PROCESSO (seção clara) =====================
          Trilha com as 6 etapas: em coluna no celular; no desktop, horizontal com os cartões
