@@ -1,7 +1,7 @@
-﻿# Launch — site
+# Launch Dev — site
 
-Landing page da Launch: **HTML + Tailwind CSS v4 + DaisyUI 5 + GSAP**, montada com **Vite**.
-Uma página só (`/`), com navegação por âncoras.
+Site da Launch Dev: **HTML + CSS próprio (sobre o Tailwind CSS v4) + Lenis**, montado com **Vite**.
+Uma página só (`/`), com navegação por âncoras. Plano de design (cores, fonte, sequência das seções) em `docs/briefing.md`.
 
 ## Rodar
 
@@ -17,14 +17,14 @@ npm run check:seo  # confere o dist/ (rode depois do build)
 
 | Arquivo / pasta  | O que tem |
 | ---------------- | --------- |
-| `index.html`     | Todo o conteúdo da página. No topo, `window.SITE` guarda WhatsApp, Instagram e LinkedIn. |
-| `src/style.css`  | Cores (temas do DaisyUI) e estilos. O Tailwind gera só as classes usadas no `index.html` e no `src/main.js`. |
-| `src/main.js`    | Comportamento: menu, rolagem suave (Lenis), animações (GSAP), partículas, formulário. |
+| `index.html`     | Todo o conteúdo da página, a logo em SVG (`#marca` e `#logo-escrita`) e os desenhos dos serviços. No topo, `window.SITE` guarda WhatsApp, Instagram e LinkedIn. |
+| `src/style.css`  | Cores (tokens no topo do arquivo) e estilos. Animações de fundo e a decolagem do banner são só CSS. |
+| `src/main.js`    | Comportamento: menu, rolagem suave (Lenis), serviços, animações ao aparecer, FAQ e formulário. |
 | `src/icons.js`   | Ícones. No HTML, `<i data-lucide="nome"></i>` vira o SVG. |
-| `public/`        | Arquivos servidos como estão: imagens, favicon, `robots.txt`, `sitemap.xml`. Use caminho absoluto (`/img/...`). |
+| `public/`        | Arquivos servidos como estão: fonte (`fonts/archivo-var.woff2`, licença OFL), favicon, imagens, `robots.txt`, `sitemap.xml`. Use caminho absoluto (`/img/...`). |
 | `netlify/functions/contato.mjs` | Função que recebe o formulário de contato, aplica as regras de segurança e repassa ao Netlify Forms. |
 | `scripts/molde-formulario.js` | Gera no build o molde do formulário secreto do Netlify Forms (campos e ordem do e-mail). |
-| `docs/`          | Briefing do site e design system. |
+| `docs/`          | Briefing do site (`briefing.md`). |
 | `design/`        | Originais da marca e das ilustrações. Não vão para o site. |
 
 ## SEO

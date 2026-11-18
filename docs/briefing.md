@@ -1,23 +1,21 @@
-# Briefing: Launch (software house)
+# Briefing: Launch Dev (software house)
 
 ## 1. O que já existe
-
-Fonte: o site React da Launch (`Projeto Empresa/launch-react`, branch `site-finalizado-v5`).
-Todo o texto desta página vem de lá, já aprovado. Nada foi inventado: sem depoimentos,
-sem nota do Google, sem números de clientes.
 
 - **Quem é:** uma software house pequena que desenvolve software sob medida para empresas
   que precisam transformar uma operação real em uma solução que funciona.
 - **Para quem:** donos e gestores de pequenas e médias empresas que ainda tocam a operação
   em planilhas, controles soltos e tarefas manuais.
-- **Trabalho principal da página:** começar uma conversa. O caminho principal é o formulário
-  de orçamento (Netlify Forms, com aviso por e-mail); o WhatsApp entra quando houver número.
+- **Trabalho principal da página:** começar uma conversa. Caminho principal: o formulário
+  (função `/api/contato` + Netlify Forms, ver README); WhatsApp como atalho.
 - **Serviços (6):** Landing Pages, Sistemas Personalizados, Automação Inteligente,
   Dashboards e Gestão, Atendimento com IA, Orçamentos Digitais Personalizados.
 - **Processo (6 etapas reais, em ordem):** Primeira conversa → Discussão interna e desenho →
   Alinhamento e contrato → Desenvolvimento → Testes com o cliente → Entrega final e suporte.
-- **Identidade:** preto, branco e o vermelho Launch `#D2001C`. Símbolo em SVG (`favicon.svg`)
-  e wordmark `img/logo-escrita.webp`. Fontes da marca: Space Grotesk e Inter.
+- **Logo:** símbolo (seta + duas aletas = foguete) e a escrita LAUNCH DEV em letras largas com
+  cantos chanfrados. A escrita foi vetorizada (`<symbol id="logo-escrita">` no `index.html`),
+  então letras e símbolo trocam de cor com a paleta.
+- Nada inventado: sem depoimentos, sem nota do Google, sem números de clientes.
 
 ### Contatos
 
@@ -25,87 +23,62 @@ sem nota do Google, sem números de clientes.
 - Instagram: https://www.instagram.com/launch_ofc/
 - LinkedIn: https://www.linkedin.com/in/launch-labs/
 
-### Falta (o build avisa)
+## 2. Reestruturação (17/11/2026, duas rodadas)
 
-- Domínio definitivo: `https://launch.net.br/` (canonical, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml`).
-- Aviso de novos contatos por e-mail: configurado no painel do Netlify (veja o README).
+**Rodada 1:** "reestruture o site POR COMPLETO": cores que não agradavam, visual "muito redondinho e meio
+infantil", quer profissional e único ("não quero visual repetitivo como outras empresas de TI").
 
-## 2. Consulta à skill ui-ux-pro-max
+**Rodada 2 (retorno dele):** amou o estilo, a fonte e as pontas chanfradas. Pediu: banner com a logo
+grande "como a que já tinha antes", o universo do fundo se mexendo suave, menos poluição, serviços
+melhores com animação suave em todas as imagens e **nenhum quadriculado no site** ("se tem uma coisa que
+odeio é isso"). Das paletas: "não curti muito, mas tá melhor que antes".
 
-`--design-system "custom software development agency B2B"` (salvo em `src/design-system/`).
+### Sequência
 
-- **Aproveitado:** padrão "Hero + Features + CTA" com CTA no hero e no fim; checklist de entrega
-  (contraste 4,5:1, foco visível, toque ≥ 44 px, sem emoji como ícone, `prefers-reduced-motion`).
-- **Descartado:** azul `#2563EB` + laranja, Plus Jakarta Sans e glassmorphism. É a resposta padrão
-  dela para "B2B" e não tem nada da marca. As cores e as fontes vêm da identidade da Launch.
+1. **Banner** (escuro): título + 2 botões; à direita, o símbolo 3D grande decola e fica pairando, com a
+   chama acesa; inclina seguindo o mouse no computador. Fundo: universo em movimento.
+2. **Serviços** (claro): 6 cartões com ilustração animada (Sistemas ocupa 2 colunas) + cartão
+   "Seu caso não está na lista?".
+3. **O que muda** (escuro): 6 viradas, o antes dá lugar ao depois quando aparecem.
+4. **Como trabalhamos** (escuro, mesmo universo): T−5 a T−0; a linha acende e o símbolo do T−0 decola.
+5. **Quem somos** (claro): texto + 3 princípios; o símbolo enche de cor e decola.
+6. **Dúvidas** (claro): FAQ padrão.
+7. **Contato** (escuro): canais + formulário.
 
-## 3. Plano de design (skill frontend-design)
+### Linguagem visual
 
-### Cores
+- **Cantos chanfrados (45°), nunca arredondados**, tirados das letras da logo.
+- **Archivo** (variável, hospedada no site): títulos largos (wdth 116–120, peso 780), texto normal.
+  Fontes de reserva com a mesma largura ("Archivo Reserva" e "Archivo Reserva Larga") evitam que a página
+  pule quando a fonte chega.
+- **Sem quadriculado em lugar nenhum.** Seções claras com fundo liso.
+- **Universo** nas seções escuras: 3 camadas de estrelas descendo em velocidades diferentes, nebulosas
+  que derivam e um cometa de vez em quando (banner). Tudo em CSS, só `transform`/`opacity`, pausado fora da tela.
+- **Ilustrações dos serviços em HTML + CSS** (não imagem): medidas em `cqh`, animações suaves em laço,
+  pausadas fora da tela. Nas cores do tema.
+- Saíram: sino, menu em gota, partículas, fotos geradas, régua/torre do banner, cotas e grades.
 
-| Nome | HEX | Uso |
-|---|---|---|
-| Preto Launch | `#09090B` | fundo das seções escuras |
-| Grafite | `#161618` | superfícies: cards, painel de serviço, formulário |
-| Branco | `#FAFAFA` / `#FFFFFF` | texto nas seções escuras / fundo das seções claras |
-| Vermelho Launch | `#D2001C` | só ação e seleção: CTA, item ativo, foco em fundo claro |
-| Vermelho sinal | `#FF2436` | texto e ícone vermelhos sobre preto (5,2:1) |
-| Névoa | `#E6E6E8` | o cenário "Antes" do comparativo |
+### Paletas em teste (seletor provisório; `?paleta=nome`)
 
-Dois temas DaisyUI: `launch` (escuro, padrão da página) e `launch-claro` (Processo e FAQ),
-trocados com `data-theme` na própria seção. Assim os componentes seguem o tema sem CSS duplicado.
-
-### Tipografia
-
-- **Space Grotesk 700** nos títulos, com espaçamento justo (-0,04em) e entrelinha curta.
-- **Inter 400/500/600** no texto, 17 px / 1,6.
-- A JetBrains Mono do site React saiu: só servia a rótulos pequenos em monoespaçada.
-
-### Layout
-
-Página escura (tema `launch`), com Processo, Quem somos e FAQ claros (`launch-claro`, via `data-theme`).
-O banner usa os componentes dos sites do kit; o resto segue a versão escura aprovada.
-
-```
-[header fixo preto: símbolo · Serviços Processo Quem somos Contato · (Vamos conversar) · sino]
-[BANNER ........ manchas vermelhas + partículas · slogan "Toda ideia precisa de um Launch" ·
-                 2 botões em pílula · 3 selos com ícone | símbolo 3D que segue o mouse]
-[SERVIÇOS ...... lista de 6 (abas) | painel: imagem, texto, CTA]
-[PROCESSO claro  6 cards brancos flutuando, ícone no círculo vermelho, em serpentina com setas;
-                 "Ver detalhes" abre o diálogo · card "Tudo começa com uma conversa."]
-[RESULTADOS .... texto + CTA | comparador antes/depois]
-[QUEM SOMOS ..... "o lançamento": o título "Do rascunho ao lançamento." se compila de caracteres
-                 de código; o símbolo da Launch sai da esquerda embaixo, faz um S ao lado do texto
-                 e termina no alto à direita apontando para cima, crescendo conforme sobe;
-                 tudo pela rolagem (no desktop a seção fica fixa durante o voo)]
-[FAQ claro ..... título fixo | 9 perguntas, uma aberta por vez]
-[CONTATO ....... promessa + 3 princípios | formulário]
-[rodapé]                                  [menu social flutuante: + que abre WhatsApp, Instagram e LinkedIn]
-```
+Cometa (padrão: azul-noite + ciano-gelo + menta), Ignição (laranja suave + âmbar), Jade (verde + lima),
+Ouro (champanhe + cobre), Coral (coral + damasco sobre petróleo). Todas com contraste conferido: texto de apoio
+6:1 ou mais, botões 5,7:1 ou mais. Quando ele escolher: copiar os tokens da escolhida para o `:root`, apagar
+os blocos e o seletor marcados PROVISÓRIO (index.html, style.css, main.js) e refazer favicon,
+apple-touch e og-image na cor nova.
 
 ### Princípios
 
-1. **A peça memorável é o símbolo da Launch em 3D no hero.** É a única sequência de abertura;
-   o resto da página revela com discrição.
-2. **Vermelho é ação.** Nenhum título tem palavra pintada de vermelho.
-3. **Numeração só onde há sequência:** as 6 etapas do processo. FAQ e "Quem somos" sem 01/02/03.
-4. **Sem enfeite de template:** sem rótulo em caixa alta acima dos títulos, sem "→" nos botões,
-   sem animação em loop.
+1. **A peça memorável é o símbolo 3D decolando no banner.** O lançamento se repete, pequeno, no T−0 e no Quem somos.
+2. **Numeração só onde há sequência:** as etapas (T−5 a T−0).
+3. **Sem enfeite de template:** sem rótulo em caixa alta, sem "→" em botão, sem quadriculado.
+4. **Movimento suave:** só `transform` e `opacity`; com movimento reduzido, tudo aparece pronto.
 
-### Revisão contra o "genérico" (o que mudou em relação ao site React)
+### Medições (17/11/2026, build local)
 
-- *Fundo quase preto com um único acento forte* é um padrão de página gerada. Aqui o preto e o
-  vermelho são a marca, então ficam; para não cair no clichê, o vermelho saiu dos títulos e das
-  bordas, as seções claras quebram o preto, e a força visual está no símbolo 3D, não em brilhos.
-- **Removidos:** rótulos em caixa alta acima dos títulos ("SOFTWARE HOUSE", "NA PRÁTICA"...),
-  "→" nos botões, numeração do FAQ e dos pontos do "Quem somos", a malha quadriculada atrás
-  do hero, a flutuação contínua da logo e dos cards, a luz que varria a imagem do "Quem somos".
-- **Mantido do site React:** o sino do cabeçalho com o selo "1" e o convite "Vamos conversar sobre seu projeto?";
-  o menu social flutuante (gooey) com WhatsApp, Instagram e LinkedIn, no lugar do botão de WhatsApp do kit;
-  o banner ganhou os componentes dos sites do kit (manchas, partículas, pílulas, selos, card flutuante)
-  e os cards do processo trocaram o ícone pelo número da etapa num círculo vermelho.
+Lighthouse celular 100/100/100/100 (LCP 1,5 s, CLS 0); computador 100 em tudo.
+Rolagem com CPU 4× mais lenta: 1,4% dos quadros acima de 34 ms (mediana 11 ms).
 
-## 4. Publicação
+## 3. Publicação
 
 Publicado no Netlify (`netlify.toml`). O formulário usa o Netlify Forms: em outra hospedagem
 a página funciona, mas o formulário não envia. Detalhes no README.
