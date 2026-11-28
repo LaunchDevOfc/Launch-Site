@@ -8,3 +8,9 @@
 # leva o nome secreto do formulário de propósito: o Netlify Forms precisa dele para registrar o formulário.
 [build.environment]
   SECRETS_SCAN_OMIT_PATHS = "dist/formularios/"
+
+# llms.txt (resumo do site para assistentes de IA) tem acentos: servir como texto UTF-8.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

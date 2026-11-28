@@ -4,9 +4,12 @@
 // O navegador nunca envia direto ao Netlify Forms: o formulário registrado lá tem um nome secreto
 // (variável CONTATO_FORM_NAME no painel da Netlify, fora do repositório), então só esta função
 // consegue enviar. Assim ninguém pula as regras abaixo, que rodam no servidor:
-// - campos obrigatórios, formato e tamanho conferidos de novo (a validação do navegador dá para burlar)
+// - campos obrigatórios, formato e tamanho conferidos de novo (a validação do navegador dá para burlar).
+//   Desde 27/11/2026 só nome, e-mail e mensagem são obrigatórios; empresa e assunto são opcionais, e
+//   telefone e tamanho da equipe saíram do formulário (continuam aceitos, vazios, para o Netlify Forms
+//   seguir com os mesmos campos e a mesma notificação).
 // - campo-armadilha "bot-field" preenchido: responde OK e descarta
-// - o mesmo e-mail ou o mesmo telefone só envia de novo 3 minutos depois do último envio.
+// - o mesmo e-mail (ou o mesmo telefone, se vier) só envia de novo 3 minutos depois do último envio.
 //   A trava fica no Netlify Blobs, guardando só um hash do e-mail e do telefone.
 
 import { createHash } from 'node:crypto';
@@ -50,10 +53,8 @@ export default async (req, context) => {
   if (!valido(dados)) return responder(400, 'invalido');
 
   const trava = getStore({ name: 'trava-formulario-contato', consistency: 'strong' });
-  const chaves = [
-    hash('email', dados.email.trim().toLowerCase()),
-    hash('telefone', normalizarTelefone(dados.phone)),
-  ];
+  const chaves = [hash('email', dados.email.trim().toLowerCase())];
+  if (normalizarTelefone(dados.phone)) chaves.push(hash('telefone', normalizarTelefone(dados.phone)));
   const agora = Date.now();
   const reservadas = [];
   for (const chave of chaves) {
@@ -100,10 +101,11 @@ function responder(status, erro) {
 
 function valido(dados) {
   if (CAMPOS.some((campo) => dados[campo].length > LIMITES[campo])) return false;
+  // Telefone é opcional: vazio passa; preenchido, precisa ter de 8 a 15 dígitos.
   const digitos = normalizarTelefone(dados.phone);
-  return Boolean(dados.name.trim() && dados.company.trim() && dados.subjectId.trim() && dados.subject.trim())
+  return Boolean(dados.name.trim())
     && EMAIL_VALIDO.test(dados.email.trim())
-    && digitos.length >= 8 && digitos.length <= 15
+    && (digitos.length === 0 || (digitos.length >= 8 && digitos.length <= 15))
     && dados.message.trim().length >= 10;
 }
 

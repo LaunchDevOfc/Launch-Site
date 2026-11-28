@@ -11,12 +11,13 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "puppeteer-core": "^24.43.1",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.0"
   },
-  "description": "Site da Launch Dev em HTML + CSS (Tailwind v4) + Lenis, com Vite",
+  "description": "Site da Launch Dev em HTML + CSS + Three.js (mundo 3D no espaço), com Vite",
   "dependencies": {
     "@netlify/blobs": "^11.1.4",
-    "lenis": "^1.3.26"
+    "three": "0.186.0"
   }
 }

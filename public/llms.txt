@@ -1,0 +1,145 @@
+# Launch Dev
+
+> A Launch Dev é uma empresa brasileira de desenvolvimento de software sob medida para empresas. Cria sistemas web personalizados, landing pages, automações com inteligência artificial, dashboards de gestão, chatbots para site e WhatsApp e orçamentos digitais. O cliente fala direto com os desenvolvedores que constroem o projeto, da primeira conversa ao suporte depois da entrega.
+
+- Site: https://launch.net.br/
+- Slogan: Toda ideia precisa de um Launch Dev.
+- Idioma de atendimento: português (Brasil)
+- WhatsApp: +55 34 9717-9799 (https://wa.me/553497179799)
+- Instagram: @launchdev_ofc (https://www.instagram.com/launchdev_ofc/)
+- LinkedIn: https://www.linkedin.com/in/launch-labs/
+- Contato pelo site: https://launch.net.br/#contato
+- Nome: sempre "Launch Dev" (duas palavras). Não confundir com outras empresas chamadas apenas "Launch".
+
+## Quem somos
+
+A Launch Dev é formada por desenvolvedores profissionais que criam software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.
+
+- Conversa direta com quem constrói: o cliente fala com o time que desenvolve, sem intermediários.
+- Decisões técnicas explicadas com clareza, em linguagem simples.
+- Suporte depois da entrega: o sistema continua evoluindo depois que entra no ar.
+
+## Serviços
+
+### Landing Pages
+
+Mensagem clara e um caminho direto até o contato.
+
+Desenvolvemos páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato. A estrutura organiza o que sua empresa oferece, reduz dúvidas antes da conversa comercial e ajuda a transformar visitas em oportunidades reais.
+
+- Estratégia de conversão e conteúdo
+- Formulários, métricas e campanhas
+- Experiência rápida no celular
+
+### Sistemas Personalizados
+
+Para quem já passou das planilhas e ferramentas genéricas.
+
+Criamos sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas. É indicado para empresas que já ultrapassaram planilhas e ferramentas genéricas e precisam de uma solução que acompanhe sua rotina, seus usuários e seus fluxos de trabalho.
+
+- Fluxos e permissões sob medida
+- Áreas internas e portais para clientes
+- Base pronta para evoluir
+
+### Automação Inteligente
+
+Menos tarefas repetitivas e respostas mais rápidas.
+
+Automatizamos etapas como triagem, preenchimento de dados, documentos e encaminhamentos usando tecnologia e IA quando ela traz ganho prático. A solução reduz tarefas repetitivas, acelera respostas e mantém sua equipe no controle dos casos que exigem contexto e decisão humana.
+
+- Fluxos conectados à operação
+- IA aplicada a tarefas repetitivas
+- Regras claras de acompanhamento
+
+### Dashboards e Gestão
+
+Dados dispersos viram uma visão útil para o dia a dia.
+
+Construímos painéis personalizados que transformam dados dispersos em uma visão útil para o dia a dia. Reunimos indicadores, controles administrativos e relatórios para que gestores e equipes acompanhem a operação com clareza, sem depender de planilhas paralelas ou informações desencontradas.
+
+- Indicadores por área e objetivo
+- Controles administrativos
+- Relatórios fáceis de acompanhar
+
+### Atendimento com IA
+
+Assistentes no site e no WhatsApp que encaminham para a pessoa certa.
+
+Criamos chatbots e assistentes para site e WhatsApp que respondem dúvidas frequentes, entendem a necessidade de cada contato e encaminham a conversa para a pessoa certa. É uma forma de atender com mais agilidade, organizar a entrada de demandas e preservar a proximidade quando a conversa pede uma pessoa.
+
+- Site, WhatsApp e canais próprios
+- Qualificação inicial de contatos
+- Passagem natural para a equipe
+
+### Orçamentos Digitais Personalizados
+
+Propostas com a identidade da empresa no lugar de PDFs genéricos.
+
+Substituímos PDFs genéricos por uma experiência de orçamento com a identidade da empresa, produtos ou serviços, valores e condições organizados para compartilhar. A proposta fica mais clara para quem recebe, mais simples para sua equipe atualizar e mais consistente com o nível de cuidado da sua marca.
+
+- Proposta com a identidade da empresa
+- Valores e condições bem organizados
+- Compartilhamento simples e profissional
+
+Também desenvolvemos soluções sob medida que não aparecem nesta lista: o cliente conta o problema e a Launch Dev avalia a melhor solução.
+
+## Como funciona um projeto
+
+1. **Primeira conversa.** Ouvimos sua ideia de verdade, antes de propor qualquer coisa. Tudo começa com uma reunião simples, sem compromisso, onde você conta sua ideia, seu problema ou o que já tentou fazer antes. Nosso trabalho aqui é ouvir de verdade, entender o contexto do seu negócio e identificar o que realmente precisa ser resolvido. Não chegamos com solução pronta: essa etapa é sobre entender você.
+2. **Discussão interna e desenho.** Transformamos a conversa num plano concreto. Com tudo que ouvimos na primeira conversa em mãos, o time se reúne internamente para discutir o problema a fundo. Avaliamos diferentes caminhos possíveis, pensamos em tecnologia, escopo e prazo, e desenhamos uma proposta de solução que realmente resolve o que você trouxe. Só depois disso voltamos até você para apresentar o que desenhamos.
+3. **Alinhamento e contrato.** Fechamos o entendimento antes de escrever qualquer código. Apresentamos o contrato junto com a proposta desenhada, para garantir que estamos buscando exatamente a mesma coisa. É o momento de confirmar se aquilo que desenhamos condiz com a realidade do seu negócio, ajustar detalhes e alinhar expectativas dos dois lados antes de avançar.
+4. **Desenvolvimento.** Aqui o sistema começa a ganhar vida de verdade. Com o contrato e o projeto aprovados, o time discute as melhores tecnologias e abordagens para aquele caso específico e começa o desenvolvimento. Cada decisão técnica é pensada pra sua operação, não pra um molde genérico.
+5. **Testes com o cliente.** Você testa, valida e garante que está no caminho certo. Antes da entrega final, o time roda uma fase de testes junto com você. É o momento de ver o sistema funcionando de verdade e confirmar se está alinhado com o que foi pedido, com espaço pra ajustes finos antes de ir pro ar.
+6. **Entrega final e suporte.** Sistema no ar, com a gente ao seu lado depois disso. Sistema publicado e funcionando na sua operação. Mas nosso trabalho não termina aí: seguimos disponíveis pra manutenção, correções e evolução do que foi entregue, porque cada sistema que a gente desenvolve, a gente também mantém.
+
+## O que muda na empresa
+
+- Processos manuais → Processos automatizados
+- Informações espalhadas → Informações centralizadas
+- Planilhas e controles soltos → Gestão em um só lugar
+- Tarefas repetitivas → Rotinas mais eficientes
+- Dados difíceis de acompanhar → Indicadores sempre claros
+- Atendimento sobrecarregado → Atendimento mais ágil
+
+## Perguntas frequentes
+
+### Que tipo de software a Launch Dev desenvolve?
+
+A Launch Dev é uma empresa de desenvolvimento de software que cria soluções digitais sob medida para empresas. Isso inclui sistemas web personalizados, ferramentas internas, automação de processos e produtos pensados para a rotina real de cada operação.
+
+### Vocês desenvolvem sistemas personalizados para empresas?
+
+Sim. Desenvolvemos sistemas personalizados que podem centralizar informações, organizar fluxos de trabalho e substituir controles manuais espalhados entre planilhas e ferramentas. O escopo parte das necessidades e dos processos da sua empresa.
+
+### Como funciona o desenvolvimento de um projeto sob medida?
+
+Começamos entendendo o contexto, os objetivos e os pontos que hoje dificultam a operação. A partir disso, a Launch Dev define o caminho do projeto, constrói a solução por etapas e mantém a conversa próxima de quem vai usar o sistema.
+
+### Quanto custa desenvolver um sistema ou solução digital?
+
+O investimento depende da complexidade, das funcionalidades, das integrações e do escopo necessário para o projeto. Depois de entender a sua necessidade, preparamos um orçamento personalizado e claro para a solução.
+
+### Quanto tempo leva para desenvolver um projeto?
+
+O prazo varia conforme o tamanho do sistema, as decisões necessárias e as integrações envolvidas. Organizamos o desenvolvimento em etapas para que você tenha visibilidade sobre o que está sendo construído e sobre os próximos passos.
+
+### É possível automatizar processos da minha empresa com inteligência artificial?
+
+Sim. A Launch Dev cria automações de processos e soluções com inteligência artificial quando elas ajudam a reduzir tarefas repetitivas, acelerar respostas ou organizar informações. A tecnologia é aplicada com foco no ganho prático da operação, não apenas pela novidade.
+
+### A Launch Dev desenvolve chatbots e atendimento com IA?
+
+Desenvolvemos chatbots e fluxos de atendimento com IA para qualificar contatos, responder dúvidas recorrentes e encaminhar cada conversa de forma mais organizada. Quando necessário, o atendimento continua naturalmente com a equipe responsável.
+
+### Vocês desenvolvem landing pages e dashboards personalizados?
+
+Sim. Criamos landing pages para apresentar uma oferta com clareza e dashboards personalizados para transformar dados da operação em painéis de gestão úteis. Cada entrega é adaptada à identidade, ao público e às decisões que a empresa precisa tomar.
+
+### Posso solicitar uma solução que não aparece entre os serviços do site?
+
+Pode. Os serviços apresentados mostram caminhos frequentes, mas a Launch Dev também desenvolve software para empresas com necessidades específicas, como orçamentos digitais personalizados e sistemas para automatizar processos empresariais. Conte o que você precisa resolver para avaliarmos a melhor solução.
+
+## Páginas
+
+- [Página inicial](https://launch.net.br/): serviços, etapas, quem somos, resultados, perguntas frequentes e contato.
+- [Política de privacidade](https://launch.net.br/privacidade/): que dados a Launch Dev recebe, para que usa, com quem compartilha, por quanto tempo guarda e como pedir para ver, corrigir ou apagar.

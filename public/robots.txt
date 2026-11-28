@@ -1,4 +1,25 @@
+# Buscadores e assistentes de IA podem ler o site inteiro (menos a função do formulário).
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# Assistentes de IA e buscadores que montam respostas: liberados de forma explícita.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
 
 Sitemap: https://launch.net.br/sitemap.xml

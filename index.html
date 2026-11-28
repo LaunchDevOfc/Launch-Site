@@ -13,28 +13,21 @@
     window.SITE = {
       whatsapp: '553497179799', // +55 34 9717-9799
       mensagemWhatsApp: 'Olá! Vim pelo site da Launch Dev e quero conversar sobre um projeto.',
-      instagram: 'https://www.instagram.com/launch_ofc/',
+      instagram: 'https://www.instagram.com/launchdev_ofc/',
       linkedin: 'https://www.linkedin.com/in/launch-labs/'
     };
-    // PROVISÓRIO: paleta em teste (?paleta=cometa|ignicao|jade|ouro|coral, ou o seletor). Sai quando uma for escolhida.
-    (function () {
-      var opcoes = ['cometa', 'ignicao', 'jade', 'ouro', 'coral'];
-      var pedida = new URLSearchParams(location.search).get('paleta');
-      var salva = null;
-      try { salva = localStorage.getItem('launch-paleta-v2'); } catch (e) {}
-      var paleta = opcoes.indexOf(pedida) >= 0 ? pedida : (opcoes.indexOf(salva) >= 0 ? salva : 'cometa');
-      document.documentElement.setAttribute('data-paleta', paleta);
-    })();
-    document.documentElement.classList.add('js-anim');
-    setTimeout(function () { if (!window.__animOk) document.documentElement.classList.remove('js-anim'); }, 2500);
+    // As seções que param na tela ganham altura já no primeiro desenho (nada de pulo nem layout refeito).
+    document.documentElement.classList.add('js', 'js-etapas', 'js-lancamento', 'js-resultados');
   </script>
 
   <!-- EDITAR: SEO. Título com até ~60 caracteres e descrição com até ~155. -->
   <title>Launch Dev | Desenvolvimento de Software Sob Medida</title>
   <meta name="description" content="A Launch Dev desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.">
   <!-- Domínio definitivo: o mesmo do robots.txt e do sitemap.xml -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Launch Dev">
   <link rel="canonical" href="https://launch.net.br/">
-  <meta name="theme-color" content="#0d141a">
+  <meta name="theme-color" content="#010206">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -45,14 +38,25 @@
   <meta property="og:image" content="https://launch.net.br/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logotipo da Launch Dev">
+  <meta property="og:image:alt" content="Logotipo da Launch Dev sobre fundo preto">
+  <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Launch Dev | Desenvolvimento de Software Sob Medida">
+  <meta name="twitter:description" content="Sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais para a sua empresa.">
+  <meta name="twitter:image" content="https://launch.net.br/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Logotipo da Launch Dev sobre fundo preto">
+  <!-- Resumo do site em texto simples para assistentes de IA (ChatGPT, Claude, Perplexity, Gemini). -->
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Launch Dev em texto para assistentes de IA">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-
-  <!-- Archivo (OFL), hospedada no site: uma fonte variável com peso e largura. -->
+  <!-- Fontes hospedadas no site (OFL): Archivo nos títulos, Inter no texto. -->
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Imagem de espera do banner (o primeiro quadro do 3D). No celular ela não é pré-carregada: na rede
+       lenta, disputaria com as fontes e atrasaria o texto do banner. -->
+  <link rel="preload" as="image" href="/img/espaco/poster.webp" type="image/webp" media="(min-width: 1024px)" fetchpriority="high">
 
   <link rel="stylesheet" href="/src/style.css">
 
@@ -64,25 +68,326 @@
         "@type": "Organization",
         "@id": "https://launch.net.br/#organization",
         "name": "Launch Dev",
-        "description": "A Launch Dev desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.",
         "url": "https://launch.net.br/",
-        "logo": "https://launch.net.br/favicon.svg",
-        "sameAs": ["https://www.instagram.com/launch_ofc/", "https://www.linkedin.com/in/launch-labs/"]
+        "description": "A Launch Dev desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.",
+        "slogan": "Toda ideia precisa de um Launch Dev.",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://launch.net.br/#logo",
+          "url": "https://launch.net.br/img/logo-launch-dev.png",
+          "contentUrl": "https://launch.net.br/img/logo-launch-dev.png",
+          "width": 512,
+          "height": 512,
+          "caption": "Launch Dev"
+        },
+        "image": {
+          "@id": "https://launch.net.br/#logo"
+        },
+        "telephone": "+55 34 9717-9799",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "telephone": "+55 34 9717-9799",
+            "url": "https://launch.net.br/#contato",
+            "availableLanguage": [
+              "Portuguese"
+            ],
+            "areaServed": "BR"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/launchdev_ofc/",
+          "https://www.linkedin.com/in/launch-labs/"
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "knowsAbout": [
+          "Desenvolvimento de software sob medida",
+          "Sistemas web personalizados",
+          "Landing pages",
+          "Automação de processos empresariais",
+          "Inteligência artificial aplicada a empresas",
+          "Chatbots e atendimento com IA no WhatsApp",
+          "Dashboards e indicadores de gestão",
+          "Orçamentos digitais"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços da Launch Dev",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-landing-pages"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-sistemas-personalizados"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-automacao-inteligente"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-dashboards-gestao"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-atendimento-ia"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@id": "https://launch.net.br/#servico-orcamentos-digitais"
+              }
+            }
+          ]
+        }
       },
       {
         "@type": "WebSite",
         "@id": "https://launch.net.br/#website",
         "name": "Launch Dev",
-        "inLanguage": "pt-BR",
         "url": "https://launch.net.br/",
-        "publisher": { "@id": "https://launch.net.br/#organization" }
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://launch.net.br/#organization"
+        }
       },
-      { "@type": "Service", "name": "Landing Pages", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato." },
-      { "@type": "Service", "name": "Sistemas Personalizados", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas." },
-      { "@type": "Service", "name": "Automação Inteligente", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Automação de triagem, preenchimento de dados, documentos e encaminhamentos, com IA quando ela traz ganho prático." },
-      { "@type": "Service", "name": "Dashboards e Gestão", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Painéis personalizados que reúnem indicadores, controles administrativos e relatórios da operação." },
-      { "@type": "Service", "name": "Atendimento com IA", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Chatbots e assistentes para site e WhatsApp que respondem, qualificam e encaminham conversas." },
-      { "@type": "Service", "name": "Orçamentos Digitais Personalizados", "provider": { "@id": "https://launch.net.br/#organization" }, "description": "Propostas digitais com a identidade da empresa, valores e condições organizados para compartilhar." }
+      {
+        "@type": "WebPage",
+        "@id": "https://launch.net.br/#webpage",
+        "url": "https://launch.net.br/",
+        "name": "Launch Dev | Desenvolvimento de Software Sob Medida",
+        "description": "A Launch Dev desenvolve software sob medida para empresas: sistemas personalizados, landing pages, automações com IA, dashboards, chatbots e orçamentos digitais.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@id": "https://launch.net.br/#website"
+        },
+        "about": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "publisher": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://launch.net.br/img/og-image.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-landing-pages",
+        "name": "Landing Pages",
+        "serviceType": "Landing Pages",
+        "description": "Desenvolvemos páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato. A estrutura organiza o que sua empresa oferece, reduz dúvidas antes da conversa comercial e ajuda a transformar visitas em oportunidades reais.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-sistemas-personalizados",
+        "name": "Sistemas Personalizados",
+        "serviceType": "Sistemas Personalizados",
+        "description": "Criamos sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas. É indicado para empresas que já ultrapassaram planilhas e ferramentas genéricas e precisam de uma solução que acompanhe sua rotina, seus usuários e seus fluxos de trabalho.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-automacao-inteligente",
+        "name": "Automação Inteligente",
+        "serviceType": "Automação Inteligente",
+        "description": "Automatizamos etapas como triagem, preenchimento de dados, documentos e encaminhamentos usando tecnologia e IA quando ela traz ganho prático. A solução reduz tarefas repetitivas, acelera respostas e mantém sua equipe no controle dos casos que exigem contexto e decisão humana.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-dashboards-gestao",
+        "name": "Dashboards e Gestão",
+        "serviceType": "Dashboards e Gestão",
+        "description": "Construímos painéis personalizados que transformam dados dispersos em uma visão útil para o dia a dia. Reunimos indicadores, controles administrativos e relatórios para que gestores e equipes acompanhem a operação com clareza, sem depender de planilhas paralelas ou informações desencontradas.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-atendimento-ia",
+        "name": "Atendimento com IA",
+        "serviceType": "Atendimento com IA",
+        "description": "Criamos chatbots e assistentes para site e WhatsApp que respondem dúvidas frequentes, entendem a necessidade de cada contato e encaminham a conversa para a pessoa certa. É uma forma de atender com mais agilidade, organizar a entrada de demandas e preservar a proximidade quando a conversa pede uma pessoa.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://launch.net.br/#servico-orcamentos-digitais",
+        "name": "Orçamentos Digitais Personalizados",
+        "serviceType": "Orçamentos Digitais Personalizados",
+        "description": "Substituímos PDFs genéricos por uma experiência de orçamento com a identidade da empresa, produtos ou serviços, valores e condições organizados para compartilhar. A proposta fica mais clara para quem recebe, mais simples para sua equipe atualizar e mais consistente com o nível de cuidado da sua marca.",
+        "url": "https://launch.net.br/#servicos",
+        "provider": {
+          "@id": "https://launch.net.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Empresas"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://launch.net.br/#faq",
+        "url": "https://launch.net.br/#perguntas-frequentes",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@id": "https://launch.net.br/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Que tipo de software a Launch Dev desenvolve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Launch Dev é uma empresa de desenvolvimento de software que cria soluções digitais sob medida para empresas. Isso inclui sistemas web personalizados, ferramentas internas, automação de processos e produtos pensados para a rotina real de cada operação."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês desenvolvem sistemas personalizados para empresas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Desenvolvemos sistemas personalizados que podem centralizar informações, organizar fluxos de trabalho e substituir controles manuais espalhados entre planilhas e ferramentas. O escopo parte das necessidades e dos processos da sua empresa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o desenvolvimento de um projeto sob medida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Começamos entendendo o contexto, os objetivos e os pontos que hoje dificultam a operação. A partir disso, a Launch Dev define o caminho do projeto, constrói a solução por etapas e mantém a conversa próxima de quem vai usar o sistema."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto custa desenvolver um sistema ou solução digital?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O investimento depende da complexidade, das funcionalidades, das integrações e do escopo necessário para o projeto. Depois de entender a sua necessidade, preparamos um orçamento personalizado e claro para a solução."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto tempo leva para desenvolver um projeto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O prazo varia conforme o tamanho do sistema, as decisões necessárias e as integrações envolvidas. Organizamos o desenvolvimento em etapas para que você tenha visibilidade sobre o que está sendo construído e sobre os próximos passos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É possível automatizar processos da minha empresa com inteligência artificial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A Launch Dev cria automações de processos e soluções com inteligência artificial quando elas ajudam a reduzir tarefas repetitivas, acelerar respostas ou organizar informações. A tecnologia é aplicada com foco no ganho prático da operação, não apenas pela novidade."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A Launch Dev desenvolve chatbots e atendimento com IA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desenvolvemos chatbots e fluxos de atendimento com IA para qualificar contatos, responder dúvidas recorrentes e encaminhar cada conversa de forma mais organizada. Quando necessário, o atendimento continua naturalmente com a equipe responsável."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês desenvolvem landing pages e dashboards personalizados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Criamos landing pages para apresentar uma oferta com clareza e dashboards personalizados para transformar dados da operação em painéis de gestão úteis. Cada entrega é adaptada à identidade, ao público e às decisões que a empresa precisa tomar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso solicitar uma solução que não aparece entre os serviços do site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pode. Os serviços apresentados mostram caminhos frequentes, mas a Launch Dev também desenvolve software para empresas com necessidades específicas, como orçamentos digitais personalizados e sistemas para automatizar processos empresariais. Conte o que você precisa resolver para avaliarmos a melhor solução."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -91,9 +396,9 @@
 <body>
   <a href="#conteudo" class="pular">Pular para o conteúdo</a>
 
-  <!-- Marca: o símbolo (mesmo traçado do favicon.svg) e a escrita LAUNCH DEV vetorizada de design/logo-escrita-dev.png.
-       As cores vêm do CSS: --logo-letras e --logo-simbolo. As duas luzes (marca-face, marca-brilho) pintam a face do símbolo 3D. -->
-  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <!-- Símbolo da marca (o mesmo traçado do favicon.svg). Usado no cabeçalho, no rodapé e,
+       extrudado em 3D, como o foguete do "Do rascunho ao lançamento". -->
+  <svg width="0" height="0" class="absoluto" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="marca" viewBox="0 0 1024 1536">
         <g transform="translate(0,1536) scale(0.1,-0.1)">
@@ -102,435 +407,342 @@
           <path d="M5750 6736 l0 -1683 585 -584 c322 -321 606 -610 630 -642 54 -71 97 -161 131 -275 24 -77 27 -111 33 -291 l6 -204 113 108 c263 252 418 490 489 755 16 60 18 175 20 1596 l3 1531 -120 84 c-66 46 -155 108 -198 138 -115 81 -716 497 -802 556 -193 132 -753 507 -817 548 l-73 47 0 -1684z"/>
         </g>
       </symbol>
-      <symbol id="logo-escrita" viewBox="96 166 3030 390">
-        <path style="fill:var(--logo-letras)" d="M1098 469L1092 473L1092 361L1092 249L1120 249L1148 249L1181 276L1215 303L1249 330L1283 357L1295 367L1308 376L1317 383L1326 390L1326 378L1326 366L1326 308L1327 250L1359 249L1391 249L1391 360L1391 472L1360 472L1329 472L1314 460L1299 448L1284 436L1270 425L1253 411L1236 398L1225 390L1215 382L1203 372L1190 363L1173 349L1155 335L1155 335L1154 335L1154 336L1154 337L1154 382L1154 427L1138 439L1123 451L1114 458L1105 465L1098 469ZM297 472L168 472L135 442L103 412L103 331L104 250L137 249L170 249L170 319L170 388L170 389L171 390L180 400L190 409L278 409L366 409L396 440L427 470L427 471L427 472L297 472ZM915 472L832 472L827 467L821 463L797 440L772 418L768 415L765 412L765 330L765 249L798 249L831 249L831 319L831 389L844 400L856 411L915 411L974 411L986 400L998 389L998 319L998 249L1031 249L1063 249L1063 331L1063 413L1055 420L1048 427L1027 446L1006 465L1001 468L997 472L915 472ZM1616 472L1488 472L1478 463L1468 455L1458 447L1449 439L1436 426L1422 414L1422 394L1422 374L1422 339L1423 305L1435 294L1448 283L1458 273L1469 264L1477 256L1486 249L1615 249L1744 249L1744 249L1744 250L1737 257L1730 264L1716 276L1703 289L1692 298L1682 307L1597 307L1511 307L1500 318L1488 329L1488 360L1488 391L1491 393L1494 395L1502 403L1511 411L1597 411L1684 411L1714 441L1744 470L1744 471L1744 472L1616 472ZM1771 471L1770 472L1770 470L1769 468L1769 358L1769 249L1802 249L1835 250L1835 289L1835 329L1919 329L2003 329L2003 289L2003 249L2036 249L2068 249L2068 361L2068 472L2067 472L2067 472L2056 464L2046 457L2041 453L2037 450L2024 440L2011 430L2007 427L2003 424L2003 403L2003 383L1919 383L1835 383L1835 403L1835 424L1804 447L1773 470L1771 471ZM2305 472L2187 472L2187 361L2187 249L2305 249L2424 249L2455 280L2486 312L2486 361L2486 410L2455 441L2424 472L2305 472ZM2691 472L2577 472L2546 442L2516 412L2516 361L2516 311L2547 280L2578 249L2692 249L2807 249L2776 280L2746 310L2674 310L2602 310L2592 320L2582 330L2665 330L2748 330L2748 361L2748 391L2665 391L2582 391L2582 392L2582 393L2592 402L2602 411L2674 411L2747 411L2776 442L2806 472L2691 472ZM2970 472L2940 472L2937 466L2933 460L2880 361L2827 262L2823 255L2820 249L2855 249L2890 249L2927 319L2964 388L2970 388L2976 388L3013 318L3051 249L3085 249L3120 249L3114 261L3108 273L3054 372L3001 472L2970 472ZM2324 411L2397 411L2409 399L2421 387L2421 361L2421 335L2409 322L2397 310L2324 310L2252 310L2252 361L2252 411L2324 411Z"/>
-        <use href="#marca" width="1024" height="1536" style="fill:var(--logo-simbolo)" transform="translate(401.5 83.1) scale(0.3778)"/>
-      </symbol>
-      <linearGradient id="marca-face" x1="0" y1="0" x2="0.85" y2="1">
-        <stop offset="0" style="stop-color:var(--face-1)"/>
-        <stop offset="0.24" style="stop-color:var(--face-2)"/>
-        <stop offset="0.52" style="stop-color:var(--face-3)"/>
-        <stop offset="1" style="stop-color:var(--face-4)"/>
-      </linearGradient>
-      <linearGradient id="marca-brilho" x1="0" y1="0" x2="1" y2="0.6">
-        <stop offset="0" stop-color="#fff" stop-opacity="0.32"/>
-        <stop offset="0.34" stop-color="#fff" stop-opacity="0.06"/>
-        <stop offset="0.62" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
     </defs>
   </svg>
 
-  <!-- ===================== CABEÇALHO ===================== -->
-  <header class="cabecalho" data-header>
-    <div class="limite cabecalho-linha">
-      <a href="#inicio" class="cabecalho-logo" aria-label="Launch Dev, voltar ao início">
-        <svg viewBox="0 0 3030 390" aria-hidden="true" focusable="false"><use href="#logo-escrita" width="3030" height="390"/></svg>
-      </a>
+  <!-- ===================== O ESPAÇO =====================
+       Um mundo 3D só (src/3d/mundo.js), atrás da página inteira: a Terra e a Lua (mapas da NASA), o
+       satélite, a sonda que é a carga, a trajetória das Etapas, a plataforma com o foguete e os
+       asteroides. A rolagem conduz a câmera. Enquanto o 3D não chega (ou sem WebGL), fica a imagem de
+       espera: o primeiro quadro do próprio 3D (public/img/espaco/poster*.webp). -->
+  <div class="ceu-reserva" aria-hidden="true"></div>
+  <canvas class="mundo" data-mundo aria-hidden="true"></canvas>
+  <div class="veu" aria-hidden="true" data-veu></div>
 
-      <nav aria-label="Principal" class="cabecalho-nav">
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topo" data-header>
+    <div class="limite topo-linha">
+      <a href="#inicio" class="topo-marca" aria-label="Launch Dev, voltar ao início">
+        <svg class="topo-simbolo" viewBox="200 238 624 993" aria-hidden="true" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
+        <span class="topo-nome" aria-hidden="true">Launch Dev</span>
+      </a>
+      <nav aria-label="Principal" class="topo-nav">
         <ul>
           <li><a class="nav-link" href="#servicos">Serviços</a></li>
-          <li><a class="nav-link" href="#processo">Como trabalhamos</a></li>
+          <li><a class="nav-link" href="#etapas">Etapas</a></li>
           <li><a class="nav-link" href="#sobre">Quem somos</a></li>
+          <li><a class="nav-link" href="#resultados">Resultados</a></li>
           <li><a class="nav-link" href="#perguntas-frequentes">Dúvidas</a></li>
         </ul>
       </nav>
-
-      <div class="cabecalho-acoes">
-        <a href="#contato" data-assunto="falar-projeto" class="botao botao-pequeno cabecalho-cta">Solicitar orçamento</a>
+      <div class="topo-acoes">
+        <a href="#contato" data-assunto="falar-projeto" class="botao botao-marca botao-pequeno topo-cta"><span class="botao-texto">Solicitar orçamento</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
         <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-menu-botao>
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
       </div>
     </div>
-
     <div id="menu-mobile" class="menu-mobile" hidden>
       <nav aria-label="Menu" class="limite">
         <ul>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#processo">Como trabalhamos</a></li>
+          <li><a href="#etapas">Etapas</a></li>
           <li><a href="#sobre">Quem somos</a></li>
+          <li><a href="#resultados">Resultados</a></li>
           <li><a href="#perguntas-frequentes">Dúvidas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
-        <div class="menu-mobile-acoes">
-          <a href="#contato" data-assunto="falar-projeto" class="botao">Solicitar orçamento</a>
-          <a href="#contato" data-whatsapp class="botao botao-superficie"><i data-lucide="whatsapp"></i>Conversar no WhatsApp</a>
-        </div>
+        <a href="#contato" data-assunto="falar-projeto" class="botao botao-marca"><span class="botao-texto">Solicitar orçamento</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
 
-    <!-- ===================== BANNER =====================
-         O símbolo da Launch grande, em 3D (13 camadas empilhadas), decola de baixo com a chama acesa
-         e fica pairando; no computador ele inclina seguindo o mouse. Atrás, o universo: três camadas
-         de estrelas descendo em velocidades diferentes (como quem sobe), duas nebulosas e um cometa
-         de vez em quando. Tudo em CSS (transform e opacity); só a inclinação usa JS. -->
-    <section id="inicio" class="secao escura banner" aria-labelledby="banner-titulo">
-      <div class="ceu ceu-forte" aria-hidden="true">
-        <span class="ceu-estrelas"></span><span class="ceu-estrelas ceu-estrelas-2"></span><span class="ceu-estrelas ceu-estrelas-3"></span>
-        <span class="ceu-nebulosa"></span><span class="ceu-nebulosa ceu-nebulosa-2"></span>
-        <span class="ceu-cometa"></span>
-      </div>
-
-      <div class="limite banner-grade">
-        <div class="banner-texto">
-          <h1 id="banner-titulo" class="titulo-banner">Toda ideia precisa de um Launch.</h1>
-          <p class="banner-apoio">Desenvolvemos software sob medida para empresas: sistemas, automações, painéis e páginas que organizam a operação e acompanham o crescimento do negócio.</p>
-          <div class="banner-botoes">
-            <a href="#contato" data-assunto="falar-projeto" class="botao botao-grande">Solicitar orçamento</a>
-            <a href="#contato" data-whatsapp class="botao botao-grande botao-superficie"><i data-lucide="whatsapp"></i>Conversar no WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="banner-logo" aria-hidden="true" data-hero-palco>
-          <span class="logo-halo" data-hero-halo></span>
-          <div class="logo-voo">
-            <div class="logo-flutua">
-              <div class="logo-cena" data-hero-cena>
-                <div class="logo-solido">
-                  <span class="logo-pluma"></span>
-                  <svg viewBox="0 0 1024 1536" class="logo-bloom" focusable="false" data-hero-bloom><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-3px);color:color-mix(in oklab,var(--marca-3d) 64%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-6px);color:color-mix(in oklab,var(--marca-3d) 60%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-9px);color:color-mix(in oklab,var(--marca-3d) 56%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-12px);color:color-mix(in oklab,var(--marca-3d) 52%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-15px);color:color-mix(in oklab,var(--marca-3d) 48%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-18px);color:color-mix(in oklab,var(--marca-3d) 44%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-21px);color:color-mix(in oklab,var(--marca-3d) 40%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-24px);color:color-mix(in oklab,var(--marca-3d) 36%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-27px);color:color-mix(in oklab,var(--marca-3d) 32%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-30px);color:color-mix(in oklab,var(--marca-3d) 28%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-33px);color:color-mix(in oklab,var(--marca-3d) 24%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-36px);color:color-mix(in oklab,var(--marca-3d) 20%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" style="transform:translateZ(-39px);color:color-mix(in oklab,var(--marca-3d) 16%,#000)" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-                  <svg viewBox="0 0 1024 1536" class="logo-face" focusable="false">
-                    <use href="#marca" width="1024" height="1536" fill="url(#marca-face)"/>
-                    <use href="#marca" width="1024" height="1536" fill="url(#marca-brilho)"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
+    <!-- ===================== BANNER: em órbita, sobre a borda do planeta ===================== -->
+    <section id="inicio" class="secao heroi" aria-labelledby="heroi-titulo" data-capitulo="inicio">
+      <div class="limite heroi-conteudo">
+        <h1 id="heroi-titulo" class="titulo-heroi">Toda ideia precisa de um Launch&nbsp;Dev.</h1>
+        <p class="heroi-apoio">A Launch Dev desenvolve software sob medida para empresas: sistemas personalizados e soluções digitais que organizam processos e acompanham o crescimento do negócio.</p>
+        <div class="heroi-botoes">
+          <a href="#contato" data-assunto="falar-projeto" class="botao botao-marca botao-grande"><span class="botao-texto">Solicitar orçamento</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+          <a href="#servicos" class="botao botao-contorno botao-grande"><span class="botao-texto">Ver serviços</span></a>
         </div>
       </div>
-    </section>
-
-    <!-- ===================== SERVIÇOS =====================
-         Seis cartões com uma ilustração animada cada (HTML + CSS, animando só transform e opacity;
-         param fora da tela). Sistemas ocupa duas colunas; o último cartão chama para casos fora da lista. -->
-    <section id="servicos" class="secao clara" aria-labelledby="servicos-titulo">
       <div class="limite">
-        <div class="cabeca-secao">
-          <h2 id="servicos-titulo" class="titulo-secao">Seis formas de tornar o seu negócio mais simples de operar.</h2>
-          <p class="cabeca-apoio">Cada projeto parte da rotina da sua empresa, não de um pacote pronto.</p>
-        </div>
-
-        <div class="servicos">
-          <article class="servico servico-largo">
-            <div class="ilustra il-sistemas" aria-hidden="true" data-ilustra>
-              <div class="ui-janela il-app">
-                <div class="il-lateral">
-                  <span class="il-logo"></span>
-                  <i></i><i class="ativo"></i><i></i><i></i><i></i>
-                </div>
-                <div class="il-principal">
-                  <div class="il-barra"><b></b><i></i><span></span></div>
-                  <div class="il-tabela">
-                    <span class="il-destaque"></span>
-                    <div class="il-cab"></div>
-                    <div class="il-reg" style="--i:0"><b style="--w:62%"></b><i></i><i class="largo"></i><span class="il-chip"></span></div>
-                    <div class="il-reg" style="--i:1"><b style="--w:48%"></b><i></i><i class="largo"></i><span class="il-chip"></span></div>
-                    <div class="il-reg" style="--i:2"><b style="--w:70%"></b><i></i><i class="largo"></i><span class="il-chip"></span></div>
-                    <div class="il-reg" style="--i:3"><b style="--w:54%"></b><i></i><i class="largo"></i><span class="il-chip"></span></div>
-                    <div class="il-reg" style="--i:4"><b style="--w:40%"></b><i></i><i class="largo"></i><span class="il-chip"></span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="ui-janela il-ficha">
-                <span class="il-ficha-foto"></span><b></b><i></i><i></i><i class="curto"></i><span class="il-ficha-botao"></span>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Sistemas Personalizados</h3>
-              <p class="servico-texto">Sistemas web que substituem planilhas e controles manuais, com fluxos, usuários e permissões do jeito da sua operação.</p>
-              <a href="#contato" data-assunto="sistemas-personalizados" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <article class="servico">
-            <div class="ilustra il-automacao" aria-hidden="true" data-ilustra>
-              <div class="palco">
-                <span class="e il-fio" style="--x:34;--y:49.6;--w:16;--h:.8"></span>
-                <span class="e il-fio" style="--x:80;--y:49.6;--w:14;--h:.8"></span>
-                <span class="e il-fio il-fio-v" style="--x:93.6;--y:17;--w:.8;--h:66"></span>
-                <span class="e il-fio" style="--x:94;--y:16.6;--w:16;--h:.8"></span>
-                <span class="e il-fio" style="--x:94;--y:49.6;--w:16;--h:.8"></span>
-                <span class="e il-fio" style="--x:94;--y:82.6;--w:16;--h:.8"></span>
-                <span class="e il-ia-brilho" style="--x:44;--y:28;--w:42;--h:44"></span>
-                <span class="e ui-janela il-no" style="--x:2;--y:40;--w:32;--h:20"><span class="il-rotulo">Pedido</span></span>
-                <span class="e il-ia" style="--x:50;--y:34;--w:30;--h:32"><span class="il-faisca"></span><span class="il-rotulo">IA</span></span>
-                <span class="e ui-janela il-no il-saida" style="--x:110;--y:8;--w:39;--h:17;--i:0"><span class="il-ok"></span><span class="il-rotulo">Documento</span></span>
-                <span class="e ui-janela il-no il-saida" style="--x:110;--y:41;--w:39;--h:17;--i:1"><span class="il-ok"></span><span class="il-rotulo">Sistema</span></span>
-                <span class="e ui-janela il-no il-saida" style="--x:110;--y:74;--w:39;--h:17;--i:2"><span class="il-ok"></span><span class="il-rotulo">Equipe</span></span>
-                <span class="e il-pac il-pac-1" style="--x:33;--y:48.3;--w:3.4;--h:3.4"></span>
-                <span class="e il-pac il-pac-2" style="--x:93.3;--y:15.3;--w:3.4;--h:3.4"></span>
-                <span class="e il-pac il-pac-3" style="--x:93.3;--y:48.3;--w:3.4;--h:3.4"></span>
-                <span class="e il-pac il-pac-4" style="--x:93.3;--y:81.3;--w:3.4;--h:3.4"></span>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Automação Inteligente</h3>
-              <p class="servico-texto">Triagem, preenchimento de dados, documentos e encaminhamentos automáticos, com IA quando ela traz ganho prático.</p>
-              <a href="#contato" data-assunto="automacao-inteligente" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <article class="servico">
-            <div class="ilustra il-landing" aria-hidden="true" data-ilustra>
-              <div class="palco">
-                <span class="e ui-janela il-navegador" style="--x:4;--y:10;--w:106;--h:86">
-                  <span class="e il-q" style="--x:4;--y:3.4;--w:2.6;--h:2.6"></span><span class="e il-q" style="--x:8;--y:3.4;--w:2.6;--h:2.6"></span><span class="e il-q" style="--x:12;--y:3.4;--w:2.6;--h:2.6"></span>
-                  <span class="e il-b2" style="--x:18;--y:3.2;--w:46;--h:3"></span>
-                  <span class="e il-linha-h" style="--x:0;--y:9.5;--w:106;--h:.35"></span>
-                  <span class="e il-marca" style="--x:6;--y:15;--w:12;--h:3"></span>
-                  <span class="e il-b" style="--x:62;--y:15.6;--w:8;--h:1.8"></span><span class="e il-b" style="--x:73;--y:15.6;--w:8;--h:1.8"></span><span class="e il-b" style="--x:84;--y:15.6;--w:8;--h:1.8"></span>
-                  <span class="e il-t" style="--x:6;--y:25;--w:54;--h:5"></span><span class="e il-t" style="--x:6;--y:32;--w:40;--h:5"></span>
-                  <span class="e il-b" style="--x:6;--y:41.5;--w:48;--h:1.8"></span><span class="e il-b" style="--x:6;--y:45.5;--w:40;--h:1.8"></span>
-                  <span class="e il-marca il-cta" style="--x:6;--y:52;--w:24;--h:7"></span>
-                  <span class="e il-foto" style="--x:66;--y:24;--w:34;--h:36"></span>
-                  <span class="e il-b2" style="--x:6;--y:67;--w:29;--h:12"></span><span class="e il-b2" style="--x:38;--y:67;--w:29;--h:12"></span><span class="e il-b2" style="--x:70;--y:67;--w:30;--h:12"></span>
-                  <span class="e ui-janela il-aviso" style="--x:64;--y:13;--w:38;--h:9"><span class="il-aviso-ponto"></span><span class="il-aviso-texto">Novo contato</span></span>
-                </span>
-                <span class="e ui-janela il-celular" style="--x:116;--y:24;--w:30;--h:72">
-                  <span class="e il-b" style="--x:11;--y:3;--w:8;--h:1.4"></span>
-                  <span class="e il-t" style="--x:4;--y:10;--w:22;--h:3"></span><span class="e il-t" style="--x:4;--y:14.5;--w:15;--h:3"></span>
-                  <span class="e il-b" style="--x:4;--y:20.5;--w:20;--h:1.4"></span>
-                  <span class="e il-marca" style="--x:4;--y:25;--w:14;--h:5"></span>
-                  <span class="e il-foto" style="--x:4;--y:34;--w:22;--h:16"></span>
-                  <span class="e il-b2" style="--x:4;--y:54;--w:22;--h:12"></span>
-                </span>
-                <span class="e il-onda" style="--x:10;--y:62;--w:24;--h:7"></span>
-                <span class="e il-cursor" style="--x:112;--y:84;--w:5;--h:7.5"></span>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Landing Pages</h3>
-              <p class="servico-texto">Páginas para campanhas, produtos e serviços, com mensagem clara, rápidas no celular e um caminho direto até o contato.</p>
-              <a href="#contato" data-assunto="landing-pages" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <article class="servico">
-            <div class="ilustra il-dashboards" aria-hidden="true" data-ilustra>
-              <div class="ui-janela il-painel">
-                <div class="il-kpis">
-                  <div class="il-kpi"><i></i><b></b><span></span></div>
-                  <div class="il-kpi"><i></i><b></b><span></span></div>
-                  <div class="il-kpi"><i></i><b></b><span></span></div>
-                </div>
-                <div class="il-graficos">
-                  <div class="il-barras">
-                    <i style="--a:.42;--b:.62;--d:0s"></i><i style="--a:.6;--b:.4;--d:-.8s"></i><i style="--a:.5;--b:.74;--d:-1.6s"></i><i style="--a:.72;--b:.55;--d:-2.4s"></i>
-                    <i style="--a:.55;--b:.8;--d:-3.2s"></i><i style="--a:.82;--b:.64;--d:-.4s"></i><i style="--a:.7;--b:.9;--d:-1.2s"></i><i class="ultima" style="--a:.88;--b:1;--d:-2s"></i>
-                  </div>
-                  <div class="il-linha-graf">
-                    <svg viewBox="0 0 100 60" preserveAspectRatio="none" focusable="false"><path class="il-area" d="M0 52L18 44L36 47L54 30L72 24L100 8V60H0Z"/><path class="il-traco" d="M0 52L18 44L36 47L54 30L72 24L100 8"/></svg>
-                    <span class="il-ponto"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Dashboards e Gestão</h3>
-              <p class="servico-texto">Indicadores, controles e relatórios da operação reunidos num painel, sem planilhas paralelas.</p>
-              <a href="#contato" data-assunto="dashboards-gestao" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <article class="servico">
-            <div class="ilustra il-atendimento" aria-hidden="true" data-ilustra>
-              <div class="palco">
-                <span class="e ui-janela il-chat" style="--x:4;--y:8;--w:94;--h:96">
-                  <span class="e il-marca il-avatar" style="--x:5;--y:5;--w:8;--h:8"></span>
-                  <span class="e il-t" style="--x:16;--y:6;--w:26;--h:2.6"></span><span class="e il-b" style="--x:16;--y:10.4;--w:16;--h:1.8"></span>
-                  <span class="e il-linha-h" style="--x:0;--y:17;--w:94;--h:.35"></span>
-                  <span class="e il-balao il-b1" style="--x:5;--y:22;--w:56;--h:12"><i style="--w:80%"></i><i style="--w:55%"></i></span>
-                  <span class="e il-balao il-b2 il-eu" style="--x:33;--y:38;--w:56;--h:12"><i style="--w:78%"></i><i style="--w:50%"></i></span>
-                  <span class="e il-digitando" style="--x:5;--y:55;--w:16;--h:7"><i></i><i></i><i></i></span>
-                  <span class="e il-balao il-b3" style="--x:5;--y:55;--w:62;--h:16"><i style="--w:84%"></i><i style="--w:70%"></i><i style="--w:42%"></i></span>
-                  <span class="e il-b2 il-campo" style="--x:5;--y:78;--w:84;--h:8"></span>
-                </span>
-                <span class="e il-fio" style="--x:98;--y:53.6;--w:12;--h:.8"></span>
-                <span class="e il-pac il-pac-h" style="--x:97;--y:52.3;--w:3.4;--h:3.4"></span>
-                <span class="e ui-janela il-equipe" style="--x:110;--y:36;--w:36;--h:36">
-                  <span class="il-pessoa"><i></i><b></b></span>
-                  <span class="il-rotulo">Equipe</span>
-                </span>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Atendimento com IA</h3>
-              <p class="servico-texto">Assistentes no site e no WhatsApp que respondem, qualificam e passam a conversa para a pessoa certa.</p>
-              <a href="#contato" data-assunto="atendimento-ia" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <article class="servico">
-            <div class="ilustra il-orcamento" aria-hidden="true" data-ilustra>
-              <div class="palco">
-                <span class="e ui-janela il-compartilha" style="--x:4;--y:30;--w:32;--h:11;--i:0"><span class="il-marca"></span><i></i></span>
-                <span class="e ui-janela il-compartilha" style="--x:4;--y:46;--w:32;--h:11;--i:1"><span class="il-marca"></span><i></i></span>
-                <span class="e ui-janela il-doc" style="--x:44;--y:6;--w:72;--h:98">
-                  <span class="e il-marca" style="--x:7;--y:7;--w:16;--h:4"></span>
-                  <span class="e il-b" style="--x:7;--y:13;--w:24;--h:1.6"></span>
-                  <span class="e il-t" style="--x:7;--y:21;--w:40;--h:4.5"></span>
-                  <span class="e il-b" style="--x:7;--y:28;--w:28;--h:1.6"></span>
-                  <span class="e il-item" style="--x:7;--y:36;--w:58;--h:6;--i:0"><b style="--w:52%"></b><i></i></span>
-                  <span class="e il-item" style="--x:7;--y:44;--w:58;--h:6;--i:1"><b style="--w:44%"></b><i></i></span>
-                  <span class="e il-item" style="--x:7;--y:52;--w:58;--h:6;--i:2"><b style="--w:58%"></b><i></i></span>
-                  <span class="e il-item" style="--x:7;--y:60;--w:58;--h:6;--i:3"><b style="--w:38%"></b><i></i></span>
-                  <span class="e il-t" style="--x:7;--y:69;--w:58;--h:.5"></span>
-                  <span class="e il-t" style="--x:7;--y:73;--w:14;--h:3"></span>
-                  <span class="e il-marca il-total" style="--x:45;--y:72.5;--w:20;--h:4"></span>
-                  <span class="e il-marca" style="--x:7;--y:82;--w:26;--h:7"></span>
-                </span>
-                <span class="e il-carimbo" style="--x:96;--y:56;--w:38;--h:12">Aprovado</span>
-              </div>
-            </div>
-            <div class="servico-corpo">
-              <h3 class="servico-nome">Orçamentos Digitais</h3>
-              <p class="servico-texto">Propostas com a identidade da sua empresa, valores e condições organizados para compartilhar no lugar de PDFs genéricos.</p>
-              <a href="#contato" data-assunto="orcamentos-digitais" class="servico-link">Falar sobre o projeto</a>
-            </div>
-          </article>
-
-          <div class="servico servico-convite">
-            <p class="convite-titulo">Seu caso não está na lista?</p>
-            <p class="servico-texto">Boa parte do nosso trabalho é sob medida. Conte o que você precisa resolver e a gente avalia o melhor caminho.</p>
-            <a href="#contato" data-assunto="nao-sei" class="botao">Contar meu caso</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== O QUE MUDA =====================
-         Seis viradas: o "antes" aparece primeiro e dá lugar ao "depois", uma de cada vez,
-         quando a lista entra na tela (main.js "Ao aparecer"). Sem JS, aparece o depois. -->
-    <!-- O que muda e Como trabalhamos dividem um universo só (sem emenda entre as duas). -->
-    <div class="faixa escura">
-    <div class="ceu" aria-hidden="true"><span class="ceu-estrelas"></span><span class="ceu-estrelas ceu-estrelas-2"></span><span class="ceu-estrelas ceu-estrelas-3"></span><span class="ceu-nebulosa ceu-nebulosa-processo"></span><span class="ceu-nebulosa ceu-nebulosa-2 ceu-nebulosa-baixa"></span></div>
-    <section id="transformacao" class="secao escura sem-fundo" aria-labelledby="muda-titulo">
-      <div class="limite">
-        <div class="cabeca-secao">
-          <h2 id="muda-titulo" class="titulo-secao">Menos trabalho manual. Mais controle da operação.</h2>
-          <p class="cabeca-apoio">Uma solução feita para a sua rotina transforma esforço repetitivo em processos que trabalham a favor do negócio.</p>
-        </div>
-        <ul class="mudancas" data-ao-aparecer>
-          <li style="--i:0"><span class="mud-antes"><span class="sr-only">Antes: </span>Processos manuais</span><span class="mud-depois"><span class="sr-only">Depois: </span>Processos automatizados</span></li>
-          <li style="--i:1"><span class="mud-antes"><span class="sr-only">Antes: </span>Informações espalhadas</span><span class="mud-depois"><span class="sr-only">Depois: </span>Informações centralizadas</span></li>
-          <li style="--i:2"><span class="mud-antes"><span class="sr-only">Antes: </span>Planilhas e controles soltos</span><span class="mud-depois"><span class="sr-only">Depois: </span>Gestão em um só lugar</span></li>
-          <li style="--i:3"><span class="mud-antes"><span class="sr-only">Antes: </span>Tarefas repetitivas</span><span class="mud-depois"><span class="sr-only">Depois: </span>Rotinas mais eficientes</span></li>
-          <li style="--i:4"><span class="mud-antes"><span class="sr-only">Antes: </span>Dados difíceis de acompanhar</span><span class="mud-depois"><span class="sr-only">Depois: </span>Indicadores sempre claros</span></li>
-          <li style="--i:5"><span class="mud-antes"><span class="sr-only">Antes: </span>Atendimento sobrecarregado</span><span class="mud-depois"><span class="sr-only">Depois: </span>Atendimento mais ágil</span></li>
+        <ul class="heroi-pontos" role="list">
+          <li><strong>Solução pensada para o negócio</strong><span>A tecnologia parte do problema real.</span></li>
+          <li><strong>Contato direto durante o projeto</strong><span>Decisões explicadas com clareza.</span></li>
+          <li><strong>Da ideia à entrega</strong><span>Estratégia, construção e evolução.</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- ===================== COMO TRABALHAMOS: contagem regressiva =====================
-         As 6 etapas reais, de T−5 a T−0. Quando a trilha entra na tela, a linha acende de etapa em
-         etapa e, no T−0, o símbolo decola (main.js "Ao aparecer" + style.css). -->
-    <section id="processo" class="secao escura sem-fundo secao-colada" aria-labelledby="processo-titulo">
+    <!-- ===================== SERVIÇOS =====================
+         Como no site no ar: no computador, índice à esquerda e painel com a ilustração à direita (uma apresentação
+         automática passa pelos seis, uma vez); no celular, acordeão. Ao fundo, o campo de asteroides.
+         Ilustrações em SVG no próprio HTML (geradas em 27/11/2026, classes .il-* no style.css): seguem a cor da marca. -->
+    <section id="servicos" class="secao" aria-labelledby="servicos-titulo" data-capitulo="servicos">
       <div class="limite">
-        <div class="cabeca-secao">
-          <h2 id="processo-titulo" class="titulo-secao">Do primeiro contato ao lançamento.</h2>
-          <p class="cabeca-apoio">Seis etapas em contagem regressiva. No T−0, o seu projeto entra no ar.</p>
+        <div class="secao-cabeca">
+          <h2 id="servicos-titulo" class="titulo-secao">Seis formas de tornar o seu negócio mais simples de operar.</h2>
+          <p class="secao-apoio">Cada projeto parte da rotina da sua empresa, não de um pacote pronto.</p>
         </div>
-
-        <ol class="contagem" data-ao-aparecer>
-          <li class="passo" style="--i:0">
-            <span class="passo-t" aria-hidden="true">T−5</span><span class="passo-no" aria-hidden="true"></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 1: </span>Primeira conversa</h3>
-            <p class="passo-texto">Ouvimos sua ideia de verdade, antes de propor qualquer coisa.</p>
-          </li>
-          <li class="passo" style="--i:1">
-            <span class="passo-t" aria-hidden="true">T−4</span><span class="passo-no" aria-hidden="true"></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 2: </span>Discussão interna e desenho</h3>
-            <p class="passo-texto">O time transforma a conversa num plano concreto.</p>
-          </li>
-          <li class="passo" style="--i:2">
-            <span class="passo-t" aria-hidden="true">T−3</span><span class="passo-no" aria-hidden="true"></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 3: </span>Alinhamento e contrato</h3>
-            <p class="passo-texto">Fechamos o entendimento antes de escrever qualquer código.</p>
-          </li>
-          <li class="passo" style="--i:3">
-            <span class="passo-t" aria-hidden="true">T−2</span><span class="passo-no" aria-hidden="true"></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 4: </span>Desenvolvimento</h3>
-            <p class="passo-texto">O sistema ganha vida, com atualizações ao longo do caminho.</p>
-          </li>
-          <li class="passo" style="--i:4">
-            <span class="passo-t" aria-hidden="true">T−1</span><span class="passo-no" aria-hidden="true"></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 5: </span>Testes com você</h3>
-            <p class="passo-texto">Você testa e valida antes da entrega.</p>
-          </li>
-          <li class="passo passo-final" style="--i:5">
-            <span class="passo-t" aria-hidden="true">T−0</span>
-            <span class="passo-no" aria-hidden="true"><span class="passo-chama"></span><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span>
-            <h3 class="passo-titulo"><span class="sr-only">Etapa 6: </span>Entrega e suporte</h3>
-            <p class="passo-texto">Sistema no ar, com a gente ao seu lado depois disso.</p>
-          </li>
-        </ol>
-
-        <div class="chamada">
-          <div>
-            <p class="chamada-titulo">Tudo começa com uma conversa.</p>
-            <p class="chamada-texto">Uma reunião simples, sem compromisso, para você contar sua ideia ou o problema que quer resolver.</p>
+        <div class="servicos" data-servicos>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-landing-pages" aria-expanded="true" aria-controls="painel-landing-pages" data-servico="landing-pages">
+                <span class="servico-nome">Landing Pages</span>
+                <span class="servico-resumo">Mensagem clara e um caminho direto até o contato</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-landing-pages" role="region" aria-labelledby="servico-landing-pages" data-aberto>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de uma página comercial na tela de um notebook" focusable="false"><circle class="il-estrela" cx="0" cy="266" r="1.3"/><circle class="il-estrela" cx="63" cy="513" r="1.5"/><circle class="il-estrela" cx="724" cy="279" r="1.6"/><circle class="il-estrela" cx="394" cy="130" r="1.9"/><circle class="il-estrela" cx="197" cy="227" r="1.7"/><circle class="il-estrela" cx="1157" cy="228" r="0.9"/><circle class="il-estrela" cx="305" cy="438" r="1.7"/><circle class="il-estrela" cx="776" cy="285" r="1.2"/><circle class="il-estrela" cx="431" cy="475" r="0.8"/><circle class="il-estrela" cx="270" cy="343" r="1.9"/><circle class="il-estrela" cx="19" cy="229" r="2.2"/><circle class="il-estrela" cx="731" cy="58" r="1.8"/><circle class="il-estrela" cx="1343" cy="191" r="2.2"/><circle class="il-estrela" cx="26" cy="428" r="2.1"/><circle class="il-estrela" cx="1329" cy="171" r="1.1"/><circle class="il-estrela" cx="1119" cy="565" r="2.0"/><circle class="il-estrela" cx="1400" cy="477" r="1.5"/><circle class="il-estrela" cx="357" cy="367" r="0.8"/><circle class="il-estrela" cx="1333" cy="496" r="1.4"/><circle class="il-estrela" cx="1224" cy="1" r="1.9"/><circle class="il-estrela" cx="1332" cy="328" r="1.9"/><circle class="il-estrela" cx="713" cy="508" r="1.5"/><g class="il-entra" style="--i:0"><polygon class="il-tela" points="172,58 950,58 950,516 928,538 150,538 150,80"/><rect class="il-divisa" x="152" y="104" width="796" height="2"/><rect class="il-marca" x="184" y="76" width="12" height="12" transform="rotate(45 190 82)"/><rect class="il-bloco" x="216" y="72" width="250" height="20" rx="2"/><rect class="il-linha" x="700" y="78" width="50" height="8" rx="2"/><rect class="il-linha" x="768" y="78" width="50" height="8" rx="2"/><rect class="il-linha" x="836" y="78" width="70" height="8" rx="2"/></g><g class="il-entra" style="--i:1"><rect class="il-linha-forte" x="200" y="150" width="400" height="28" rx="2"/><rect class="il-linha-forte" x="200" y="192" width="310" height="28" rx="2"/></g><g class="il-entra" style="--i:2"><rect class="il-linha" x="200" y="244" width="360" height="10" rx="2"/><rect class="il-linha" x="200" y="264" width="300" height="10" rx="2"/></g><g class="il-entra" style="--i:2"><polygon class="il-bloco" points="656,140 910,140 910,336 894,352 640,352 640,156"/><circle class="il-marca-suave" cx="775" cy="246" r="62"/><circle class="il-contorno-marca" cx="775" cy="246" r="62"/><ellipse class="il-traco" cx="775" cy="246" rx="112" ry="26" transform="rotate(-14 775 246)"/><circle class="il-marca" cx="878" cy="220" r="7"/></g><g class="il-entra" style="--i:3"><polygon class="il-marca" points="212,300 410,300 410,340 398,352 200,352 200,312"/><rect class="il-sobre-marca" x="226" y="321" width="120" height="10" rx="2"/></g><g class="il-entra" style="--i:4"><polygon class="il-bloco" points="212,388 416,388 416,494 404,506 200,506 200,400"/><rect class="il-marca" x="222" y="410" width="14" height="14"/><rect class="il-linha-forte" x="222" y="446" width="140" height="10" rx="2"/><rect class="il-linha" x="222" y="466" width="110" height="8" rx="2"/></g><g class="il-entra" style="--i:5"><polygon class="il-bloco" points="459,388 663,388 663,494 651,506 447,506 447,400"/><rect class="il-marca" x="469" y="410" width="14" height="14"/><rect class="il-linha-forte" x="469" y="446" width="140" height="10" rx="2"/><rect class="il-linha" x="469" y="466" width="110" height="8" rx="2"/></g><g class="il-entra" style="--i:6"><polygon class="il-bloco" points="706,388 910,388 910,494 898,506 694,506 694,400"/><rect class="il-marca" x="716" y="410" width="14" height="14"/><rect class="il-linha-forte" x="716" y="446" width="140" height="10" rx="2"/><rect class="il-linha" x="716" y="466" width="110" height="8" rx="2"/></g><g class="il-entra" style="--i:7"><polygon class="il-cursor" points="392,334 392,376 402,366 411,385 420,381 411,362 425,362"/></g><g class="il-entra" style="--i:8"><polygon class="il-tela" points="1030,96 1240,96 1240,528 1220,548 1010,548 1010,116"/><rect class="il-bloco-forte" x="1095" y="112" width="60" height="8" rx="4"/><rect class="il-linha-forte" x="1034" y="156" width="170" height="16" rx="2"/><rect class="il-linha-forte" x="1034" y="180" width="130" height="16" rx="2"/><rect class="il-linha" x="1034" y="214" width="175" height="8" rx="2"/><rect class="il-linha" x="1034" y="230" width="150" height="8" rx="2"/><polygon class="il-bloco" points="1044,258 1216,258 1216,368 1206,378 1034,378 1034,268"/><circle class="il-marca-suave" cx="1125" cy="318" r="34"/><rect class="il-linha" x="1034" y="398" width="182" height="8" rx="2"/><rect class="il-linha" x="1034" y="414" width="140" height="8" rx="2"/><polygon class="il-marca" points="1044,470 1216,470 1216,508 1206,518 1034,518 1034,480"/><rect class="il-sobre-marca" x="1062" y="490" width="100" height="9" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Landing Pages</p>
+                <p class="servico-texto">Desenvolvemos páginas para campanhas, produtos e serviços com mensagem clara, boa experiência no celular e um caminho direto até o contato. A estrutura organiza o que sua empresa oferece, reduz dúvidas antes da conversa comercial e ajuda a transformar visitas em oportunidades reais.</p>
+                <ul class="servico-lista" role="list"><li>Estratégia de conversão e conteúdo</li><li>Formulários, métricas e campanhas</li><li>Experiência rápida no celular</li></ul>
+                <a href="#contato" data-assunto="landing-pages" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Landing Pages</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
           </div>
-          <a href="#contato" data-assunto="falar-projeto" class="botao botao-grande">Conversar sobre meu projeto</a>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-sistemas-personalizados" aria-expanded="false" aria-controls="painel-sistemas-personalizados" data-servico="sistemas-personalizados">
+                <span class="servico-nome">Sistemas Personalizados</span>
+                <span class="servico-resumo">Para quem já passou das planilhas e ferramentas genéricas</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-sistemas-personalizados" role="region" aria-labelledby="servico-sistemas-personalizados" inert>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de um sistema de gestão de projetos em um notebook" focusable="false"><circle class="il-estrela" cx="0" cy="15" r="1.4"/><circle class="il-estrela" cx="769" cy="151" r="0.9"/><circle class="il-estrela" cx="115" cy="366" r="1.8"/><circle class="il-estrela" cx="697" cy="489" r="2.3"/><circle class="il-estrela" cx="157" cy="474" r="1.2"/><circle class="il-estrela" cx="256" cy="260" r="1.1"/><circle class="il-estrela" cx="1146" cy="320" r="1.8"/><circle class="il-estrela" cx="1114" cy="326" r="1.4"/><circle class="il-estrela" cx="647" cy="71" r="1.0"/><circle class="il-estrela" cx="56" cy="339" r="1.0"/><circle class="il-estrela" cx="1312" cy="316" r="0.9"/><circle class="il-estrela" cx="128" cy="554" r="1.7"/><circle class="il-estrela" cx="771" cy="237" r="2.1"/><circle class="il-estrela" cx="564" cy="406" r="1.8"/><circle class="il-estrela" cx="870" cy="195" r="2.4"/><circle class="il-estrela" cx="940" cy="314" r="1.4"/><circle class="il-estrela" cx="381" cy="22" r="1.8"/><circle class="il-estrela" cx="1383" cy="279" r="1.3"/><circle class="il-estrela" cx="368" cy="494" r="1.1"/><circle class="il-estrela" cx="905" cy="543" r="1.4"/><circle class="il-estrela" cx="1130" cy="360" r="2.2"/><circle class="il-estrela" cx="473" cy="413" r="1.4"/><g class="il-entra" style="--i:0"><polygon class="il-tela" points="162,44 1260,44 1260,530 1238,552 140,552 140,66"/><rect class="il-divisa" x="330" y="46" width="2" height="504"/><rect class="il-marca" x="170" y="84" width="16" height="16" transform="rotate(45 178 92)"/><rect class="il-linha-forte" x="200" y="86" width="90" height="12" rx="2"/></g><g class="il-entra" style="--i:1"><polygon class="il-marca-suave" points="166,136 314,136 314,168 306,176 158,176 158,144"/><rect class="il-marca" x="172" y="150" width="12" height="12"/><rect class="il-linha-forte" x="196" y="151" width="90" height="10" rx="2"/><rect class="il-linha" x="172" y="196" width="12" height="12"/><rect class="il-linha" x="196" y="197" width="80" height="10" rx="2"/><rect class="il-linha" x="172" y="244" width="12" height="12"/><rect class="il-linha" x="196" y="245" width="80" height="10" rx="2"/><rect class="il-linha" x="172" y="292" width="12" height="12"/><rect class="il-linha" x="196" y="293" width="80" height="10" rx="2"/><rect class="il-linha" x="172" y="340" width="12" height="12"/><rect class="il-linha" x="196" y="341" width="80" height="10" rx="2"/></g><g class="il-entra" style="--i:2"><text class="il-texto" x="370" y="106" font-size="34">Pedidos</text><polygon class="il-bloco" points="910,76 1130,76 1130,106 1120,116 900,116 900,86"/><rect class="il-linha" x="920" y="92" width="110" height="8" rx="2"/><circle class="il-bloco-forte" cx="1196" cy="96" r="20"/></g><g class="il-entra" style="--i:3"><polygon class="il-marca-suave" points="378,134 480,134 480,158 472,166 370,166 370,142"/><rect class="il-marca" x="388" y="146" width="74" height="8" rx="2"/><polygon class="il-bloco" points="500,134 602,134 602,158 594,166 492,166 492,142"/><rect class="il-linha" x="510" y="146" width="74" height="8" rx="2"/><polygon class="il-bloco" points="622,134 724,134 724,158 716,166 614,166 614,142"/><rect class="il-linha" x="632" y="146" width="74" height="8" rx="2"/></g><g class="il-entra" style="--i:4"><polygon class="il-bloco" points="380,188 1220,188 1220,236 1210,246 370,246 370,198"/><circle class="il-bloco-forte" cx="404" cy="217" r="15"/><rect class="il-linha-forte" x="434" y="204" width="170" height="10" rx="2"/><rect class="il-linha" x="434" y="222" width="110" height="8" rx="2"/><rect class="il-linha" x="700" y="213" width="120" height="8" rx="2"/><rect class="il-linha" x="870" y="213" width="90" height="8" rx="2"/><polygon class="il-marca-suave" points="1067,203 1190,203 1190,224 1183,231 1060,231 1060,210"/><rect class="il-marca" x="1078" y="213" width="94" height="8" rx="2"/></g><g class="il-entra" style="--i:5"><polygon class="il-bloco" points="380,258 1220,258 1220,306 1210,316 370,316 370,268"/><rect class="il-marca" x="370" y="268" width="4" height="38"/><circle class="il-bloco-forte" cx="404" cy="287" r="15"/><rect class="il-linha-forte" x="434" y="274" width="210" height="10" rx="2"/><rect class="il-linha" x="434" y="292" width="110" height="8" rx="2"/><rect class="il-linha" x="700" y="283" width="120" height="8" rx="2"/><rect class="il-linha" x="870" y="283" width="90" height="8" rx="2"/><polygon class="il-marca-suave" points="1067,273 1190,273 1190,294 1183,301 1060,301 1060,280"/><rect class="il-marca" x="1078" y="283" width="94" height="8" rx="2"/></g><g class="il-entra" style="--i:6"><polygon class="il-bloco" points="380,328 1220,328 1220,376 1210,386 370,386 370,338"/><circle class="il-bloco-forte" cx="404" cy="357" r="15"/><rect class="il-linha-forte" x="434" y="344" width="150" height="10" rx="2"/><rect class="il-linha" x="434" y="362" width="110" height="8" rx="2"/><rect class="il-linha" x="700" y="353" width="120" height="8" rx="2"/><rect class="il-linha" x="870" y="353" width="90" height="8" rx="2"/><polygon class="il-bloco-forte" points="1067,343 1190,343 1190,364 1183,371 1060,371 1060,350"/><rect class="il-linha-forte" x="1078" y="353" width="94" height="8" rx="2"/></g><g class="il-entra" style="--i:7"><polygon class="il-bloco" points="380,398 1220,398 1220,446 1210,456 370,456 370,408"/><circle class="il-bloco-forte" cx="404" cy="427" r="15"/><rect class="il-linha-forte" x="434" y="414" width="190" height="10" rx="2"/><rect class="il-linha" x="434" y="432" width="110" height="8" rx="2"/><rect class="il-linha" x="700" y="423" width="120" height="8" rx="2"/><rect class="il-linha" x="870" y="423" width="90" height="8" rx="2"/><polygon class="il-contorno" points="1067,413 1190,413 1190,434 1183,441 1060,441 1060,420"/><rect class="il-linha" x="1078" y="423" width="94" height="8" rx="2"/></g><g class="il-entra" style="--i:8"><polygon class="il-bloco" points="380,468 1220,468 1220,516 1210,526 370,526 370,478"/><circle class="il-bloco-forte" cx="404" cy="497" r="15"/><rect class="il-linha-forte" x="434" y="484" width="160" height="10" rx="2"/><rect class="il-linha" x="434" y="502" width="110" height="8" rx="2"/><rect class="il-linha" x="700" y="493" width="120" height="8" rx="2"/><rect class="il-linha" x="870" y="493" width="90" height="8" rx="2"/><polygon class="il-bloco-forte" points="1067,483 1190,483 1190,504 1183,511 1060,511 1060,490"/><rect class="il-linha-forte" x="1078" y="493" width="94" height="8" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Sistemas Personalizados</p>
+                <p class="servico-texto">Criamos sistemas web para substituir controles manuais, centralizar informações e organizar operações específicas. É indicado para empresas que já ultrapassaram planilhas e ferramentas genéricas e precisam de uma solução que acompanhe sua rotina, seus usuários e seus fluxos de trabalho.</p>
+                <ul class="servico-lista" role="list"><li>Fluxos e permissões sob medida</li><li>Áreas internas e portais para clientes</li><li>Base pronta para evoluir</li></ul>
+                <a href="#contato" data-assunto="sistemas-personalizados" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Sistemas Personalizados</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-automacao-inteligente" aria-expanded="false" aria-controls="painel-automacao-inteligente" data-servico="automacao-inteligente">
+                <span class="servico-nome">Automação Inteligente</span>
+                <span class="servico-resumo">Menos tarefas repetitivas e respostas mais rápidas</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-automacao-inteligente" role="region" aria-labelledby="servico-automacao-inteligente" inert>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de inteligência artificial conectada a ferramentas e dados" focusable="false"><circle class="il-estrela" cx="0" cy="517" r="2.3"/><circle class="il-estrela" cx="1358" cy="425" r="1.0"/><circle class="il-estrela" cx="1037" cy="70" r="1.0"/><circle class="il-estrela" cx="817" cy="113" r="1.1"/><circle class="il-estrela" cx="1044" cy="166" r="2.4"/><circle class="il-estrela" cx="838" cy="496" r="1.3"/><circle class="il-estrela" cx="261" cy="282" r="1.5"/><circle class="il-estrela" cx="575" cy="472" r="1.5"/><circle class="il-estrela" cx="431" cy="296" r="1.4"/><circle class="il-estrela" cx="273" cy="234" r="2.3"/><circle class="il-estrela" cx="955" cy="120" r="1.9"/><circle class="il-estrela" cx="1059" cy="140" r="1.0"/><circle class="il-estrela" cx="571" cy="588" r="1.9"/><circle class="il-estrela" cx="725" cy="84" r="1.4"/><circle class="il-estrela" cx="1034" cy="521" r="1.0"/><circle class="il-estrela" cx="965" cy="221" r="2.0"/><circle class="il-estrela" cx="126" cy="88" r="1.4"/><circle class="il-estrela" cx="947" cy="475" r="1.1"/><circle class="il-estrela" cx="410" cy="96" r="0.8"/><circle class="il-estrela" cx="299" cy="382" r="1.2"/><circle class="il-estrela" cx="661" cy="398" r="1.0"/><circle class="il-estrela" cx="1126" cy="301" r="1.2"/><g class="il-entra" style="--i:0"><polygon class="il-tela" points="106,222 340,222 340,358 324,374 90,374 90,238"/><text class="il-texto" x="116" y="270" font-size="30">Formulário</text><rect class="il-linha" x="116" y="294" width="190" height="8" rx="2"/><rect class="il-linha" x="116" y="314" width="150" height="8" rx="2"/><rect class="il-linha" x="116" y="334" width="170" height="8" rx="2"/></g><g class="il-entra" style="--i:1"><path class="il-traco" d="M340 298 C 450 298, 470 298, 580 298"/><path class="il-traco-marca il-desenha" d="M340 298 C 450 298, 470 298, 580 298" pathLength="1" style="--i:1"/></g><g class="il-entra" style="--i:2"><polygon class="il-tela il-borda-marca" points="600,190 820,190 820,386 800,406 580,406 580,210"/><polygon class="il-marca" points="666,226 750,226 750,310 734,326 650,326 650,242"/><text class="il-sobre-marca-texto" x="700" y="293" font-size="46" text-anchor="middle">IA</text><text class="il-texto" x="700" y="374" font-size="30" text-anchor="middle">Triagem</text></g><g class="il-entra" style="--i:3"><path class="il-traco" d="M820 298 C 950 298, 940 117, 1070 117"/><path class="il-traco-marca il-desenha" d="M820 298 C 950 298, 940 117, 1070 117" pathLength="1" style="--i:3"/><circle class="il-marca" cx="1070" cy="117" r="6"/></g><g class="il-entra" style="--i:4"><path class="il-traco" d="M820 298 C 950 298, 940 298, 1070 298"/><path class="il-traco-marca il-desenha" d="M820 298 C 950 298, 940 298, 1070 298" pathLength="1" style="--i:4"/><circle class="il-marca" cx="1070" cy="298" r="6"/></g><g class="il-entra" style="--i:5"><path class="il-traco" d="M820 298 C 950 298, 940 479, 1070 479"/><path class="il-traco-marca il-desenha" d="M820 298 C 950 298, 940 479, 1070 479" pathLength="1" style="--i:5"/><circle class="il-marca" cx="1070" cy="479" r="6"/></g><g class="il-entra" style="--i:5"><polygon class="il-tela" points="1084,58 1320,58 1320,162 1306,176 1070,176 1070,72"/><rect class="il-marca-suave" x="1094" y="90" width="36" height="36"/><path class="il-traco-marca" d="M1103.9 107l5.4 5.4l10.8 -11.700000000000001"/><text class="il-texto" x="1146" y="116" font-size="28">Planilha</text><rect class="il-linha" x="1146" y="136" width="120" height="8" rx="2"/></g><g class="il-entra" style="--i:6"><polygon class="il-tela" points="1084,239 1320,239 1320,343 1306,357 1070,357 1070,253"/><rect class="il-marca-suave" x="1094" y="271" width="36" height="36"/><path class="il-traco-marca" d="M1103.9 288l5.4 5.4l10.8 -11.700000000000001"/><text class="il-texto" x="1146" y="297" font-size="28">Documento</text><rect class="il-linha" x="1146" y="317" width="120" height="8" rx="2"/></g><g class="il-entra" style="--i:7"><polygon class="il-tela" points="1084,420 1320,420 1320,524 1306,538 1070,538 1070,434"/><rect class="il-marca-suave" x="1094" y="452" width="36" height="36"/><path class="il-traco-marca" d="M1103.9 469l5.4 5.4l10.8 -11.700000000000001"/><text class="il-texto" x="1146" y="478" font-size="28">Equipe</text><rect class="il-linha" x="1146" y="498" width="120" height="8" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Automação Inteligente</p>
+                <p class="servico-texto">Automatizamos etapas como triagem, preenchimento de dados, documentos e encaminhamentos usando tecnologia e IA quando ela traz ganho prático. A solução reduz tarefas repetitivas, acelera respostas e mantém sua equipe no controle dos casos que exigem contexto e decisão humana.</p>
+                <ul class="servico-lista" role="list"><li>Fluxos conectados à operação</li><li>IA aplicada a tarefas repetitivas</li><li>Regras claras de acompanhamento</li></ul>
+                <a href="#contato" data-assunto="automacao-inteligente" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Automação Inteligente</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-dashboards-gestao" aria-expanded="false" aria-controls="painel-dashboards-gestao" data-servico="dashboards-gestao">
+                <span class="servico-nome">Dashboards e Gestão</span>
+                <span class="servico-resumo">Dados dispersos viram uma visão útil para o dia a dia</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-dashboards-gestao" role="region" aria-labelledby="servico-dashboards-gestao" inert>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de um painel com gráficos e indicadores de gestão" focusable="false"><circle class="il-estrela" cx="0" cy="234" r="2.4"/><circle class="il-estrela" cx="1127" cy="503" r="2.4"/><circle class="il-estrela" cx="1300" cy="497" r="2.2"/><circle class="il-estrela" cx="451" cy="431" r="1.3"/><circle class="il-estrela" cx="97" cy="249" r="1.1"/><circle class="il-estrela" cx="1005" cy="308" r="1.3"/><circle class="il-estrela" cx="1008" cy="441" r="1.0"/><circle class="il-estrela" cx="221" cy="88" r="1.0"/><circle class="il-estrela" cx="970" cy="360" r="2.0"/><circle class="il-estrela" cx="1135" cy="33" r="2.0"/><circle class="il-estrela" cx="452" cy="149" r="2.0"/><circle class="il-estrela" cx="1324" cy="107" r="1.5"/><circle class="il-estrela" cx="1313" cy="8" r="1.8"/><circle class="il-estrela" cx="1370" cy="77" r="1.3"/><circle class="il-estrela" cx="881" cy="529" r="1.9"/><circle class="il-estrela" cx="1372" cy="535" r="1.2"/><circle class="il-estrela" cx="254" cy="532" r="1.5"/><circle class="il-estrela" cx="822" cy="446" r="1.2"/><circle class="il-estrela" cx="1022" cy="493" r="2.3"/><circle class="il-estrela" cx="1125" cy="165" r="1.6"/><circle class="il-estrela" cx="127" cy="409" r="1.1"/><circle class="il-estrela" cx="112" cy="270" r="1.2"/><g class="il-entra" style="--i:0"><polygon class="il-tela" points="162,44 1260,44 1260,530 1238,552 140,552 140,66"/><text class="il-texto" x="180" y="104" font-size="32">Visão geral</text><polygon class="il-marca-suave" points="1008,78 1100,78 1100,104 1092,112 1000,112 1000,86"/><rect class="il-marca" x="1020" y="91" width="60" height="8" rx="2"/><polygon class="il-bloco" points="1118,78 1220,78 1220,104 1212,112 1110,112 1110,86"/><rect class="il-linha" x="1130" y="91" width="70" height="8" rx="2"/></g><g class="il-entra" style="--i:1"><polygon class="il-bloco" points="192,130 510,130 510,236 498,248 180,248 180,142"/><rect class="il-linha" x="204" y="154" width="110" height="8" rx="2"/><text class="il-texto" x="204" y="216" font-size="48">1.248</text><text class="il-marca-texto" x="486" y="214" font-size="24" text-anchor="end">+12%</text></g><g class="il-entra" style="--i:2"><polygon class="il-bloco" points="547,130 865,130 865,236 853,248 535,248 535,142"/><rect class="il-linha" x="559" y="154" width="110" height="8" rx="2"/><text class="il-texto" x="559" y="216" font-size="48">312</text><text class="il-marca-texto" x="841" y="214" font-size="24" text-anchor="end">+8%</text></g><g class="il-entra" style="--i:3"><polygon class="il-bloco" points="902,130 1220,130 1220,236 1208,248 890,248 890,142"/><rect class="il-linha" x="914" y="154" width="110" height="8" rx="2"/><text class="il-texto" x="914" y="216" font-size="48">94%</text><text class="il-marca-texto" x="1196" y="214" font-size="24" text-anchor="end">+5%</text></g><g class="il-entra" style="--i:4"><polygon class="il-bloco" points="192,270 840,270 840,508 828,520 180,520 180,282"/><rect class="il-linha-forte" x="204" y="294" width="140" height="10" rx="2"/><path class="il-marca-suave" d="M214 470 C 270 455, 300 430, 350 440 S 430 400, 480 410 S 560 360, 610 372 S 700 330, 740 340 S 790 322, 812 318 L812 494 L214 494 Z"/><rect class="il-divisa" x="214" y="494" width="598" height="2"/><path class="il-traco-marca il-desenha" d="M214 470 C 270 455, 300 430, 350 440 S 430 400, 480 410 S 560 360, 610 372 S 700 330, 740 340 S 790 322, 812 318" pathLength="1" style="--i:4"/><circle class="il-marca" cx="812" cy="318" r="8"/><circle class="il-contorno-marca" cx="812" cy="318" r="16"/></g><g class="il-entra" style="--i:5"><polygon class="il-bloco" points="877,270 1220,270 1220,508 1208,520 865,520 865,282"/><circle class="il-anel" cx="980" cy="395" r="72"/><circle class="il-anel-marca" cx="980" cy="395" r="72" pathLength="100" transform="rotate(-90 980 395)"/><text class="il-texto" x="980" y="408" font-size="34" text-anchor="middle">68%</text><rect class="il-marca" x="1084" y="362" width="14" height="14"/><rect class="il-linha-forte" x="1108" y="364" width="80" height="10" rx="2"/><rect class="il-bloco-forte" x="1084" y="402" width="14" height="14"/><rect class="il-linha" x="1108" y="404" width="70" height="10" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Dashboards e Gestão</p>
+                <p class="servico-texto">Construímos painéis personalizados que transformam dados dispersos em uma visão útil para o dia a dia. Reunimos indicadores, controles administrativos e relatórios para que gestores e equipes acompanhem a operação com clareza, sem depender de planilhas paralelas ou informações desencontradas.</p>
+                <ul class="servico-lista" role="list"><li>Indicadores por área e objetivo</li><li>Controles administrativos</li><li>Relatórios fáceis de acompanhar</li></ul>
+                <a href="#contato" data-assunto="dashboards-gestao" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Dashboards e Gestão</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-atendimento-ia" aria-expanded="false" aria-controls="painel-atendimento-ia" data-servico="atendimento-ia">
+                <span class="servico-nome">Atendimento com IA</span>
+                <span class="servico-resumo">Assistentes no site e no WhatsApp que encaminham para a pessoa certa</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-atendimento-ia" role="region" aria-labelledby="servico-atendimento-ia" inert>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de uma interface de conversas com um assistente virtual" focusable="false"><circle class="il-estrela" cx="1" cy="579" r="0.9"/><circle class="il-estrela" cx="432" cy="141" r="1.8"/><circle class="il-estrela" cx="691" cy="584" r="0.8"/><circle class="il-estrela" cx="754" cy="194" r="1.6"/><circle class="il-estrela" cx="58" cy="496" r="2.1"/><circle class="il-estrela" cx="104" cy="340" r="1.5"/><circle class="il-estrela" cx="449" cy="323" r="1.0"/><circle class="il-estrela" cx="559" cy="129" r="1.3"/><circle class="il-estrela" cx="1186" cy="553" r="2.2"/><circle class="il-estrela" cx="921" cy="29" r="1.1"/><circle class="il-estrela" cx="346" cy="236" r="2.3"/><circle class="il-estrela" cx="722" cy="7" r="1.4"/><circle class="il-estrela" cx="742" cy="53" r="1.6"/><circle class="il-estrela" cx="508" cy="55" r="0.9"/><circle class="il-estrela" cx="421" cy="553" r="1.6"/><circle class="il-estrela" cx="1193" cy="284" r="2.2"/><circle class="il-estrela" cx="635" cy="77" r="1.8"/><circle class="il-estrela" cx="448" cy="359" r="1.7"/><circle class="il-estrela" cx="57" cy="492" r="2.1"/><circle class="il-estrela" cx="806" cy="112" r="1.1"/><circle class="il-estrela" cx="1325" cy="441" r="1.4"/><circle class="il-estrela" cx="1272" cy="174" r="1.1"/><g class="il-entra" style="--i:0"><polygon class="il-tela" points="402,36 1020,36 1020,538 998,560 380,560 380,58"/><circle class="il-marca" cx="430" cy="92" r="24"/><rect class="il-sobre-marca" x="424" y="86" width="12" height="12" transform="rotate(45 430 92)"/><text class="il-texto" x="470" y="92" font-size="28">Assistente</text><circle class="il-marca" cx="476" cy="110" r="5"/><rect class="il-linha" x="490" y="106" width="90" height="8" rx="2"/><rect class="il-divisa" x="382" y="136" width="636" height="2"/></g><g class="il-entra" style="--i:1"><polygon class="il-bloco-forte" points="422,162 770,162 770,214 758,226 410,226 410,174"/><text class="il-texto-2" x="432" y="202" font-size="24">Vocês atendem no sábado?</text></g><g class="il-entra" style="--i:2"><polygon class="il-marca" points="572,244 990,244 990,332 978,344 560,344 560,256"/><text class="il-sobre-marca-texto" x="584" y="284" font-size="25">Sim, das 8h às 12h.</text><text class="il-sobre-marca-texto" x="584" y="320" font-size="25">Quer agendar um horário?</text></g><g class="il-entra" style="--i:3"><polygon class="il-contorno-marca" points="594,360 724,360 724,390 714,400 584,400 584,370"/><text class="il-marca-texto" x="654" y="387" font-size="21" text-anchor="middle">Agendar</text><polygon class="il-contorno-marca" points="746,360 990,360 990,390 980,400 736,400 736,370"/><text class="il-marca-texto" x="863" y="387" font-size="21" text-anchor="middle">Falar com a equipe</text></g><g class="il-entra" style="--i:4"><polygon class="il-bloco-forte" points="422,418 740,418 740,462 728,474 410,474 410,430"/><text class="il-texto-2" x="432" y="454" font-size="24">Quero falar com alguém.</text></g><g class="il-entra" style="--i:5"><polygon class="il-bloco" points="550,494 860,494 860,522 850,532 540,532 540,504"/><text class="il-texto-3" x="700" y="520" font-size="20" text-anchor="middle">Conversa passada para a equipe</text></g><g class="il-entra" style="--i:6"><polygon class="il-tela" points="104,150 340,150 340,286 326,300 90,300 90,164"/><rect class="il-marca-suave" x="112" y="172" width="36" height="36"/><path class="il-traco-marca" d="M121.9 189l5.4 5.4l10.8 -11.700000000000001"/><text class="il-texto" x="160" y="198" font-size="24">Novo contato</text><rect class="il-linha" x="112" y="236" width="190" height="8" rx="2"/><rect class="il-linha" x="112" y="256" width="150" height="8" rx="2"/></g><g class="il-entra" style="--i:7"><polygon class="il-tela" points="1074,300 1310,300 1310,436 1296,450 1060,450 1060,314"/><circle class="il-bloco-forte il-recorte" cx="1100" cy="344" r="20"/><circle class="il-bloco-forte il-recorte" cx="1130" cy="344" r="20"/><circle class="il-marca-suave il-recorte" cx="1160" cy="344" r="20"/><text class="il-texto" x="1084" y="404" font-size="24">Equipe</text><rect class="il-linha" x="1084" y="422" width="150" height="8" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Atendimento com IA</p>
+                <p class="servico-texto">Criamos chatbots e assistentes para site e WhatsApp que respondem dúvidas frequentes, entendem a necessidade de cada contato e encaminham a conversa para a pessoa certa. É uma forma de atender com mais agilidade, organizar a entrada de demandas e preservar a proximidade quando a conversa pede uma pessoa.</p>
+                <ul class="servico-lista" role="list"><li>Site, WhatsApp e canais próprios</li><li>Qualificação inicial de contatos</li><li>Passagem natural para a equipe</li></ul>
+                <a href="#contato" data-assunto="atendimento-ia" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Atendimento com IA</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="servico">
+            <h3 class="servico-cabeca">
+              <button type="button" class="servico-botao" id="servico-orcamentos-digitais" aria-expanded="false" aria-controls="painel-orcamentos-digitais" data-servico="orcamentos-digitais">
+                <span class="servico-nome">Orçamentos Digitais Personalizados</span>
+                <span class="servico-resumo">Propostas com a identidade da empresa no lugar de PDFs genéricos</span>
+                <span class="servico-sinal" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="servico-painel" id="painel-orcamentos-digitais" role="region" aria-labelledby="servico-orcamentos-digitais" inert>
+              <div class="servico-imagem">
+                <svg class="ilustra" viewBox="0 0 1400 596" role="img" aria-label="Ilustração de propostas digitais organizadas na tela de um computador" focusable="false"><circle class="il-estrela" cx="1" cy="485" r="1.8"/><circle class="il-estrela" cx="1021" cy="414" r="1.9"/><circle class="il-estrela" cx="213" cy="288" r="1.6"/><circle class="il-estrela" cx="874" cy="414" r="2.1"/><circle class="il-estrela" cx="945" cy="189" r="1.7"/><circle class="il-estrela" cx="686" cy="576" r="1.6"/><circle class="il-estrela" cx="964" cy="285" r="2.4"/><circle class="il-estrela" cx="19" cy="275" r="1.3"/><circle class="il-estrela" cx="970" cy="181" r="1.1"/><circle class="il-estrela" cx="1138" cy="520" r="2.4"/><circle class="il-estrela" cx="1388" cy="40" r="1.7"/><circle class="il-estrela" cx="252" cy="189" r="2.4"/><circle class="il-estrela" cx="541" cy="405" r="1.4"/><circle class="il-estrela" cx="669" cy="329" r="2.1"/><circle class="il-estrela" cx="586" cy="283" r="1.8"/><circle class="il-estrela" cx="1218" cy="190" r="1.2"/><circle class="il-estrela" cx="380" cy="143" r="1.4"/><circle class="il-estrela" cx="11" cy="555" r="1.5"/><circle class="il-estrela" cx="99" cy="93" r="1.8"/><circle class="il-estrela" cx="200" cy="546" r="0.9"/><circle class="il-estrela" cx="856" cy="479" r="1.7"/><circle class="il-estrela" cx="525" cy="63" r="1.0"/><g class="il-entra" style="--i:0"><g class="il-apagado"><polygon class="il-bloco-forte" points="164,140 370,140 370,416 356,430 150,430 150,154"/><text class="il-texto-3" x="260" y="300" font-size="44" text-anchor="middle">PDF</text><rect class="il-linha" x="186" y="340" width="148" height="8" rx="2"/><rect class="il-linha" x="186" y="360" width="120" height="8" rx="2"/><rect class="il-linha" x="186" y="380" width="136" height="8" rx="2"/></g></g><g class="il-entra" style="--i:1"><path class="il-traco" d="M392 285 H 466"/><polygon class="il-traco-ponta" points="466,275 482,285 466,295"/></g><g class="il-entra" style="--i:2"><polygon class="il-tela" points="522,30 940,30 940,544 918,566 500,566 500,52"/><rect class="il-marca" x="532" y="70" width="16" height="16" transform="rotate(45 540 78)"/><rect class="il-linha-forte" x="562" y="72" width="110" height="12" rx="2"/><rect class="il-linha" x="800" y="74" width="110" height="8" rx="2"/><text class="il-texto" x="532" y="148" font-size="40">Proposta</text><rect class="il-linha" x="532" y="170" width="220" height="10" rx="2"/></g><g class="il-entra" style="--i:3"><rect class="il-linha-forte" x="532" y="210" width="200" height="10" rx="2"/><rect class="il-linha" x="532" y="228" width="140" height="8" rx="2"/><text class="il-texto-2" x="908" y="226" font-size="22" text-anchor="end">R$ 1.200</text><rect class="il-divisa" x="532" y="248" width="376" height="2"/></g><g class="il-entra" style="--i:4"><rect class="il-linha-forte" x="532" y="258" width="200" height="10" rx="2"/><rect class="il-linha" x="532" y="276" width="140" height="8" rx="2"/><text class="il-texto-2" x="908" y="274" font-size="22" text-anchor="end">R$ 850</text><rect class="il-divisa" x="532" y="296" width="376" height="2"/></g><g class="il-entra" style="--i:5"><rect class="il-linha-forte" x="532" y="306" width="200" height="10" rx="2"/><rect class="il-linha" x="532" y="324" width="140" height="8" rx="2"/><text class="il-texto-2" x="908" y="322" font-size="22" text-anchor="end">R$ 2.400</text><rect class="il-divisa" x="532" y="344" width="376" height="2"/></g><g class="il-entra" style="--i:6"><rect class="il-linha-forte" x="532" y="354" width="200" height="10" rx="2"/><rect class="il-linha" x="532" y="372" width="140" height="8" rx="2"/><text class="il-texto-2" x="908" y="370" font-size="22" text-anchor="end">R$ 400</text><rect class="il-divisa" x="532" y="392" width="376" height="2"/></g><g class="il-entra" style="--i:7"><text class="il-texto-2" x="532" y="448" font-size="24">Total</text><text class="il-texto" x="908" y="452" font-size="38" text-anchor="end">R$ 4.850</text></g><g class="il-entra" style="--i:8"><polygon class="il-marca" points="544,484 908,484 908,526 896,538 532,538 532,496"/><text class="il-sobre-marca-texto" x="720" y="519" font-size="24" text-anchor="middle">Aprovar proposta</text></g><g class="il-entra" style="--i:9"><polygon class="il-tela" points="1038,150 1250,150 1250,432 1232,450 1020,450 1020,168"/><circle class="il-marca-suave" cx="1135" cy="255" r="46"/><path class="il-traco-marca" d="M1120.6 255l9.600000000000001 9.600000000000001l19.200000000000003 -20.8"/><text class="il-texto" x="1135" y="350" font-size="28" text-anchor="middle">Aprovada</text><rect class="il-linha" x="1065" y="376" width="140" height="8" rx="2"/><rect class="il-linha" x="1085" y="396" width="100" height="8" rx="2"/></g></svg>
+              </div>
+              <div class="servico-corpo">
+                <p class="servico-titulo" aria-hidden="true">Orçamentos Digitais Personalizados</p>
+                <p class="servico-texto">Substituímos PDFs genéricos por uma experiência de orçamento com a identidade da empresa, produtos ou serviços, valores e condições organizados para compartilhar. A proposta fica mais clara para quem recebe, mais simples para sua equipe atualizar e mais consistente com o nível de cuidado da sua marca.</p>
+                <ul class="servico-lista" role="list"><li>Proposta com a identidade da empresa</li><li>Valores e condições bem organizados</li><li>Compartilhamento simples e profissional</li></ul>
+                <a href="#contato" data-assunto="orcamentos-digitais" class="botao botao-marca"><span class="botao-texto">Falar sobre o projeto<span class="sr-only">: Orçamentos Digitais Personalizados</span></span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="servicos-fim">
+          <p><strong>Seu caso não está na lista?</strong> Boa parte do nosso trabalho é sob medida.</p>
+          <a href="#contato" data-assunto="nao-sei" class="botao botao-contorno"><span class="botao-texto">Contar meu caso</span></a>
         </div>
       </div>
     </section>
-    </div>
 
-    <!-- ===================== QUEM SOMOS =====================
-         O símbolo nasce como contorno (o rascunho), enche de cor de baixo para cima e decola um pouco,
-         com a chama acesa, quando aparece na tela. Sem JS ou com movimento reduzido, já aparece pronto. -->
-    <section id="sobre" class="secao clara" aria-labelledby="sobre-titulo">
-      <div class="limite sobre-grade">
-        <div class="sobre-texto">
-          <h2 id="sobre-titulo" class="titulo-secao">Do rascunho ao lançamento.</h2>
-          <p class="sobre-lead">A Launch Dev desenvolve software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
-          <ul class="principios">
-            <li><h3>Solução pensada para o negócio</h3><p>A tecnologia parte do problema real, não de um pacote pronto.</p></li>
-            <li><h3>Conversa direta com quem constrói</h3><p>Decisões técnicas e próximos passos explicados com clareza.</p></li>
-            <li><h3>Suporte depois da entrega</h3><p>O produto continua evoluindo depois que entra no ar.</p></li>
-          </ul>
-        </div>
-
-        <figure class="simbolo-voo" data-ao-aparecer aria-hidden="true">
-          <span class="sv-brilho"></span>
-          <div class="sv-corpo">
-            <span class="sv-chama"></span>
-            <svg class="sv-contorno" viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
-            <svg class="sv-solido" viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
+    <!-- ===================== ETAPAS: a trajetória da carga =====================
+         A seção para na tela e a rolagem leva a sonda (a carga) pela trajetória, de baliza em baliza
+         (uma por etapa); na sexta, ela vai direto para o foguete e encaixa no canal do meio. A linha do
+         tempo embaixo (arco desenhado pelo main.js, "Etapas") acompanha; os pontos levam direto a cada
+         etapa. Sem JS, as 6 etapas aparecem uma embaixo da outra. -->
+    <section id="etapas" class="secao etapas" aria-labelledby="etapas-titulo" data-etapas data-capitulo="etapas">
+      <div class="limite">
+        <h2 id="etapas-titulo" class="titulo-secao etapas-titulo">O que acontece depois que você entra em contato.</h2>
+      </div>
+      <div class="etapas-palco">
+        <div class="limite etapas-grade">
+          <div class="etapas-detalhes">
+            <article class="etapa" data-passo="0" data-ativa>
+              <p class="etapa-numero"><span aria-hidden="true">01</span><span class="sr-only">Etapa 1 de 6</span></p>
+              <h3 class="etapa-titulo">Primeira conversa</h3>
+              <p class="etapa-resumo">Ouvimos sua ideia de verdade, antes de propor qualquer coisa.</p>
+              <p class="etapa-detalhe">Tudo começa com uma reunião simples, sem compromisso, onde você conta sua ideia, seu problema ou o que já tentou fazer antes. Nosso trabalho aqui é ouvir de verdade, entender o contexto do seu negócio e identificar o que realmente precisa ser resolvido. Não chegamos com solução pronta: essa etapa é sobre entender você.</p>
+              <ul class="etapa-itens" role="list"><li>Reunião sem compromisso, focada em entender seu problema</li><li>Levantamento do contexto real do seu negócio</li><li>Base para o time desenhar a solução certa</li></ul>
+            </article>
+            <article class="etapa" data-passo="1">
+              <p class="etapa-numero"><span aria-hidden="true">02</span><span class="sr-only">Etapa 2 de 6</span></p>
+              <h3 class="etapa-titulo">Discussão interna e desenho</h3>
+              <p class="etapa-resumo">Transformamos a conversa num plano concreto.</p>
+              <p class="etapa-detalhe">Com tudo que ouvimos na primeira conversa em mãos, o time se reúne internamente para discutir o problema a fundo. Avaliamos diferentes caminhos possíveis, pensamos em tecnologia, escopo e prazo, e desenhamos uma proposta de solução que realmente resolve o que você trouxe. Só depois disso voltamos até você para apresentar o que desenhamos.</p>
+              <ul class="etapa-itens" role="list"><li>Time discute o problema em profundidade</li><li>Solução desenhada com base no que foi ouvido</li><li>Proposta apresentada de volta ao cliente</li></ul>
+            </article>
+            <article class="etapa" data-passo="2">
+              <p class="etapa-numero"><span aria-hidden="true">03</span><span class="sr-only">Etapa 3 de 6</span></p>
+              <h3 class="etapa-titulo">Alinhamento e contrato</h3>
+              <p class="etapa-resumo">Fechamos o entendimento antes de escrever qualquer código.</p>
+              <p class="etapa-detalhe">Apresentamos o contrato junto com a proposta desenhada, para garantir que estamos buscando exatamente a mesma coisa. É o momento de confirmar se aquilo que desenhamos condiz com a realidade do seu negócio, ajustar detalhes e alinhar expectativas dos dois lados antes de avançar.</p>
+              <ul class="etapa-itens" role="list"><li>Contrato apresentado junto com a proposta</li><li>Verificação se a solução condiz com a realidade do cliente</li><li>Ajustes finos antes do início do desenvolvimento</li></ul>
+            </article>
+            <article class="etapa" data-passo="3">
+              <p class="etapa-numero"><span aria-hidden="true">04</span><span class="sr-only">Etapa 4 de 6</span></p>
+              <h3 class="etapa-titulo">Desenvolvimento</h3>
+              <p class="etapa-resumo">Aqui o sistema começa a ganhar vida de verdade.</p>
+              <p class="etapa-detalhe">Com o contrato e o projeto aprovados, o time discute as melhores tecnologias e abordagens para aquele caso específico e começa o desenvolvimento. Cada decisão técnica é pensada pra sua operação, não pra um molde genérico.</p>
+              <ul class="etapa-itens" role="list"><li>Definição das tecnologias e abordagens ideais</li><li>Início efetivo do desenvolvimento</li><li>Atualizações frequentes ao longo do caminho</li></ul>
+            </article>
+            <article class="etapa" data-passo="4">
+              <p class="etapa-numero"><span aria-hidden="true">05</span><span class="sr-only">Etapa 5 de 6</span></p>
+              <h3 class="etapa-titulo">Testes com o cliente</h3>
+              <p class="etapa-resumo">Você testa, valida e garante que está no caminho certo.</p>
+              <p class="etapa-detalhe">Antes da entrega final, o time roda uma fase de testes junto com você. É o momento de ver o sistema funcionando de verdade e confirmar se está alinhado com o que foi pedido, com espaço pra ajustes finos antes de ir pro ar.</p>
+              <ul class="etapa-itens" role="list"><li>Testes conduzidos junto com o cliente</li><li>Validação se o resultado está alinhado ao que foi pedido</li><li>Ajustes finais antes da entrega</li></ul>
+            </article>
+            <article class="etapa" data-passo="5">
+              <p class="etapa-numero"><span aria-hidden="true">06</span><span class="sr-only">Etapa 6 de 6</span></p>
+              <h3 class="etapa-titulo">Entrega final e suporte</h3>
+              <p class="etapa-resumo">Sistema no ar, com a gente ao seu lado depois disso.</p>
+              <p class="etapa-detalhe">Sistema publicado e funcionando na sua operação. Mas nosso trabalho não termina aí: seguimos disponíveis pra manutenção, correções e evolução do que foi entregue, porque cada sistema que a gente desenvolve, a gente também mantém.</p>
+              <ul class="etapa-itens" role="list"><li>Sistema publicado e em produção</li><li>Suporte contínuo depois da entrega</li><li>Manutenção corretiva, evolutiva e preventiva</li></ul>
+            </article>
           </div>
-        </figure>
+        </div>
+        <!-- Linha do tempo: o arco e a sonda são desenhados pelo main.js; os pontos levam até cada etapa. -->
+        <div class="rota" data-rota hidden>
+          <svg class="rota-arco" aria-hidden="true" focusable="false"><path class="rota-base" data-rota-base/><path class="rota-feita" data-rota-feita/></svg>
+          <span class="rota-sonda" aria-hidden="true" data-rota-sonda></span>
+          <ol class="rota-pontos" role="list">
+            <li><button type="button" data-ir-etapa="0"><span class="rota-num" aria-hidden="true">01</span><span class="rota-nome">Primeira conversa</span><span class="sr-only">: ir para a etapa 1</span></button></li>
+            <li><button type="button" data-ir-etapa="1"><span class="rota-num" aria-hidden="true">02</span><span class="rota-nome">Discussão interna e desenho</span><span class="sr-only">: ir para a etapa 2</span></button></li>
+            <li><button type="button" data-ir-etapa="2"><span class="rota-num" aria-hidden="true">03</span><span class="rota-nome">Alinhamento e contrato</span><span class="sr-only">: ir para a etapa 3</span></button></li>
+            <li><button type="button" data-ir-etapa="3"><span class="rota-num" aria-hidden="true">04</span><span class="rota-nome">Desenvolvimento</span><span class="sr-only">: ir para a etapa 4</span></button></li>
+            <li><button type="button" data-ir-etapa="4"><span class="rota-num" aria-hidden="true">05</span><span class="rota-nome">Testes com o cliente</span><span class="sr-only">: ir para a etapa 5</span></button></li>
+            <li><button type="button" data-ir-etapa="5"><span class="rota-num" aria-hidden="true">06</span><span class="rota-nome">Entrega final e suporte</span><span class="sr-only">: ir para a etapa 6</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUEM SOMOS: do rascunho ao lançamento =====================
+         Vem logo depois das Etapas: a sonda que percorreu as seis etapas já chegou ao foguete (o símbolo da
+         Launch Dev) e está encaixada como carga. A seção para na tela e a rolagem conta o lançamento: o braço
+         de serviço sai, as garras abrem, o motor acende e o foguete decola levando a carga. -->
+    <section id="sobre" class="secao lancamento" aria-labelledby="sobre-titulo" data-lancamento data-capitulo="sobre">
+      <div class="lancamento-palco">
+        <div class="limite coluna lancamento-texto">
+          <h2 id="sobre-titulo" class="titulo-secao">Do rascunho ao lançamento.</h2>
+          <p class="sobre-lead">A Launch Dev é formada por desenvolvedores profissionais que criam software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.</p>
+          <ul class="principios" role="list">
+            <li><strong>Conversa direta com quem constrói.</strong><span>Você fala com o time que desenvolve, sem intermediários.</span></li>
+            <li><strong>Decisões técnicas explicadas com clareza.</strong><span>Cada escolha vem com o porquê, em linguagem simples.</span></li>
+            <li><strong>Suporte para o produto continuar evoluindo.</strong><span>O trabalho segue depois que o sistema entra no ar.</span></li>
+          </ul>
+          <a href="#contato" data-assunto="falar-projeto" class="botao botao-contorno"><span class="botao-texto">Falar com quem constrói</span></a>
+        </div>
+        <div class="foguete-reserva" aria-hidden="true"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS: do espalhado ao organizado =====================
+         Depois do lançamento, a câmera viaja até a Lua. A seção para na tela e, a cada trecho da rolagem,
+         uma linha vira de "Hoje" para "Com a Launch Dev" enquanto as pedras soltas entram em órbita em volta
+         da Lua (rolagem.js, "viradas"). Sem JS, a lista aparece já virada. -->
+    <section id="resultados" class="secao resultados" aria-labelledby="resultados-titulo" data-resultados data-capitulo="resultados">
+      <div class="resultados-palco">
+        <div class="limite resultados-grade">
+          <div class="resultados-painel">
+            <h2 id="resultados-titulo" class="titulo-secao">Menos trabalho manual. Mais controle da operação.</h2>
+            <p class="secao-apoio resultados-apoio">Veja o que muda na rotina da sua empresa quando o sistema é feito para ela.</p>
+            <div class="viradas-cabeca" aria-hidden="true"><span>Hoje</span><span>Com a Launch Dev</span></div>
+            <ul class="viradas" role="list">
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Processos manuais</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Processos automatizados</span></li>
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Informações espalhadas</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Informações centralizadas</span></li>
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Planilhas e controles soltos</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Gestão em um só lugar</span></li>
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Tarefas repetitivas</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Rotinas mais eficientes</span></li>
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Dados difíceis de acompanhar</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Indicadores sempre claros</span></li>
+              <li><span class="virada-antes"><span class="sr-only">Hoje: </span>Atendimento sobrecarregado</span><span class="virada-depois"><span class="sr-only">Com a Launch Dev: </span>Atendimento mais ágil</span></li>
+            </ul>
+            <a href="#contato" data-assunto="falar-projeto" class="botao botao-marca"><span class="botao-texto">Quero essa mudança</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===================== DÚVIDAS =====================
          Sem JS, os <details> funcionam sozinhos (name="faq" deixa uma aberta por vez). Com JS,
-         abrir e fechar animam a altura de .faq-conteudo e a lista reserva o espaço da maior
-         resposta, então trocar de pergunta não empurra o resto da página (main.js, "FAQ"). -->
-    <section id="perguntas-frequentes" class="secao clara secao-colada" aria-labelledby="faq-titulo">
+         abrir e fechar animam a altura e a lista reserva o espaço da maior resposta (main.js, "FAQ"). -->
+    <section id="perguntas-frequentes" class="secao" aria-labelledby="faq-titulo" data-capitulo="faq">
       <div class="limite faq-grade">
         <div class="faq-cabeca">
           <h2 id="faq-titulo" class="titulo-secao">Antes de colocar sua ideia em movimento.</h2>
-          <p class="cabeca-apoio">O que costuma surgir nas primeiras conversas. Não achou sua dúvida? <a href="#contato" data-assunto="nao-sei" class="link">Pergunte pelo formulário</a>.</p>
+          <p class="secao-apoio">O que costuma surgir nas primeiras conversas. Não achou sua dúvida? <a href="#contato" data-assunto="nao-sei" class="link">Pergunte pelo formulário</a>.</p>
         </div>
-
         <div class="faq-lista" data-faq>
           <details class="faq-item" name="faq" open>
             <summary>Que tipo de software a Launch Dev desenvolve?<span class="faq-sinal" aria-hidden="true"></span></summary>
@@ -572,159 +784,140 @@
       </div>
     </section>
 
-    <!-- ===================== CONTATO ===================== -->
-    <section id="contato" class="secao escura contato" aria-labelledby="contato-titulo">
-      <div class="ceu" aria-hidden="true"><span class="ceu-estrelas"></span><span class="ceu-estrelas ceu-estrelas-2"></span><span class="ceu-nebulosa ceu-nebulosa-contato"></span></div>
+    <!-- ===================== CONTATO: o nascer do sol sobre o planeta =====================
+         Formulário: envio em src/main.js, pelo WhatsApp (link wa.me com a mensagem pronta) ou por e-mail
+         (função /api/contato, em netlify/functions/contato.mjs). -->
+    <section id="contato" class="secao contato" aria-labelledby="contato-titulo" data-capitulo="contato">
       <div class="limite contato-grade">
         <div class="contato-texto">
-          <h2 id="contato-titulo" class="titulo-secao">Vamos colocar sua ideia no ar?</h2>
-          <p class="cabeca-apoio">Conte o que você precisa pelo formulário ou chame direto num dos canais. A primeira conversa é sem compromisso.</p>
-          <ul class="canais">
-            <li><a href="#contato" data-whatsapp class="canal"><span class="canal-icone"><i data-lucide="whatsapp"></i></span><span><strong>WhatsApp</strong><span>(34) 9717-9799</span></span></a></li>
-            <li><a href="https://www.instagram.com/launch_ofc/" target="_blank" rel="noopener" class="canal"><span class="canal-icone"><i data-lucide="instagram"></i></span><span><strong>Instagram</strong><span>@launch_ofc</span></span></a></li>
-            <li><a href="https://www.linkedin.com/in/launch-labs/" target="_blank" rel="noopener" class="canal"><span class="canal-icone"><i data-lucide="linkedin"></i></span><span><strong>LinkedIn</strong><span>launch-labs</span></span></a></li>
+          <h2 id="contato-titulo" class="titulo-secao">Vamos transformar sua ideia em uma solução que funciona.</h2>
+          <p class="secao-apoio">Conte o que você precisa pelo formulário ou chame direto num dos canais. A primeira conversa é sem compromisso.</p>
+          <ul class="canais" role="list">
+            <li><a href="#contato" data-whatsapp class="canal"><span>WhatsApp</span><span class="canal-dado">(34) 9717-9799</span></a></li>
+            <li><a href="https://www.instagram.com/launchdev_ofc/" target="_blank" rel="noopener" class="canal"><span>Instagram</span><span class="canal-dado">@launchdev_ofc</span></a></li>
+            <li><a href="https://www.linkedin.com/in/launch-labs/" target="_blank" rel="noopener" class="canal"><span>LinkedIn</span><span class="canal-dado">launch-labs</span></a></li>
           </ul>
         </div>
-
-        <!-- Formulário: envio em src/main.js para a função /api/contato (netlify/functions/contato.mjs),
-             que aplica as regras de segurança e repassa ao Netlify Forms. Sem JavaScript, o POST
-             também passa pela função (a resposta aparece sem formatação). -->
-        <div class="formulario-painel">
-          <h3 class="formulario-titulo">Fale com a equipe Launch Dev</h3>
-          <p class="formulario-apoio">Respondemos pelo e-mail ou telefone informado.</p>
-
-          <form method="POST" action="/api/contato" novalidate data-form-contato>
-            <div class="campos-duplos">
-              <div class="campo">
-                <label for="contato-nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input id="contato-nome" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Seu nome" aria-describedby="contato-nome-erro">
-                <small id="contato-nome-erro" class="campo-erro" data-erro hidden></small>
-              </div>
-              <div class="campo">
-                <label for="contato-email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input id="contato-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required placeholder="voce@empresa.com" aria-describedby="contato-email-erro">
-                <small id="contato-email-erro" class="campo-erro" data-erro hidden></small>
-              </div>
-              <div class="campo">
-                <label for="contato-telefone">WhatsApp / Telefone <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input id="contato-telefone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="(00) 00000-0000" aria-describedby="contato-telefone-erro">
-                <small id="contato-telefone-erro" class="campo-erro" data-erro hidden></small>
-              </div>
-              <div class="campo">
-                <label for="contato-empresa">Nome da empresa <span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input id="contato-empresa" name="company" type="text" autocomplete="organization" maxlength="120" required placeholder="Sua empresa" aria-describedby="contato-empresa-erro">
-                <small id="contato-empresa-erro" class="campo-erro" data-erro hidden></small>
-              </div>
-            </div>
-
+        <form class="formulario" method="POST" action="/api/contato" novalidate aria-labelledby="formulario-titulo" data-form-contato>
+          <p id="formulario-titulo" class="formulario-titulo">Fale com a equipe Launch Dev</p>
+          <p class="formulario-apoio">Só o nome e a mensagem são obrigatórios. No fim, escolha se a mensagem vai pelo WhatsApp ou por e-mail.</p>
+          <div class="campos-duplos">
             <div class="campo">
-              <label for="contato-equipe">Tamanho da equipe <span class="opcional">(opcional)</span></label>
-              <select id="contato-equipe" name="teamSize">
-                <option value="">Não informado</option>
-                <option value="1">1 pessoa</option>
-                <option value="2-5">2–5 pessoas</option>
-                <option value="6-10">6–10 pessoas</option>
-                <option value="11-25">11–25 pessoas</option>
-                <option value="26-50">26–50 pessoas</option>
-                <option value="51+">51+ pessoas</option>
-              </select>
+              <label for="contato-nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input id="contato-nome" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Seu nome" aria-describedby="contato-nome-erro">
+              <small id="contato-nome-erro" class="campo-erro" data-erro hidden></small>
             </div>
-
             <div class="campo">
-              <label for="contato-assunto">Assunto / interesse <span class="obrigatorio" aria-hidden="true">*</span></label>
-              <select id="contato-assunto" name="subject" required aria-describedby="contato-assunto-erro">
-                <option value="" disabled selected>Selecione um assunto</option>
-                <option value="falar-projeto">Falar sobre meu projeto</option>
-                <option value="landing-pages">Landing Pages</option>
-                <option value="sistemas-personalizados">Sistemas Personalizados</option>
-                <option value="automacao-inteligente">Automação Inteligente</option>
-                <option value="dashboards-gestao">Dashboards e Gestão</option>
-                <option value="atendimento-ia">Atendimento com IA</option>
-                <option value="orcamentos-digitais">Orçamentos Digitais Personalizados</option>
-                <option value="nao-sei">Ainda não sei qual solução preciso</option>
-              </select>
-              <small id="contato-assunto-erro" class="campo-erro" data-erro hidden></small>
+              <label for="contato-empresa">Empresa <span class="opcional">(opcional)</span></label>
+              <input id="contato-empresa" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Nome da empresa">
             </div>
-
-            <div class="campo">
-              <label for="contato-mensagem">Mensagem <span class="obrigatorio" aria-hidden="true">*</span></label>
-              <div class="campo-texto">
-                <textarea id="contato-mensagem" name="message" maxlength="3000" required placeholder="Conte um pouco sobre sua ideia, necessidade ou desafio atual" aria-describedby="contato-mensagem-erro"></textarea>
-                <span class="contador" aria-hidden="true" data-contador>0 / 3000</span>
-              </div>
-              <small id="contato-mensagem-erro" class="campo-erro" data-erro hidden></small>
+          </div>
+          <div class="campo">
+            <label for="contato-assunto">O que você precisa <span class="opcional">(opcional)</span></label>
+            <select id="contato-assunto" name="subject">
+              <option value="" selected>Escolha um assunto</option>
+              <option value="falar-projeto">Falar sobre meu projeto</option>
+              <option value="landing-pages">Landing Pages</option>
+              <option value="sistemas-personalizados">Sistemas Personalizados</option>
+              <option value="automacao-inteligente">Automação Inteligente</option>
+              <option value="dashboards-gestao">Dashboards e Gestão</option>
+              <option value="atendimento-ia">Atendimento com IA</option>
+              <option value="orcamentos-digitais">Orçamentos Digitais Personalizados</option>
+              <option value="nao-sei">Ainda não sei qual solução preciso</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="contato-mensagem">Mensagem <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <div class="campo-texto">
+              <textarea id="contato-mensagem" name="message" maxlength="3000" required placeholder="Conte um pouco sobre sua ideia, necessidade ou desafio atual" aria-describedby="contato-mensagem-erro"></textarea>
+              <span class="contador" aria-hidden="true" data-contador>0 / 3000</span>
             </div>
-
-            <!-- Armadilha para robôs: se vier preenchida, a função do servidor descarta o envio sem avisar.
-                 Fica com display: none (hidden) para o preenchimento automático do navegador
-                 e dos gerenciadores de senha nunca tocar nela. -->
-            <div hidden>
-              <label>Não preencha este campo <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label>
-            </div>
-
-            <button type="submit" class="botao botao-grande botao-enviar" data-enviar>
-              <span class="girando" aria-hidden="true" hidden data-enviando></span>
-              <span data-enviar-texto>Enviar mensagem</span>
+            <small id="contato-mensagem-erro" class="campo-erro" data-erro hidden></small>
+          </div>
+          <!-- Armadilha para robôs: se vier preenchida, a função do servidor descarta o envio sem avisar. -->
+          <div hidden>
+            <label>Não preencha este campo <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <!-- Dois jeitos de enviar. WhatsApp: abre a conversa com a mensagem já escrita (nada passa pelo site).
+               E-mail: vai para a função /api/contato e chega no e-mail da equipe; só aqui o e-mail é obrigatório. -->
+          <div class="envio">
+            <button type="submit" class="botao botao-marca botao-grande envio-whats" data-canal="whatsapp">
+              <span class="botao-texto">Enviar pelo WhatsApp</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span>
             </button>
-            <p class="status" role="status" aria-live="polite" data-status></p>
-            <p class="formulario-nota">Seus dados serão usados apenas para responder sobre o seu projeto.</p>
-          </form>
-        </div>
+            <div class="campo envio-email">
+              <label for="contato-email">Prefere e-mail? Deixe o seu para a resposta</label>
+              <div class="envio-linha">
+                <input id="contato-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="voce@empresa.com" aria-describedby="contato-email-erro">
+                <button type="submit" class="botao botao-contorno" data-canal="email"><span class="botao-texto" data-enviar-texto>Enviar por e-mail</span></button>
+              </div>
+              <small id="contato-email-erro" class="campo-erro" data-erro hidden></small>
+            </div>
+          </div>
+          <p class="status" role="status" aria-live="polite" data-status></p>
+          <p class="formulario-nota">Usamos seus dados só para responder sobre o seu projeto. <a href="/privacidade/" class="link">Política de privacidade</a></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- ===================== RODAPÉ ===================== -->
-  <footer class="rodape">
-    <div class="limite rodape-grade">
-      <div class="rodape-marca">
-        <a href="#inicio" class="rodape-logo" aria-label="Launch Dev, voltar ao início">
-          <svg viewBox="0 0 3030 390" aria-hidden="true" focusable="false"><use href="#logo-escrita" width="3030" height="390"/></svg>
-        </a>
-        <p>Software sob medida para empresas que querem operar com mais clareza.</p>
-      </div>
-
-      <nav aria-labelledby="rodape-servicos">
-        <h2 id="rodape-servicos" class="rodape-titulo">Serviços</h2>
-        <ul>
-          <li><a href="#servicos">Sistemas Personalizados</a></li>
-          <li><a href="#servicos">Automação Inteligente</a></li>
-          <li><a href="#servicos">Landing Pages</a></li>
-          <li><a href="#servicos">Dashboards e Gestão</a></li>
-          <li><a href="#servicos">Atendimento com IA</a></li>
-          <li><a href="#servicos">Orçamentos Digitais</a></li>
-        </ul>
-      </nav>
-
-      <nav aria-labelledby="rodape-launch">
-        <h2 id="rodape-launch" class="rodape-titulo">Launch Dev</h2>
-        <ul>
-          <li><a href="#transformacao">O que muda</a></li>
-          <li><a href="#processo">Como trabalhamos</a></li>
-          <li><a href="#sobre">Quem somos</a></li>
-          <li><a href="#perguntas-frequentes">Dúvidas</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </nav>
+  <!-- ===================== RODAPÉ =====================
+       Em cima, uma faixa aberta: no fim da rolagem o sol nasce por trás da borda da Terra ali (mundo.js,
+       pose "fim"). Embaixo, a marca, os serviços, a empresa, os canais e as informações legais. -->
+  <footer class="rodape" aria-labelledby="rodape-chamada">
+    <div class="limite rodape-chamada" data-capitulo="rodape">
+      <p id="rodape-chamada" class="rodape-frase">Toda ideia precisa de um Launch&nbsp;Dev.</p>
+      <a href="#contato" data-assunto="falar-projeto" class="botao botao-marca botao-grande"><span class="botao-texto">Solicitar orçamento</span><span class="botao-motor" aria-hidden="true"><span class="botao-foguete"><svg viewBox="200 238 624 993" focusable="false"><use href="#marca" width="1024" height="1536"/></svg></span></span></a>
     </div>
-
-    <div class="limite rodape-base">
-      <p>© <span data-ano>2026</span> Launch Dev. Todos os direitos reservados.</p>
+    <div class="rodape-corpo">
+      <div class="limite rodape-grade">
+        <div class="rodape-marca">
+          <a href="#inicio" class="topo-marca" aria-label="Launch Dev, voltar ao início">
+            <svg class="topo-simbolo" viewBox="200 238 624 993" aria-hidden="true" focusable="false"><use href="#marca" width="1024" height="1536"/></svg>
+            <span class="topo-nome" aria-hidden="true">Launch Dev</span>
+          </a>
+          <p class="rodape-sobre">Software sob medida para empresas, feito por um time de desenvolvedores profissionais. Você fala direto com quem constrói, do primeiro rascunho ao sistema no ar.</p>
+        </div>
+        <nav class="rodape-coluna" aria-labelledby="rodape-servicos">
+          <p id="rodape-servicos" class="rodape-titulo">Serviços</p>
+          <ul role="list">
+            <li><a href="#servicos" data-abrir-servico="landing-pages">Landing Pages</a></li>
+            <li><a href="#servicos" data-abrir-servico="sistemas-personalizados">Sistemas Personalizados</a></li>
+            <li><a href="#servicos" data-abrir-servico="automacao-inteligente">Automação Inteligente</a></li>
+            <li><a href="#servicos" data-abrir-servico="dashboards-gestao">Dashboards e Gestão</a></li>
+            <li><a href="#servicos" data-abrir-servico="atendimento-ia">Atendimento com IA</a></li>
+            <li><a href="#servicos" data-abrir-servico="orcamentos-digitais">Orçamentos Digitais</a></li>
+          </ul>
+        </nav>
+        <nav class="rodape-coluna" aria-labelledby="rodape-empresa">
+          <p id="rodape-empresa" class="rodape-titulo">A Launch Dev</p>
+          <ul role="list">
+            <li><a href="#sobre">Quem somos</a></li>
+            <li><a href="#etapas">Como trabalhamos</a></li>
+            <li><a href="#resultados">O que muda na sua empresa</a></li>
+            <li><a href="#perguntas-frequentes">Dúvidas frequentes</a></li>
+          </ul>
+        </nav>
+        <div class="rodape-coluna">
+          <p class="rodape-titulo" id="rodape-contato">Contato</p>
+          <ul role="list" aria-labelledby="rodape-contato">
+            <li><a href="#contato" data-whatsapp>WhatsApp <span>(34) 9717-9799</span></a></li>
+            <li><a href="https://www.instagram.com/launchdev_ofc/" target="_blank" rel="noopener">Instagram <span>@launchdev_ofc</span></a></li>
+            <li><a href="https://www.linkedin.com/in/launch-labs/" target="_blank" rel="noopener">LinkedIn <span>launch-labs</span></a></li>
+            <li><a href="#contato">Formulário de contato</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="limite rodape-base">
+        <p>© <span data-ano>2026</span> Launch Dev. Todos os direitos reservados.</p>
+        <a href="/privacidade/">Política de privacidade</a>
+      </div>
     </div>
   </footer>
 
-  <!-- WhatsApp fixo no canto (link montado pelo main.js a partir de window.SITE) -->
-  <a href="#contato" data-whatsapp class="whats-fixo" aria-label="Conversar com a Launch Dev no WhatsApp"><i data-lucide="whatsapp"></i></a>
-
-  <!-- PROVISÓRIO: seletor das paletas em teste. Sai quando uma for escolhida. -->
-  <div class="paleta-teste" role="group" aria-label="Paleta de cores em teste">
-    <span class="paleta-teste-rotulo">Paleta em teste</span>
-    <button type="button" data-paleta-opcao="cometa" aria-pressed="false"><i></i>Cometa</button>
-    <button type="button" data-paleta-opcao="ignicao" aria-pressed="false"><i></i>Ignição</button>
-    <button type="button" data-paleta-opcao="jade" aria-pressed="false"><i></i>Jade</button>
-    <button type="button" data-paleta-opcao="ouro" aria-pressed="false"><i></i>Ouro</button>
-    <button type="button" data-paleta-opcao="coral" aria-pressed="false"><i></i>Coral</button>
-  </div>
+  <a href="#contato" data-whatsapp class="whats-fixo" aria-label="Conversar com a Launch Dev no WhatsApp">
+    <span class="whats-rotulo" aria-hidden="true">Conversar no WhatsApp</span>
+    <span class="whats-icone"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></span>
+  </a>
 
   <script type="module" src="/src/main.js"></script>
 </body>
