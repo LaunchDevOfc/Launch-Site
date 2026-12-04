@@ -1,11 +1,11 @@
 # Launch Dev
 
-> A Launch Dev é uma empresa de desenvolvimento de software sob medida de Patrocínio-MG (Minas Gerais), que atende empresas de Patrocínio e região e de todo o Brasil. Cria sites, sistemas web personalizados, landing pages, automações com inteligência artificial, dashboards de gestão, chatbots para site e WhatsApp e orçamentos digitais. O cliente fala direto com os desenvolvedores que constroem o projeto, da primeira conversa ao suporte depois da entrega.
+> A Launch Dev é uma empresa de desenvolvimento de software sob medida de Patrocínio-MG (Minas Gerais), que atende empresas de Patrocínio e região. Cria sites, sistemas web personalizados, landing pages, automações com inteligência artificial, dashboards de gestão, chatbots para site e WhatsApp e orçamentos digitais. O cliente fala direto com os desenvolvedores que constroem o projeto, da primeira conversa ao suporte depois da entrega.
 
 - Site: https://launch.net.br/
 - Slogan: Toda ideia precisa de um Launch Dev.
 - Cidade: Patrocínio-MG (Minas Gerais). Sem loja física: o atendimento é pelo WhatsApp, pelo site e na empresa do cliente.
-- Região atendida: Patrocínio, Patos de Minas, Uberlândia, Araxá, Monte Carmelo, Coromandel, Guimarânia, Serra do Salitre, Iraí de Minas e Cruzeiro da Fortaleza (MG). Também atende empresas de todo o Brasil.
+- Região atendida: Patrocínio, Patos de Minas, Uberlândia, Araxá, Monte Carmelo, Coromandel, Guimarânia, Serra do Salitre, Iraí de Minas e Cruzeiro da Fortaleza (MG).
 - Horário: segunda a sexta, das 8h às 17h; sábado, das 8h às 12h.
 - Idioma de atendimento: português (Brasil)
 - WhatsApp: +55 34 99717-9799 (https://wa.me/5534997179799)
@@ -114,7 +114,7 @@ A Launch Dev é uma empresa de desenvolvimento de software que cria soluções d
 
 ### A Launch Dev atende em Patrocínio-MG e região?
 
-Sim. A Launch Dev é de Patrocínio-MG e atende empresas de Patrocínio e região, como Patos de Minas, Uberlândia, Araxá, Monte Carmelo, Coromandel, Guimarânia, Serra do Salitre, Iraí de Minas e Cruzeiro da Fortaleza. Também atendemos empresas de todo o Brasil, sempre com conversa direta com quem constrói.
+Sim. A Launch Dev é de Patrocínio-MG e atende empresas de Patrocínio e das cidades da região, sempre com conversa direta com quem constrói.
 
 ### Vocês desenvolvem sistemas personalizados para empresas?
 
