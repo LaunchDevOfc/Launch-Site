@@ -16,7 +16,13 @@ assert.equal(ids.length, new Set(ids).size, 'IDs duplicados');
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(match[1]), `Âncora ausente: ${match[1]}`);
 for (const match of html.matchAll(/<img[^>]*\ssrc="\/([^"]+)"/g)) await access(`dist/${match[1]}`);
 const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-assert.equal(graph.filter((item) => item['@type'] === 'Organization').length, 1);
+const tipos = (item) => [].concat(item['@type']);
+assert.equal(graph.filter((item) => tipos(item).includes('Organization')).length, 1);
+// SEO local: a cidade no título, na descrição e nos dados da empresa.
+assert.match(html, /<title>[^<]*Patrocínio-MG[^<]*<\/title>/);
+assert.match(html, /<meta name="description" content="[^"]*Patrocínio-MG/);
+const empresa = graph.find((item) => tipos(item).includes('Organization'));
+assert.equal(empresa.address.addressLocality, 'Patrocínio');
 assert.equal(graph.filter((item) => item['@type'] === 'Service').length, 6);
 assert.equal(graph.filter((item) => item['@type'] === 'WebSite').length, 1);
 const robots = await readFile('dist/robots.txt', 'utf8');

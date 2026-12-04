@@ -629,6 +629,8 @@ html:not(.tem-3d) .foguete-reserva { display: block; position: absolute; right: 
 @media (min-width: 480px) { .envio-linha { flex-direction: row; } }
 .formulario-nota { font-size: 0.8125rem; color: var(--texto-3); max-width: 60ch; }
 .formulario-nota .link { color: var(--texto-2); white-space: nowrap; }
+/* Nomes que não podem quebrar no meio (ex.: Patrocínio-MG quebrava no hífen no celular). */
+.junto { white-space: nowrap; }
 .status { font-size: 0.9375rem; min-height: 1px; }
 .status.sucesso { color: var(--sucesso); }
 .status.erro { color: var(--erro); }

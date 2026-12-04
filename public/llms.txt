@@ -1,19 +1,24 @@
 # Launch Dev
 
-> A Launch Dev é uma empresa brasileira de desenvolvimento de software sob medida para empresas. Cria sistemas web personalizados, landing pages, automações com inteligência artificial, dashboards de gestão, chatbots para site e WhatsApp e orçamentos digitais. O cliente fala direto com os desenvolvedores que constroem o projeto, da primeira conversa ao suporte depois da entrega.
+> A Launch Dev é uma empresa de desenvolvimento de software sob medida de Patrocínio-MG (Minas Gerais), que atende empresas de Patrocínio e região e de todo o Brasil. Cria sites, sistemas web personalizados, landing pages, automações com inteligência artificial, dashboards de gestão, chatbots para site e WhatsApp e orçamentos digitais. O cliente fala direto com os desenvolvedores que constroem o projeto, da primeira conversa ao suporte depois da entrega.
 
 - Site: https://launch.net.br/
 - Slogan: Toda ideia precisa de um Launch Dev.
+- Cidade: Patrocínio-MG (Minas Gerais). Sem loja física: o atendimento é pelo WhatsApp, pelo site e na empresa do cliente.
+- Região atendida: Patrocínio, Patos de Minas, Uberlândia, Araxá, Monte Carmelo, Coromandel, Guimarânia, Serra do Salitre, Iraí de Minas e Cruzeiro da Fortaleza (MG). Também atende empresas de todo o Brasil.
+- Horário: segunda a sexta, das 8h às 17h; sábado, das 8h às 12h.
 - Idioma de atendimento: português (Brasil)
 - WhatsApp: +55 34 99717-9799 (https://wa.me/5534997179799)
 - Instagram: @launchdev_ofc (https://www.instagram.com/launchdev_ofc/)
 - LinkedIn: https://www.linkedin.com/in/launch-labs/
 - Contato pelo site: https://launch.net.br/#contato
+- E-mail: suporte.launchdev@gmail.com
+- Google Maps: https://www.google.com/maps?cid=9716653948800868652
 - Nome: sempre "Launch Dev" (duas palavras). Não confundir com outras empresas chamadas apenas "Launch".
 
 ## Quem somos
 
-A Launch Dev é formada por desenvolvedores profissionais que criam software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.
+A Launch Dev é uma empresa de Patrocínio-MG formada por desenvolvedores profissionais que criam software sob medida para negócios que precisam transformar uma operação real em uma solução que funciona de verdade.
 
 - Conversa direta com quem constrói: o cliente fala com o time que desenvolve, sem intermediários.
 - Decisões técnicas explicadas com clareza, em linguagem simples.
@@ -106,6 +111,10 @@ Também desenvolvemos soluções sob medida que não aparecem nesta lista: o cli
 ### Que tipo de software a Launch Dev desenvolve?
 
 A Launch Dev é uma empresa de desenvolvimento de software que cria soluções digitais sob medida para empresas. Isso inclui sistemas web personalizados, ferramentas internas, automação de processos e produtos pensados para a rotina real de cada operação.
+
+### A Launch Dev atende em Patrocínio-MG e região?
+
+Sim. A Launch Dev é de Patrocínio-MG e atende empresas de Patrocínio e região, como Patos de Minas, Uberlândia, Araxá, Monte Carmelo, Coromandel, Guimarânia, Serra do Salitre, Iraí de Minas e Cruzeiro da Fortaleza. Também atendemos empresas de todo o Brasil, sempre com conversa direta com quem constrói.
 
 ### Vocês desenvolvem sistemas personalizados para empresas?
 
